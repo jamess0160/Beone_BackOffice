@@ -1,0 +1,50 @@
+import { BaseSection } from "bti_framework/utils/base/BaseSection";
+import AppController from "../config.controller";
+import Event from "sap/ui/base/Event";
+import Button, { $ButtonPressEventParameters } from "sap/m/Button";
+import { MenuCabecalho } from "../src/menuCabecalho";
+import MenuItem from "sap/m/MenuItem";
+import Menu from "sap/m/Menu";
+
+export class onMenuPress extends BaseSection<AppController> {
+
+	run(event: Event<$ButtonPressEventParameters>) {
+		let button = event.getSource() as Button
+		let items = button.data("items") as MenuCabecalho[]
+		let url = button.data("url") as string
+
+		if (!items) {
+			location.href = url
+			return
+		}
+
+		let menu = new Menu({
+			items: items.map((item) => {
+				return this.generateItem(item)
+			})
+		})
+
+		menu.openBy(button, false)
+	}
+
+	private generateItem(item: Omit<MenuCabecalho, "position">): MenuItem {
+
+		let menuItem = new MenuItem({
+			text: item.name,
+			icon: item.icon,
+		})
+
+		if (item.items) {
+			item.items.forEach(subItem => {
+				menuItem.addItem(this.generateItem(subItem))
+			});
+		} else {
+			menuItem.attachPress(() => {
+				location.href = item.url
+			})
+		}
+
+
+		return menuItem
+	}
+}

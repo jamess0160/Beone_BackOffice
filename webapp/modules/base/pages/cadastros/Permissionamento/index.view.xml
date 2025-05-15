@@ -1,0 +1,56 @@
+<mvc:View controllerName="bti_framework.pages._base.Cadastros.Permissionamento.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="permissionPage" class="sapUiNoContentPadding">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Permissionamento"/>
+                </f:heading>
+                <f:actions>
+                    <Button id="searchPermissionButton" text="Pesquisar" press="onSearch" type="Emphasized"/>
+                    <Button id="cleanPermissionButton" text="Limpar" press="onClean" type="Emphasized" enabled="false"/>
+                    <Button id="savePermissionButton" text="Salvar" press="onSave" type="Emphasized" enabled="false"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <FlexBox wrap="Wrap">
+                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
+                        <ComboBox id="userGroupCombo" placeholder="grupo de usuários" selectedKey="{forms>/IdUserGroup}" items="{combos>/UserGroups}" change="onSearch">
+                            <core:Item key="{combos>IdUserGroup}" text="{combos>Name}" />
+                        </ComboBox>
+                    </HBox>
+                </FlexBox>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox>
+                <Tree 
+                    id="Tree"
+                    items="{treeModel>/list}"
+                    mode="MultiSelect"
+                    includeItemInSelection="true" 
+                    selectionChange="onSelection"    
+                >
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <Title text="Permissões" level="H2" />
+                                <ToolbarSpacer />
+                            </content>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <StandardTreeItem 
+                        title="{treeModel>Name}: {treeModel>Key}"  
+                        selected="{treeModel>selected}"  
+                    />
+                </Tree>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

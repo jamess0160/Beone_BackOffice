@@ -1,0 +1,24 @@
+<mvc:View controllerName="bti_framework.modules.base.pages.menuInicial.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <Page id="paginaInicial" showHeader="false" class="sapUiNoContentPadding">
+        <!-- Imagem tela inicial -->
+
+        <FlexBox class="menuBanner sapUiTinyMarginTopBottom" justifyContent="Center" height="15rem" alignItems="Center" backgroundDesign="Solid">
+            <Image src="modules/base/pages/menuInicial/src/bti.jpg" width="100%" />
+        </FlexBox>
+
+        <IconTabBar id="iconTab" select="onModuleChange" items="{menuInicial>/}">
+            <items>
+                <IconTabFilter icon="{menuInicial>icon}" cd:items="{menuInicial>items}" text="{menuInicial>name}"/>
+            </items>
+            <content>
+                <l:BlockLayout id="BlockLayout" background="Dashboard"/>
+            </content>
+        </IconTabBar>
+
+    </Page>
+</mvc:View>
