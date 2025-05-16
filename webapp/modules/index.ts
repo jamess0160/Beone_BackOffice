@@ -1,9 +1,9 @@
 import { baseModuleRoutes } from "./base"
-import { mesModuleRoutes } from "./MES"
+import { BibliotecaModuleRoutes } from "./Biblioteca"
 
 export const modulesRoutes: FrameRoute[] = [
     ...baseModuleRoutes,
-    // ...mesModuleRoutes,
+    ...BibliotecaModuleRoutes,
 ]
 
 export interface FrameRoute {
