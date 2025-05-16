@@ -13,7 +13,7 @@ menuCabecalho.push({
 			url: "#/Biblioteca/Cadastro",
 		},
 		{
-			name: "Empréstimo",
+			name: "Empréstimos e reservas",
 			icon: "sap-icon://bookmark-2",
 			url: "#/Biblioteca/Emprestimo",
 		},
@@ -42,7 +42,7 @@ menuInicial.push({
 			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
-			titulo: "Empréstimo",
+			titulo: "Empréstimos e reservas",
 			icone: "sap-icon://bookmark-2",
 			url: "#/Biblioteca/Emprestimo",
 			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
