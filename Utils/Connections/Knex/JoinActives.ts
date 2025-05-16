@@ -12,6 +12,11 @@ export class JoinActives {
     }
 
     public async run<T extends keyof DBTypes>(data: any, params: Partial<Record<T, JoinActivesParams<T, string>>>) {
+
+        if (!data) {
+            return data
+        }
+
         let isArray = Array.isArray(data)
         let keys = Object.keys(params) as T[]
 

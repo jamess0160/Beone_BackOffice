@@ -37,13 +37,11 @@ function createLogger(path: string, level: string = path) {
 export namespace Logs {
 
     export function insertLog(newLog: Log, tipo: KeyLogs = "info") {
-        // console.log({ level: tipo, message: JSON.stringify(newLog) })
         Loggers[tipo].log({
             level: tipo,
-            message: JSON.stringify(newLog)
+            message: stringify(newLog)
         })
     }
-
 
     export function insertRotineLog(newLog: Log, name: string) {
 
@@ -55,7 +53,7 @@ export namespace Logs {
 
         RotineLoggers[key].log({
             level: name,
-            message: JSON.stringify(newLog)
+            message: stringify(newLog)
         })
     }
 
@@ -69,20 +67,43 @@ export namespace Logs {
 
         CacheLoggers[key].log({
             level: name,
-            message: JSON.stringify(newLog)
+            message: stringify(newLog)
         })
     }
 
-    export function handleError(msg: string, error: any, data?: any, options?: HandleErrorOptions) {
-        let type: KeyLogs = error instanceof APIError && error.status === 406 ? "userError" : "error"
+    export function handleError(msg: string, error: any, data?: any) {
+
+        let type: KeyLogs = (error instanceof APIError && error.status === 406) ? "userError" : "error"
+
+        if (error.originalError) {
+            delete error.originalError
+        }
 
         Logs.insertLog({
             msg: msg,
             errorMessage: error.toString(),
             stack: error.stack?.split("\n"),
-            fullError: error,
+            fullError: {
+                ...error,
+            },
             data: data,
-        }, options?.checkUserError !== false ? type : "error")
+        }, type)
+    }
+
+    function stringify(obj: Record<string, any>) {
+        let cache: string[] = [];
+
+        let str = JSON.stringify(obj, function (key, value) {
+            if (typeof value === "object" && value !== null) {
+                if (cache.indexOf(value) !== -1) {
+                    return;
+                }
+                cache.push(value);
+            }
+            return value;
+        });
+
+        return str;
     }
 }
 
@@ -99,19 +120,20 @@ interface Log {
     errorMessage?: string
 }
 
-interface HandleErrorOptions {
-    checkUserError: boolean
-}
-
 export class APIError {
     msg: string
     status: number
     data: any
+    userErrorData?: any[]
 
     constructor(options: BTIErrorOptions) {
+
+        if (!options.msg) throw new Error("APIError inicializado sem MSG")
+
         this.msg = options.msg
         this.status = options.status
         this.data = options.data
+        this.userErrorData = options.userErrorData
     }
 }
 
@@ -119,4 +141,5 @@ interface BTIErrorOptions {
     msg: string,
     status: number,
     data?: any
+    userErrorData?: any[]
 }
