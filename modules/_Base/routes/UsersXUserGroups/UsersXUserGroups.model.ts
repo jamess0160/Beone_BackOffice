@@ -2,7 +2,7 @@ import { BaseModel, MaybeArray } from "root/Utils/Base"
 import { Database } from "root/Utils/Database"
 
 export class class_Base_UsersXUserGroups_model extends BaseModel {
-    private readonly baseQuery = this.KnexConnection.select("*").from<Database.UsersXUserGroups>("UsersXUserGroups").where("Active", 1).orderBy("IdUserXUserGroup")
+    private readonly baseQuery = this.KnexConnection.select("*").from<Database.UsersXUserGroups>("UsersXUserGroups").orderBy("IdUserXUserGroup")
 
     getAllActive() {
         return this.baseQuery.clone()
@@ -21,11 +21,11 @@ export class class_Base_UsersXUserGroups_model extends BaseModel {
     }
 
     delete(IdUserXUserGroup: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("UsersXUserGroups").where("IdUserXUserGroup", IdUserXUserGroup)
+        return this.KnexConnection.delete("UsersXUserGroups").where("IdUserXUserGroup", IdUserXUserGroup)
     }
 
     deleteFromUser(IdUser: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("UsersXUserGroups").where("IdUser", IdUser)
+        return this.KnexConnection.delete("UsersXUserGroups").where("IdUser", IdUser)
     }
 }
 

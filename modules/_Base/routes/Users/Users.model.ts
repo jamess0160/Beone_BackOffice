@@ -3,7 +3,7 @@ import { Database } from "root/Utils/Database"
 
 export class class_Base_User_model extends BaseModel {
 
-    private readonly baseQuery = this.KnexConnection.select("*").from<Database.Users>("Users").where("Active", 1).orderBy("IdUser")
+    private readonly baseQuery = this.KnexConnection.select("*").from<Database.Users>("Users").orderBy("IdUser")
 
     getByLoginAndPassword(login: string, password: string) {
         return this.baseQuery.clone().where("Login", login).where("Password", password).first()
@@ -30,7 +30,7 @@ export class class_Base_User_model extends BaseModel {
     }
 
     delete(IdUser: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("Users").where("IdUser", IdUser)
+        return this.KnexConnection.delete("Users").where("IdUser", IdUser)
     }
 }
 

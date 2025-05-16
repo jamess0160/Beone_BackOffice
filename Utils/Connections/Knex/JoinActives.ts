@@ -83,13 +83,13 @@ export class JoinActives {
 
     private async getBindRecords<T extends keyof DBTypes>(idsTable: number[], bindTable: T, destinyColumn: string, append?: appendFn<T>): Promise<any[]> {
 
-        let knexQuery = this.knexClient.queryBuilder().from(bindTable).whereIn(destinyColumn, idsTable).where("Active", 1) as knex.Knex.QueryBuilder<any, any>
+        let knexQuery = this.knexClient.queryBuilder().from(bindTable).whereIn(destinyColumn, idsTable) as knex.Knex.QueryBuilder<any, any>
 
         if (append) {
             return append(knexQuery) as any[]
         }
 
-        return this.knexClient.queryBuilder().from(bindTable).whereIn(destinyColumn, idsTable).where("Active", 1)
+        return this.knexClient.queryBuilder().from(bindTable).whereIn(destinyColumn, idsTable)
     }
 }
 

@@ -3,7 +3,7 @@ import { Database } from "root/Utils/Database"
 
 export class class_Biblioteca_Authors_model extends BaseModel {
 
-    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.Authors>("Authors").where("Active", 1).orderBy("IdAuthor")
+    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.Authors>("Authors").orderBy("IdAuthor")
 
     getAllActive() {
         return this.BaseQuery.clone()
@@ -13,8 +13,12 @@ export class class_Biblioteca_Authors_model extends BaseModel {
         return this.BaseQuery.clone().where("IdAuthor", IdAuthor).first()
     }
 
+    getByName(name: string) {
+        return this.BaseQuery.clone().where("Name", name).first()
+    }
+
     create(records: MaybeArray<Partial<Database.Authors>>) {
-        return this.KnexConnection.insert(records).into("Authors")
+        return this.KnexConnection.insert(records).into<Database.Authors>("Authors").returning("*")
     }
 
     update(IdAuthor: number, record: Partial<Database.Authors>) {
@@ -22,7 +26,7 @@ export class class_Biblioteca_Authors_model extends BaseModel {
     }
 
     delete(IdAuthor: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("Authors").where("IdAuthor", IdAuthor)
+        return this.KnexConnection.delete("Authors").where("IdAuthor", IdAuthor)
     }
 }
 

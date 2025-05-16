@@ -3,7 +3,7 @@ import { Database } from "root/Utils/Database"
 
 export class class_Base_UserGroups_model extends BaseModel {
 
-    private readonly baseQuery = this.KnexConnection.from<Database.UserGroups>("UserGroups").where("Active", 1).orderBy("IdUserGroup")
+    private readonly baseQuery = this.KnexConnection.from<Database.UserGroups>("UserGroups").orderBy("IdUserGroup")
 
     getAllActive() {
         return this.baseQuery.clone()
@@ -18,7 +18,7 @@ export class class_Base_UserGroups_model extends BaseModel {
     }
 
     delete(IdUserGroup: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("UserGroups").where("IdUserGroup", IdUserGroup)
+        return this.KnexConnection.delete("UserGroups").where("IdUserGroup", IdUserGroup)
     }
 }
 

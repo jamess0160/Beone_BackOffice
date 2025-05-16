@@ -3,7 +3,7 @@ import { Database } from "root/Utils/Database"
 
 export class class_Biblioteca_Subscriptions_model extends BaseModel {
 
-    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.Subscriptions>("Subscriptions").where("Active", 1).orderBy("IdSubscription")
+    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.Subscriptions>("Subscriptions").orderBy("IdSubscription")
 
     getAllActive() {
         return this.BaseQuery.clone()
@@ -22,7 +22,7 @@ export class class_Biblioteca_Subscriptions_model extends BaseModel {
     }
 
     delete(IdSubscription: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("Subscriptions").where("IdSubscription", IdSubscription)
+        return this.KnexConnection.delete("Subscriptions").where("IdSubscription", IdSubscription)
     }
 }
 
