@@ -84,44 +84,6 @@ export const users: Cadastro = {
                     }
                 },
                 {
-                    id: "IdCompany",
-                    component: ComboBox,
-                    label: "Empresa",
-                    props: {
-                        width: "30rem",
-                        selectedKey: "{campos>/IdCompany}"
-                    },
-                    customData: {
-                        required: true,
-                        path: "IdCompany"
-                    },
-                    items: {
-                        query: "/Base/Companys/all/active",
-                        bindingInfo: {
-                            template: new Item({ text: "{Name}", key: "{IdCompany}" })
-                        }
-                    }
-                },
-                {
-                    id: "IdPlant",
-                    component: ComboBox,
-                    label: "Planta",
-                    props: {
-                        width: "30rem",
-                        selectedKey: "{campos>/IdPlant}"
-                    },
-                    customData: {
-                        required: true,
-                        path: "IdPlant"
-                    },
-                    items: {
-                        query: "/Base/Plants/all/active",
-                        bindingInfo: {
-                            template: new Item({ text: "{Name}", key: "{IdPlant}" })
-                        }
-                    }
-                },
-                {
                     id: "UserGroups",
                     component: MultiComboBox,
                     label: "Grupo",
@@ -134,9 +96,9 @@ export const users: Cadastro = {
                         path: "UserGroups"
                     },
                     items: {
-                        query: "/Base/UserGroupNames/all/active",
+                        query: "/Base/UserGroups/all/active",
                         bindingInfo: {
-                            template: new Item({ text: "{Name}", key: "{IdUserGroupName}" })
+                            template: new Item({ text: "{Description}", key: "{IdUserGroup}" })
                         }
                     }
                 },
