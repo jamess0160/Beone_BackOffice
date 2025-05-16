@@ -17,7 +17,7 @@ export class onUserPress extends BaseSection<AppController> {
 
 		let actionSheet = new ActionSheet({
 			buttons: [
-				new Button({ text: "Troca de senha", icon: "sap-icon://key", press: () => this.changePassWord(usuario.Pass) }),
+				new Button({ text: "Troca de senha", icon: "sap-icon://key", press: () => this.changePassWord(usuario.Password) }),
 				new Button({ text: "Sair", icon: "sap-icon://visits", press: () => this.exit() })
 			]
 		})

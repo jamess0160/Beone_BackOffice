@@ -48,7 +48,7 @@ export class ConfigView extends BaseSection<AppController> {
             this.instance.busy = true
             let user = await Base_Users_Connections.getSelf()
 
-            this.instance.ChangePassword.checkPassword(user.Pass)
+            this.instance.ChangePassword.checkPassword(user.Password)
             this.getDefaultModel("dadosUsuario").setData(user)
         } catch (error: any) {
             if (error.response?.status === 401) {

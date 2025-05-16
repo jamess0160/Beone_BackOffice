@@ -25,5 +25,5 @@ class UsersConnections {
 export const Base_Users_Connections = new UsersConnections()
 
 export interface UserSelf extends Database.Users {
-    UserGroupNames: Database.UserGroupNames[]
+    UserGroups: Database.UserGroups[]
 }
