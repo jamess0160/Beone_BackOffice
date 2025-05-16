@@ -13,6 +13,10 @@ export class class_Biblioteca_PaidFines_model extends BaseModel {
         return this.BaseQuery.clone().where("IdPaidFine", IdPaidFine).first()
     }
 
+    getAllUnpaid() {
+        return this.BaseQuery.clone().whereNull("PaidDate")
+    }
+
     create(records: MaybeArray<Partial<Database.PaidFines>>) {
         return this.KnexConnection.insert(records).into("PaidFines")
     }

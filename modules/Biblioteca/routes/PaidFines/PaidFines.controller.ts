@@ -3,8 +3,8 @@ import { Biblioteca_PaidFines_model } from './PaidFines.model'
 
 class Controller {
 
-    getAllActive = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_PaidFines_model.getAllActive())
+    getAllUnpaid = async (req: Request, res: Response) => {
+        res.json(await Biblioteca_PaidFines_model.getAllUnpaid())
     }
 
     create = async (req: Request, res: Response) => {
@@ -15,9 +15,6 @@ class Controller {
         res.json(await Biblioteca_PaidFines_model.update(parseInt(req.params.IdPaidFine), req.body))
     }
 
-    delete = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_PaidFines_model.delete(parseInt(req.params.IdPaidFine)))
-    }
 }
 
 export const Biblioteca_PaidFines_controller = new Controller()
