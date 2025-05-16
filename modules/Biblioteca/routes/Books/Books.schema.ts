@@ -7,7 +7,9 @@ class Schema {
 
     public readonly create = [
         joiController.validateBody(Joi.object({
-            Name: Joi.string().required()
+            Title: Joi.string().required(),
+            AuthorName: Joi.string().required(),
+            CategoryDescription: Joi.string().required(),
         }))
     ]
 
@@ -15,9 +17,7 @@ class Schema {
         joiController.validateParams(Joi.object({
             IdBook: Joi.number().integer().positive().required()
         })),
-        joiController.validateBody(Joi.object({
-            Name: Joi.string().required()
-        }))
+        ...this.create,
     ]
 
     public readonly remove = [

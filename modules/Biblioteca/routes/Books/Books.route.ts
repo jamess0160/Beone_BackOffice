@@ -7,6 +7,8 @@ export const Biblioteca_Books_route = express()
 
 Biblioteca_Books_route.get("/Biblioteca/Books/all/active", Biblioteca_Books_schema.getAll, AsyncHandler(Biblioteca_Books_controller.getAllActive))
 
+Biblioteca_Books_route.get("/Biblioteca/Books/register", Biblioteca_Books_schema.getAll, AsyncHandler(Biblioteca_Books_controller.getAllRegister))
+
 Biblioteca_Books_route.post("/Biblioteca/Books", Biblioteca_Books_schema.create, AsyncHandler(Biblioteca_Books_controller.create))
 
 Biblioteca_Books_route.put("/Biblioteca/Books/IdBook=:IdBook", Biblioteca_Books_schema.update, AsyncHandler(Biblioteca_Books_controller.update))
