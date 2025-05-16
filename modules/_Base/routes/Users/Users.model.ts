@@ -6,7 +6,7 @@ export class class_Base_User_model extends BaseModel {
     private readonly baseQuery = this.KnexConnection.select("*").from<Database.Users>("Users").where("Active", 1).orderBy("IdUser")
 
     getByLoginAndPassword(login: string, password: string) {
-        return this.baseQuery.clone().where("Login", login).where("Pass", password).first()
+        return this.baseQuery.clone().where("Login", login).where("Password", password).first()
     }
 
     getAllActive() {

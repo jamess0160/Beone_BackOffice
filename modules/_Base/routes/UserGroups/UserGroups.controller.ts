@@ -1,5 +1,5 @@
 import { Request, Response } from "express"
-import { Base_UserGroups_model } from './UserGroupNames.model'
+import { Base_UserGroups_model } from './UserGroups.model'
 
 class Controller {
 

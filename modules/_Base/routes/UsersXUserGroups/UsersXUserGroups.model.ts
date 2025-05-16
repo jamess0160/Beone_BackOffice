@@ -8,8 +8,8 @@ export class class_Base_UsersXUserGroups_model extends BaseModel {
         return this.baseQuery.clone()
     }
 
-    getUnique(IdUserGroup: number) {
-        return this.baseQuery.clone().where("IdUserGroup", IdUserGroup).first()
+    getUnique(IdUserXUserGroup: number) {
+        return this.baseQuery.clone().where("IdUserXUserGroup", IdUserXUserGroup).first()
     }
 
     create(records: MaybeArray<Partial<Database.UsersXUserGroups>>) {

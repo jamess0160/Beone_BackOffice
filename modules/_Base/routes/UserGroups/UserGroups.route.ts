@@ -1,6 +1,6 @@
 import express from "express"
 import { AsyncHandler } from "root/Utils/AsyncHandler"
-import { Base_UserGroups_controller } from "./UserGroupNames.controller"
+import { Base_UserGroups_controller } from "./UserGroups.controller"
 
 export const Base_UserGroups_route = express()
 
