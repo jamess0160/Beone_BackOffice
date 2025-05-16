@@ -43,7 +43,7 @@ export function AsyncHandler(routeFunction: ExpressPromise, requireToken = true)
             }
 
             // Retorna a requisição para o cliente
-            res.status(500).json(error.toString())
+            res.sendStatus(500)
         }
     }
 }
