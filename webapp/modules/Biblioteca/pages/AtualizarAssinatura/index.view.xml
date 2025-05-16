@@ -1,0 +1,19 @@
+<mvc:View controllerName="bti_framework.modules.Biblioteca.pages.AtualizarAssinatura.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="page" class="sapUiNoContentPadding">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Atualizar assinatura"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <Button text="Clique para testar o controller" press="testeController" />
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
