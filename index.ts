@@ -1,6 +1,5 @@
 import { server } from "./Utils/server"
 import { Logs } from "./Utils/Logs"
-import { baseSocket } from "./modules/_Base/socket"
 import { Utils } from "./Utils/Utils"
 
 Utils.configEnv()
@@ -16,6 +15,4 @@ server.app.listen(port, async () => {
     console.log(`Socket rodando em: http://localhost:${socketPort}`)
 
     await Utils.sleep(3000)
-
-    baseSocket.emmitReload()
 })

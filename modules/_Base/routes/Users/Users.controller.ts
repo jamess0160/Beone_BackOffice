@@ -60,7 +60,7 @@ class Controller {
     }
 
     updatePassword = async (req: Request, res: Response) => {
-        res.json(await Base_User_model.update(res.locals.user_id, { Pass: req.params.newPassword }))
+        res.json(await Base_User_model.update(res.locals.user_id, { Password: req.params.newPassword }))
     }
 
     delete = async (req: Request, res: Response) => {

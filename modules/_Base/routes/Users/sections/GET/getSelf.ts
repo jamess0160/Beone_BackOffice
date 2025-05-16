@@ -7,7 +7,7 @@ export class GetSelf {
 
         if (!user) throw new APIError({ msg: "Usuário não encontrado!", status: 406 })
 
-        let groups = user.UserInGroups.map((item) => item.UserGroupNames).flat()
+        let groups = user.UsersXUserGroups.map((item) => item.UserGroups).flat()
 
         return Object.assign(user, {
             UserGroupNames: groups,
@@ -17,11 +17,11 @@ export class GetSelf {
 
     private getUser(user_id: number) {
         return Base_User_model.getUnique(user_id).joinActives({
-            UserInGroups: {
+            UsersXUserGroups: {
                 selfPath: "IdUser",
                 append(knex) {
                     return knex.joinActives({
-                        UserGroupNames: { selfPath: "IdUserGroupName" }
+                        UserGroups: { selfPath: "IdUserGroup" }
                     })
                 },
             },
