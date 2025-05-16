@@ -26,7 +26,7 @@ export class class_Biblioteca_PaidFines_model extends BaseModel {
     }
 
     delete(IdPaidFine: number) {
-        return this.KnexConnection.delete("PaidFines").where("IdPaidFine", IdPaidFine)
+        return this.KnexConnection.from("PaidFines").del().where("IdPaidFine", IdPaidFine)
     }
 }
 

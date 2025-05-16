@@ -26,7 +26,7 @@ export class class_Biblioteca_Authors_model extends BaseModel {
     }
 
     delete(IdAuthor: number) {
-        return this.KnexConnection.delete("Authors").where("IdAuthor", IdAuthor)
+        return this.KnexConnection.from("Authors").del().where("IdAuthor", IdAuthor)
     }
 }
 

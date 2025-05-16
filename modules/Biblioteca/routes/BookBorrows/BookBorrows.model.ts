@@ -22,7 +22,7 @@ export class class_Biblioteca_BookBorrows_model extends BaseModel {
     }
 
     delete(IdBookBorrow: number) {
-        return this.KnexConnection.delete("BookBorrows").where("IdBookBorrow", IdBookBorrow)
+        return this.KnexConnection.from("BookBorrows").del().where("IdBookBorrow", IdBookBorrow)
     }
 }
 

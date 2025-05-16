@@ -26,7 +26,7 @@ export class class_Biblioteca_Categories_model extends BaseModel {
     }
 
     delete(IdCategory: number) {
-        return this.KnexConnection.delete("Categories").where("IdCategory", IdCategory)
+        return this.KnexConnection.from("Categories").del().where("IdCategory", IdCategory)
     }
 }
 
