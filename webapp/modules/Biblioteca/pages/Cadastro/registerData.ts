@@ -1,5 +1,7 @@
 import { books } from "./registerData/Books.controller";
+import { subscriptions } from "./registerData/subscriptions.controller";
 
 export const RegisterData = {
-    Books: books
+    books: books,
+    subscriptions: subscriptions
 }

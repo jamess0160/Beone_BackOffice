@@ -7,7 +7,8 @@ export default class CadastroUsuarios extends BaseController {
     async onInit() {
         let cadastro = await templatesController.renderRegister({
             listaCadastro: [
-                { titulo: "Livros", page: "Books" },
+                { titulo: "Livros", page: "books" },
+                { titulo: "Membros", page: "subscriptions" },
             ],
             registerData: RegisterData
         })

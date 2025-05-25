@@ -18,11 +18,6 @@ menuCabecalho.push({
 			url: "#/Biblioteca/Emprestimo",
 		},
 		{
-			name: "Novo Membro",
-			icon: "sap-icon://monitor-payments",
-			url: "#/Biblioteca/NovoMembro",
-		},
-		{
 			name: "Atualizar assinatura",
 			icon: "sap-icon://payment-approval",
 			url: "#/Biblioteca/AtualizarAssinatura",
@@ -48,12 +43,6 @@ menuInicial.push({
 			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
-			titulo: "Novo Membro",
-			icone: "sap-icon://monitor-payments",
-			url: "#/Biblioteca/NovoMembro",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-		},
-		{
 			titulo: "Atualizar assinatura",
 			icone: "sap-icon://payment-approval",
 			url: "#/Biblioteca/AtualizarAssinatura",
@@ -74,12 +63,6 @@ export const BibliotecaModuleRoutes: FrameRoute[] = [
 		name: "Emprestimo",
 		viewId: "Emprestimo",
 		view: "Biblioteca.pages.Emprestimo.index",
-	},
-	{
-		pattern: "Biblioteca/NovoMembro",
-		name: "NovoMembro",
-		viewId: "NovoMembro",
-		view: "Biblioteca.pages.NovoMembro.index",
 	},
 	{
 		pattern: "Biblioteca/AtualizarAssinatura",
