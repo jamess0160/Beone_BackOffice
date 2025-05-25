@@ -5,6 +5,7 @@ export namespace Database {
         Name: string
         Login: string
         Password: string
+        Cellphone: string
         CreatedDate: string
         UpdatedDate: string
     }

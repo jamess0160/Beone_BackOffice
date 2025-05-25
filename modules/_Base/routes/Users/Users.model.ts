@@ -22,7 +22,7 @@ export class class_Base_User_model extends BaseModel {
     }
 
     create(records: MaybeArray<Partial<Database.Users>>) {
-        return this.KnexConnection.insert(records).into("Users")
+        return this.KnexConnection.insert(records).into<Database.Users>("Users")
     }
 
     update(IdUser: number, record: Partial<Database.Users>) {
@@ -30,7 +30,7 @@ export class class_Base_User_model extends BaseModel {
     }
 
     delete(IdUser: number) {
-        return this.KnexConnection.delete("Users").where("IdUser", IdUser)
+        return this.KnexConnection.from("Users").delete().where("IdUser", IdUser)
     }
 }
 
