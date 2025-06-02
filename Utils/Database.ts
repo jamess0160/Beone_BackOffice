@@ -6,43 +6,43 @@ export namespace Database {
         Login: string
         Password: string
         Cellphone: string
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface UserGroups {
         IdUserGroup: number
         Description: string
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface UsersXUserGroups {
         IdUserXUserGroup: number
         IdUserGroup: number
         IdUser: number
-        CreatedDate: string
+        CreatedDate: string | Date
     }
 
     export interface Subscriptions {
         IdSubscription: number
         IdUser: number
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface Categories {
         IdCategory: number
         Description: string
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface Authors {
         IdAuthor: number
         Name: string
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface Books {
@@ -51,27 +51,36 @@ export namespace Database {
         IdAuthor: number
         Title: string
         Reserved: boolean
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
     export interface BookBorrows {
         IdBookBorrow: number
         IdBook: number
-        IdUser: number
-        BorrowDate: string
-        ExpectedReturnDate: string
-        ReturnDate: string
-        CreatedDate: string
-        UpdatedDate: string
+        IdSubscription: number
+        BorrowDate: string | Date
+        ExpectedReturnDate: string | Date
+        ReturnDate: string | Date
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 
-    export interface PaidFines {
+    export interface BookReserves {
+        IdBookReserve: number
+        IdBook: number
+        IdSubscription: number
+        Finished: boolean
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
+    }
+
+    export interface LateFines {
         IdPaidFine: number
         IdBookBorrow: number
-        PaidDate: string
+        PaidDate: string | Date
         FineValue: number
-        CreatedDate: string
-        UpdatedDate: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
     }
 }

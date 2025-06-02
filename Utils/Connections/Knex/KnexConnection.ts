@@ -23,5 +23,5 @@ export interface DBTypes {
     Authors: Database.Authors
     Books: Database.Books
     BookBorrows: Database.BookBorrows
-    PaidFines: Database.PaidFines
+    LateFines: Database.LateFines
 }
