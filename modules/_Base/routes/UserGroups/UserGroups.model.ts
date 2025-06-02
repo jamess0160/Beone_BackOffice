@@ -14,6 +14,7 @@ export class class_Base_UserGroups_model extends BaseModel {
     }
 
     update(IdUserGroup: number, record: Partial<Database.UserGroups>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("UserGroups").where("IdUserGroup", IdUserGroup)
     }
 

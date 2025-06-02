@@ -26,7 +26,7 @@ class Server {
         })
 
         this.app.post('/logs', async (req, res) => {
-            Logs.insertLog(req.body, "error")
+            Logs.insertLog(req.body, Logs.Types.error)
 
             res.send("Sucesso")
         })

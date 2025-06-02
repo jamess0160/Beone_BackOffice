@@ -7,39 +7,17 @@ const RotineLoggers: Record<string, winston.Logger> = {}
 
 const CacheLoggers: Record<string, winston.Logger> = {}
 
-const Loggers = {
-    info: createLogger("info"),
-    error: createLogger("error"),
-    userError: createLogger("userError"),
-    untracked: createLogger("untracked"),
-}
+const Loggers: Record<string, winston.Logger> = {}
 
-function createLogger(path: string, level: string = path) {
-    return winston.createLogger({
-        level: level,
-        levels: { [level]: 0 },
-        format: winston.format.combine(
-            winston.format.timestamp(),
-            winston.format.json(),
-            winston.format.printf((info) => {
-                return JSON.stringify({
-                    level: info.level,
-                    timestamp: new Date(info.timestamp).toLocaleString("pt-br"),
-                    message: JSON.parse(info.message),
-                }, null, 2)
-            })
-        ),
-        transports: new winston.transports.DailyRotateFile({ filename: `${caminhoLogs}/${path}/%DATE%.${level}.log`, level: level, datePattern: "YYYY-MM-DD", maxFiles: 7 })
-    })
-}
-
-// Modulo de logs, com funções para ler e escrever nos logs, gerenciamento de fila de log
 export namespace Logs {
 
-    export function insertLog(newLog: Log, tipo: KeyLogs = "info") {
+    export function insertLog(newLog: Log, tipo: Types = Types.info) {
+
+        if (!Loggers[tipo]) Loggers[tipo] = createLogger(tipo)
+
         Loggers[tipo].log({
             level: tipo,
-            message: stringify(newLog)
+            message: JSON.stringify(newLog)
         })
     }
 
@@ -53,7 +31,7 @@ export namespace Logs {
 
         RotineLoggers[key].log({
             level: name,
-            message: stringify(newLog)
+            message: JSON.stringify(newLog)
         })
     }
 
@@ -67,47 +45,53 @@ export namespace Logs {
 
         CacheLoggers[key].log({
             level: name,
-            message: stringify(newLog)
+            message: JSON.stringify(newLog)
         })
     }
 
-    export function handleError(msg: string, error: any, data?: any) {
-
-        let type: KeyLogs = (error instanceof APIError && error.status === 406) ? "userError" : "error"
-
-        if (error.originalError) {
-            delete error.originalError
-        }
+    export function handleError(msg: string, error: any, data?: any, options?: HandleErrorOptions) {
+        let type: Types = error instanceof APIError && error.status === 406 ? Types.userError : Types.error
 
         Logs.insertLog({
             msg: msg,
             errorMessage: error.toString(),
             stack: error.stack?.split("\n"),
-            fullError: {
-                ...error,
-            },
+            fullError: error,
             data: data,
-        }, type)
+        }, options?.checkUserError !== false ? type : Types.error)
     }
 
-    function stringify(obj: Record<string, any>) {
-        let cache: string[] = [];
+    export enum Types {
+        info = "info",
+        device = "device",
+        error = "error",
+        userError = "userError",
+        tacktime = "tacktime",
+        popUp = "popUp",
+        untracked = "untracked",
+        knex = "knex",
+        axios = "axios",
+    }
 
-        let str = JSON.stringify(obj, function (key, value) {
-            if (typeof value === "object" && value !== null) {
-                if (cache.indexOf(value) !== -1) {
-                    return;
-                }
-                cache.push(value);
-            }
-            return value;
-        });
-
-        return str;
+    function createLogger(path: string, level: string = path) {
+        return winston.createLogger({
+            level: level,
+            levels: { [level]: 0 },
+            format: winston.format.combine(
+                winston.format.timestamp(),
+                winston.format.json(),
+                winston.format.printf((info) => {
+                    return JSON.stringify({
+                        level: info.level,
+                        timestamp: new Date(info.timestamp).toLocaleString("pt-br"),
+                        message: JSON.parse(info.message),
+                    }, null, 2)
+                })
+            ),
+            transports: new winston.transports.DailyRotateFile({ filename: `${caminhoLogs}/${path}/%DATE%.${level}.log`, level: level, datePattern: "YYYY-MM-DD", maxFiles: 7 })
+        })
     }
 }
-
-export type KeyLogs = keyof typeof Loggers
 
 interface Log {
     msg: string
@@ -118,6 +102,10 @@ interface Log {
     data?: any
     fullError?: any
     errorMessage?: string
+}
+
+interface HandleErrorOptions {
+    checkUserError: boolean
 }
 
 export class APIError {

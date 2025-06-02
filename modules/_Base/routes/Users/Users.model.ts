@@ -26,6 +26,7 @@ export class class_Base_User_model extends BaseModel {
     }
 
     update(IdUser: number, record: Partial<Database.Users>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("Users").where("IdUser", IdUser)
     }
 
