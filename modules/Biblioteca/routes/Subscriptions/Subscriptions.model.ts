@@ -18,6 +18,7 @@ export class class_Biblioteca_Subscriptions_model extends BaseModel {
     }
 
     update(IdSubscription: number, record: Partial<Database.Subscriptions>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("Subscriptions").where("IdSubscription", IdSubscription)
     }
 

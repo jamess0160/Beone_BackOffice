@@ -22,6 +22,7 @@ export class class_Biblioteca_Authors_model extends BaseModel {
     }
 
     update(IdAuthor: number, record: Partial<Database.Authors>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("Authors").where("IdAuthor", IdAuthor)
     }
 

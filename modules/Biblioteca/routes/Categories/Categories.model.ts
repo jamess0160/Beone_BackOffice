@@ -22,6 +22,7 @@ export class class_Biblioteca_Categories_model extends BaseModel {
     }
 
     update(IdCategory: number, record: Partial<Database.Categories>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("Categories").where("IdCategory", IdCategory)
     }
 
