@@ -1,22 +1,23 @@
 import { Request, Response } from "express"
 import { Biblioteca_BookBorrows_model } from './BookBorrows.model'
+import { CreateBookBorrow } from "./sections/POST/create"
+import { ReturnBook } from "./sections/PUT/returnBook"
+import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 
 class Controller {
 
-    getAllActive = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookBorrows_model.getAllActive())
+    private readonly ReturnBook = new ReturnBook()
+
+    getLastFromBook = async (req: Request, res: Response) => {
+        res.json(await Biblioteca_BookBorrows_model.getLastFromBook(Number(req.params.IdBook)))
     }
 
     create = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookBorrows_model.create(req.body))
+        res.json(await KnexConnection.transaction((tx) => new CreateBookBorrow(tx).run(req.body)))
     }
 
-    update = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookBorrows_model.update(parseInt(req.params.IdBookBorrow), req.body))
-    }
-
-    delete = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookBorrows_model.delete(parseInt(req.params.IdBookBorrow)))
+    returnBook = async (req: Request, res: Response) => {
+        res.json(await this.ReturnBook.run(parseInt(req.params.IdBook)))
     }
 }
 

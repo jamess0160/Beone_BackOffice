@@ -3,7 +3,8 @@ import { Biblioteca_Categories_route } from "./routes/Categories/Categories.rout
 import { Biblioteca_Authors_route } from "./routes/Authors/Authors.route";
 import { Biblioteca_Books_route } from "./routes/Books/Books.route";
 import { Biblioteca_BookBorrows_route } from "./routes/BookBorrows/BookBorrows.route";
-import { Biblioteca_PaidFines_route } from "./routes/PaidFines/PaidFines.route";
+import { Biblioteca_LateFines_route } from "./routes/LateFines/LateFines.route";
+import { Biblioteca_BookReserves_route } from "./routes/BookReserves/BookReserves.route";
 
 export const BibliotecaModule = [
 	Biblioteca_Subscriptions_route,
@@ -11,5 +12,6 @@ export const BibliotecaModule = [
 	Biblioteca_Authors_route,
 	Biblioteca_Books_route,
 	Biblioteca_BookBorrows_route,
-	Biblioteca_PaidFines_route,
+	Biblioteca_LateFines_route,
+	Biblioteca_BookReserves_route,
 ];

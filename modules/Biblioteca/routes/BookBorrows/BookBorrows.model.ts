@@ -13,11 +13,16 @@ export class class_Biblioteca_BookBorrows_model extends BaseModel {
         return this.BaseQuery.clone().where("IdBookBorrow", IdBookBorrow).first()
     }
 
+    getLastFromBook(IdBook: number) {
+        return this.BaseQuery.clone().where("IdBook", IdBook).clearOrder().orderBy("IdBookBorrow", "desc").first()
+    }
+
     create(records: MaybeArray<Partial<Database.BookBorrows>>) {
         return this.KnexConnection.insert(records).into("BookBorrows")
     }
 
     update(IdBookBorrow: number, record: Partial<Database.BookBorrows>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("BookBorrows").where("IdBookBorrow", IdBookBorrow)
     }
 
