@@ -22,4 +22,4 @@ class Schema {
 
 }
 
-export const Biblioteca_PaidFines_schema = new Schema()
+export const Biblioteca_LateFines_schema = new Schema()
