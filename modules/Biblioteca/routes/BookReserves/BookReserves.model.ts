@@ -13,6 +13,10 @@ export class class_Biblioteca_BookReserves_model extends BaseModel {
         return this.BaseQuery.clone().where("IdBookReserve", IdBookReserve).first()
     }
 
+    getActivesFromBook(IdBook: number) {
+        return this.BaseQuery.clone().where("IdBook", IdBook).where("Finished", false)
+    }
+
     create(records: MaybeArray<Partial<Database.BookReserves>>) {
         return this.KnexConnection.insert(records).into("BookReserves")
     }

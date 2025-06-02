@@ -1,18 +1,13 @@
 import { Request, Response } from "express"
 import { Biblioteca_BookReserves_model } from './BookReserves.model'
+import { CreateBookReserve } from "./sections/POST/create"
 
 class Controller {
 
-    getAllActive = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookReserves_model.getAllActive())
-    }
+    private readonly Create = new CreateBookReserve()
 
     create = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookReserves_model.create(req.body))
-    }
-
-    update = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookReserves_model.update(parseInt(req.params.IdBookReserve), req.body))
+        res.json(await this.Create.run(req.body))
     }
 
     delete = async (req: Request, res: Response) => {
