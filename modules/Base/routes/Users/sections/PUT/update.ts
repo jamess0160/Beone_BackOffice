@@ -1,6 +1,6 @@
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 import { class_Base_User_model } from "../../Users.model"
-import { class_Base_UsersXUserGroups_model } from "root/modules/_Base/routes/UsersXUserGroups/UsersXUserGroups.model"
+import { class_Base_UsersXUserGroups_model } from "root/modules/Base/routes/UsersXUserGroups/UsersXUserGroups.model"
 import { Database } from "root/Utils/Database"
 
 export class Update {

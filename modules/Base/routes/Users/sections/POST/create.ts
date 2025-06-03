@@ -1,10 +1,10 @@
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 import { class_Base_User_model } from "../../Users.model"
-import { class_Base_UsersXUserGroups_model } from "root/modules/_Base/routes/UsersXUserGroups/UsersXUserGroups.model"
+import { class_Base_UsersXUserGroups_model } from "root/modules/Base/routes/UsersXUserGroups/UsersXUserGroups.model"
 import { Database } from "root/Utils/Database"
 
-export class Update {
-    public async run(IdUser: number, body: UpdateUser) {
+export class Create {
+    public async run(body: CreateUser) {
         return KnexConnection.transaction(async (tx) => {
             const Base_User_model_tx = new class_Base_User_model(tx)
             const Base_UsersXUserGroups_model_tx = new class_Base_UsersXUserGroups_model(tx)
@@ -13,10 +13,9 @@ export class Update {
 
             delete body.UserGroups
 
-            await Base_User_model_tx.update(IdUser, body)
+            let [{ IdUser }] = await Base_User_model_tx.create(body).returning("IdUser")
 
             if (UserGroups) {
-                await Base_UsersXUserGroups_model_tx.deleteFromUser(IdUser)
                 await Base_UsersXUserGroups_model_tx.create(UserGroups.map((item) => {
                     return {
                         IdUser: IdUser,
@@ -30,6 +29,6 @@ export class Update {
     }
 }
 
-interface UpdateUser extends Database.Users {
+export interface CreateUser extends Database.Users {
     UserGroups?: string[]
 }
