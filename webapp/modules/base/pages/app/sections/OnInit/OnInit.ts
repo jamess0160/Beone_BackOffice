@@ -2,12 +2,16 @@ import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import AppController from "../../config.controller";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import { ConfigView } from "./configView";
+import { SocketMessages } from "./socketMessage";
 
 export class OnInit extends BaseSection<AppController> {
 
-    secConfigView = new ConfigView(this.instance)
+    private readonly ConfigView = new ConfigView(this.instance)
+    private readonly SocketMessages = new SocketMessages(this.instance)
 
     async run() {
+        this.SocketMessages.run()
+
         this.initModels()
 
         await this.configView()
@@ -19,6 +23,6 @@ export class OnInit extends BaseSection<AppController> {
     }
 
     private async configView() {
-        await this.secConfigView.run()
+        await this.ConfigView.run()
     }
 }
