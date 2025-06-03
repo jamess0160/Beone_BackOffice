@@ -7,7 +7,7 @@ type SocketHandler = (param: any, socket: SocketType, io: Server) => void
 
 export abstract class SocketEngine {
 
-    protected readonly io: Server
+    public readonly io: Server
 
     private SocketRoutes: Record<string, SocketHandler> = {
         "leaveAllRooms": leaveAllRooms,

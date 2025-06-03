@@ -71,6 +71,7 @@ export namespace Logs {
         untracked = "untracked",
         knex = "knex",
         axios = "axios",
+        cache = "cache",
     }
 
     function createLogger(path: string, level: string = path) {

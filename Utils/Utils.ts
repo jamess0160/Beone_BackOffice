@@ -59,6 +59,22 @@ export namespace Utils {
         return obj
     }
 
+    export function removeNestedValue(path: string, obj: Record<string, any>) {
+        let [root, nestedPath] = path.split(/\.(.*)/)
+
+        if (!obj[root]) {
+            return obj
+        }
+
+        if (nestedPath) {
+            obj[root] = removeNestedValue(nestedPath, obj[root])
+        } else {
+            delete obj[root]
+        }
+
+        return obj
+    }
+
     //#endregion
 
     //#region Array functions
