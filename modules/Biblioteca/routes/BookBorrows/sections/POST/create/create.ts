@@ -37,11 +37,21 @@ export class CreateBookBorrow {
     }
 
     private async validateLastBookBorrow(IdBook: number) {
-        let lastBookBorrow = await this.Biblioteca_BookBorrows_model.getLastFromBook(IdBook)
+        let lastBookBorrow = await this.Biblioteca_BookBorrows_model.getLastFromBook(IdBook).joinActives({
+            Subscriptions: {
+                selfPath: "IdSubscription",
+                type: 'single',
+                append(knex) {
+                    return knex.joinActives({
+                        Users: { selfPath: "IdUser", type: "single" }
+                    })
+                },
+            }
+        })
 
         if (lastBookBorrow && !lastBookBorrow.ReturnDate) {
             throw new APIError({
-                msg: "Esse livro não está disponivel para empréstimo!",
+                msg: `Esse livro não está disponivel para empréstimo! Ele está emprestado para o usuário "${lastBookBorrow.Subscriptions?.Users?.Name}"`,
                 status: 406,
             })
         }
