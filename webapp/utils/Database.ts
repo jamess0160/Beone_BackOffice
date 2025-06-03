@@ -57,7 +57,7 @@ export namespace Database {
     export interface BookBorrows {
         IdBookBorrow: number
         IdBook: number
-        IdUser: number
+        IdSubscription: number
         BorrowDate: string
         ExpectedReturnDate: string
         ReturnDate: string
@@ -65,7 +65,16 @@ export namespace Database {
         UpdatedDate: string
     }
 
-    export interface PaidFines {
+    export interface BookReserves {
+        IdBookReserve: number
+        IdBook: number
+        IdSubscription: number
+        Finished: boolean
+        CreatedDate: string
+        UpdatedDate: string
+    }
+
+    export interface LateFines {
         IdPaidFine: number
         IdBookBorrow: number
         PaidDate: string

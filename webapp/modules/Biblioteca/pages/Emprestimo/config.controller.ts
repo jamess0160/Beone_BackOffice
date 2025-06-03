@@ -1,11 +1,28 @@
 import BaseController from "bti_framework/utils/base/BaseController";
-import MessageBox from "sap/m/MessageBox";
+import { OnInit } from "./sections/onInit";
+import { Confirm } from "./sections/confirm";
+import { SearchBookBorrow } from "./sections/searchBookBorrow";
 
 export default class EmprestimoController extends BaseController {
 
-	public onInit(): void {}
+    private readonly OnInit = new OnInit(this)
+    private readonly Confirm = new Confirm(this)
+    private readonly SearchBookBorrow = new SearchBookBorrow(this)
 
-	public testeController(): void {
-        MessageBox.success("Olá Empréstimo")
+    public onInit() {
+        this.OnInit.run()
+    }
+
+    public confirm() {
+        this.Confirm.run()
+    }
+
+    public searchBookBorrow() {
+        this.SearchBookBorrow.run()
+    }
+
+    public clearFields(){
+        this.getModel("form").setProperty("/IdBook", null)
+        this.getModel("form").setProperty("/IdSubscription", null)
     }
 }

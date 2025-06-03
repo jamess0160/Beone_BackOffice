@@ -1,0 +1,64 @@
+import { BaseSection } from "bti_framework/utils/base/BaseSection";
+import EmprestimoController from "../config.controller";
+import { utils } from "bti_framework/utils/Utils/Utils";
+import { EmprestimoTypes } from "./types";
+import MessageBox from "sap/m/MessageBox";
+import { Biblioteca_BookBorrows_Connections } from "bti_framework/modules/Biblioteca/connections/BookBorrows.connection";
+import { Biblioteca_BookReserves_Connections } from "bti_framework/modules/Biblioteca/connections/BookReserves.connection";
+
+export class Confirm extends BaseSection<EmprestimoController> {
+
+    private readonly actionMessages: Record<EmprestimoTypes.Formdata['Action'], string> = {
+        borrow: "emprestado",
+        devolution: "devolvido",
+        reserve: "reservado"
+    }
+
+    public async run() {
+        try {
+            this.instance.busy = true
+
+            let form = this.instance.getModel("form").getData() as EmprestimoTypes.Formdata
+
+            if (this.isFormValid(form) === false) {
+                return
+            }
+
+            if (form.Action === "borrow") {
+                await Biblioteca_BookBorrows_Connections.create({
+                    IdBook: Number(form.IdBook),
+                    IdSubscription: Number(form.IdSubscription)
+                })
+            }
+
+            if (form.Action === "devolution") {
+                await Biblioteca_BookBorrows_Connections.returnBook(Number(form.IdBook))
+            }
+
+            if (form.Action === "reserve") {
+                await Biblioteca_BookReserves_Connections.create({
+                    IdBook: Number(form.IdBook),
+                    IdSubscription: Number(form.IdSubscription)
+                })
+            }
+
+            MessageBox.success(`Livro ${this.actionMessages[form.Action]} com sucesso!`)
+
+            this.instance.getModel("form").setData({})
+
+        } catch (error) {
+            utils.HandleError.run(error, "Ocorreu um erro ao confirmar")
+        } finally {
+            this.instance.busy = false
+        }
+    }
+
+    private isFormValid(form: EmprestimoTypes.Formdata) {
+        if (!form.Action || !form.IdBook || !form.IdSubscription) {
+            MessageBox.warning("Por favor, preencha todos os campos para continuar!")
+            return false
+        }
+
+        return true
+    }
+}

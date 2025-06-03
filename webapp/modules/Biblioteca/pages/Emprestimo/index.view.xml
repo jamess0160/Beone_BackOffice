@@ -1,6 +1,7 @@
 <mvc:View controllerName="bti_framework.modules.Biblioteca.pages.Emprestimo.config"
     xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
     xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
     xmlns:core="sap.ui.core"
     xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
     xmlns="sap.m">
@@ -8,12 +9,38 @@
         <f:title>
             <f:DynamicPageTitle>
                 <f:heading>
-                    <Title text="Empréstimo"/>
+                    <Title text="Movimentações"/>
                 </f:heading>
+                <f:actions>
+                    <Button visible="{= ${device>/browser/mobile} ? false: true }" text="Confirmar" type="Emphasized" press="confirm" />
+                </f:actions>
             </f:DynamicPageTitle>
         </f:title>
         <f:content>
-            <Button text="Clique para testar o controller" press="testeController" />
+            <Panel class="sapUiSmallMarginBottom">
+                <form:SimpleForm editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
+                    <Label text="Tipo de movimentação"/>
+                    <Select selectedKey="{form>/Action}" selectionChange="clearFields">
+                        <core:Item key="" text="" enabled="false" />
+                        <core:Item key="borrow" text="Empréstimo" />
+                        <core:Item key="reserve" text="Reserva" />
+                        <core:Item key="devolution" text="Devolução" />
+                    </Select>
+
+                    <Label text="Livro"/>
+                    <ComboBox selectedKey="{form>/IdBook}" items="{combos>/Books}" selectionChange="searchBookBorrow">
+                        <core:Item key="{combos>IdBook}" text="{combos>Title}" />
+                    </ComboBox>
+
+                    <Label text="Membro"/>
+                    <ComboBox enabled="{= ${form>/Action} !== 'devolution'}" selectedKey="{form>/IdSubscription}" items="{combos>/Subscriptions}">
+                        <core:Item key="{combos>IdSubscription}" text="{combos>Users/Name}" />
+                    </ComboBox>
+                </form:SimpleForm>
+                <HBox justifyContent="Center">
+                    <Button visible="{= ${device>/browser/mobile} ? true: false }" text="Confirmar" type="Emphasized" press="confirm" />
+                </HBox>
+            </Panel>
         </f:content>
     </f:DynamicPage>
 </mvc:View>
