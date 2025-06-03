@@ -19,7 +19,7 @@
                 "./*"
             ],
             "_Base/*": [
-                "modules/_Base/*"
+                "modules/Base/*"
             ],
         }
     },

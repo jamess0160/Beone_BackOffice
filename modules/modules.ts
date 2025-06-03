@@ -1,4 +1,4 @@
-import { BaseModule } from "../modules/_Base";
+import { BaseModule } from "../modules/Base";
 import { BibliotecaModule } from "../modules/Biblioteca";
 
 export const modules = [
