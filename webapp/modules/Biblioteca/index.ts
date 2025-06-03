@@ -18,9 +18,25 @@ menuCabecalho.push({
 			url: "#/Biblioteca/Emprestimo",
 		},
 		{
-			name: "Atualizar assinatura",
-			icon: "sap-icon://payment-approval",
-			url: "#/Biblioteca/AtualizarAssinatura",
+			name: "Relatórios",
+			icon: "sap-icon://add-document",
+			items: [
+				{
+					name: "Relatório de Emprestimos",
+					icon: "sap-icon://add-document",
+					url: "#/Biblioteca/RelatorioEmprestimos",
+				},
+				{
+					name: "Relatório de multas",
+					icon: "sap-icon://add-document",
+					url: "#/Biblioteca/RelatorioMultas",
+				},
+				{
+					name: "Relatório de Reservas",
+					icon: "sap-icon://add-document",
+					url: "#/Biblioteca/RelatorioReservas",
+				},
+			],
 		},
 	],
 });
@@ -43,9 +59,21 @@ menuInicial.push({
 			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
-			titulo: "Atualizar assinatura",
-			icone: "sap-icon://payment-approval",
-			url: "#/Biblioteca/AtualizarAssinatura",
+			titulo: "Relatório de Emprestimos",
+			icone: "sap-icon://add-document",
+			url: "#/Biblioteca/RelatorioEmprestimos",
+			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+		},
+		{
+			titulo: "Relatório de multas",
+			icone: "sap-icon://add-document",
+			url: "#/Biblioteca/RelatorioMultas",
+			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+		},
+		{
+			titulo: "Relatório de Reservas",
+			icone: "sap-icon://add-document",
+			url: "#/Biblioteca/RelatorioReservas",
 			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 	],
@@ -65,9 +93,21 @@ export const BibliotecaModuleRoutes: FrameRoute[] = [
 		view: "Biblioteca.pages.Emprestimo.index",
 	},
 	{
-		pattern: "Biblioteca/AtualizarAssinatura",
-		name: "AtualizarAssinatura",
-		viewId: "AtualizarAssinatura",
-		view: "Biblioteca.pages.AtualizarAssinatura.index",
+		pattern: "Biblioteca/RelatorioEmprestimos",
+		name: "RelatorioEmprestimos",
+		viewId: "RelatorioEmprestimos",
+		view: "Biblioteca.pages.RelatorioEmprestimos.index",
+	},
+	{
+		pattern: "Biblioteca/RelatorioMultas",
+		name: "RelatorioMultas",
+		viewId: "RelatorioMultas",
+		view: "Biblioteca.pages.RelatorioMultas.index",
+	},
+	{
+		pattern: "Biblioteca/RelatorioReservas",
+		name: "RelatorioReservas",
+		viewId: "RelatorioReservas",
+		view: "Biblioteca.pages.RelatorioReservas.index",
 	},
 ];
