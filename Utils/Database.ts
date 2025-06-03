@@ -27,6 +27,7 @@ export namespace Database {
     export interface Subscriptions {
         IdSubscription: number
         IdUser: number
+        ExpirationDate: string | Date
         CreatedDate: string | Date
         UpdatedDate: string | Date
     }

@@ -1,6 +1,6 @@
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 import { class_Biblioteca_Subscriptions_model } from "../../Subscriptions.model"
-import { class_Base_User_model } from "root/modules/_Base/routes/Users/Users.model"
+import { class_Base_User_model } from "root/modules/Base/routes/Users/Users.model"
 
 export class DeleteSubscription {
     public async run(IdSubscription: number) {

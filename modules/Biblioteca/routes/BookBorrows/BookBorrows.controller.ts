@@ -1,6 +1,6 @@
 import { Request, Response } from "express"
 import { Biblioteca_BookBorrows_model } from './BookBorrows.model'
-import { CreateBookBorrow } from "./sections/POST/create"
+import { CreateBookBorrow } from "./sections/POST/create/create"
 import { ReturnBook } from "./sections/PUT/returnBook"
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 
@@ -13,7 +13,7 @@ class Controller {
     }
 
     create = async (req: Request, res: Response) => {
-        res.json(await KnexConnection.transaction((tx) => new CreateBookBorrow(tx).run(req.body)))
+        res.json(await KnexConnection.transaction((tx) => new CreateBookBorrow(tx).run(req.body, res.locals.user_id)))
     }
 
     returnBook = async (req: Request, res: Response) => {

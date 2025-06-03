@@ -1,4 +1,4 @@
-import { Base_User_model } from "root/modules/_Base/routes/Users/Users.model";
+import { Base_User_model } from "root/modules/Base/routes/Users/Users.model";
 import { Biblioteca_Subscriptions_model } from "../../Subscriptions.model";
 import { SubscriptionTypes } from "../types";
 

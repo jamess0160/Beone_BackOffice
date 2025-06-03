@@ -3,14 +3,14 @@ import { Database } from "root/Utils/Database"
 
 export class class_Biblioteca_LateFines_model extends BaseModel {
 
-    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.LateFines>("LateFines").orderBy("IdPaidFine")
+    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.LateFines>("LateFines").orderBy("IdLateFine")
 
     getAllActive() {
         return this.BaseQuery.clone()
     }
 
-    getUnique(IdPaidFine: number) {
-        return this.BaseQuery.clone().where("IdPaidFine", IdPaidFine).first()
+    getUnique(IdLateFine: number) {
+        return this.BaseQuery.clone().where("IdLateFine", IdLateFine).first()
     }
 
     getAllUnpaid() {
@@ -21,12 +21,12 @@ export class class_Biblioteca_LateFines_model extends BaseModel {
         return this.KnexConnection.insert(records).into("LateFines")
     }
 
-    update(IdPaidFine: number, record: Partial<Database.LateFines>) {
-        return this.KnexConnection.update(record).from("LateFines").where("IdPaidFine", IdPaidFine)
+    update(IdLateFine: number, record: Partial<Database.LateFines>) {
+        return this.KnexConnection.update(record).from("LateFines").where("IdLateFine", IdLateFine)
     }
 
-    delete(IdPaidFine: number) {
-        return this.KnexConnection.from("LateFines").del().where("IdPaidFine", IdPaidFine)
+    delete(IdLateFine: number) {
+        return this.KnexConnection.from("LateFines").del().where("IdLateFine", IdLateFine)
     }
 }
 

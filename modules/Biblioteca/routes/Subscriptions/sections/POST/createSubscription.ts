@@ -1,7 +1,8 @@
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection";
 import { SubscriptionTypes } from "../types";
-import { class_Base_User_model } from "root/modules/_Base/routes/Users/Users.model";
+import { class_Base_User_model } from "root/modules/Base/routes/Users/Users.model";
 import { class_Biblioteca_Subscriptions_model } from "../../Subscriptions.model";
+import moment from "moment";
 
 export class CreateSubscription {
     public run(data: SubscriptionTypes.RecordData) {
@@ -14,7 +15,10 @@ export class CreateSubscription {
                 Cellphone: data.Cellphone,
             }).returning("*")
 
-            await Biblioteca_Subscriptions_model.create({ IdUser })
+            await Biblioteca_Subscriptions_model.create({
+                IdUser: IdUser,
+                ExpirationDate: moment().startOf("day").add(3, "month").toDate(),
+            })
 
             return { msg: "sucesso!" }
         })
