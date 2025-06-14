@@ -1,8 +1,7 @@
 import { FrameRoute } from "..";
-import { menuCabecalho } from "../base/pages/app/src/menuCabecalho";
-import { menuInicial } from "../base/pages/menuInicial/src/menuInicial";
+import { modulesMenus } from "../base/utils/modulesMenus";
 
-menuCabecalho.push({
+modulesMenus.push({
 	name: "Biblioteca",
 	position: 2,
 	icon: "sap-icon://education",
@@ -11,70 +10,38 @@ menuCabecalho.push({
 			name: "Cadastro",
 			icon: "sap-icon://add-coursebook",
 			url: "#/Biblioteca/Cadastro",
+			description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
 			name: "Empréstimos e reservas",
 			icon: "sap-icon://bookmark-2",
 			url: "#/Biblioteca/Emprestimo",
+			description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
 			name: "Relatórios",
 			icon: "sap-icon://add-document",
+			description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 			items: [
 				{
 					name: "Relatório de Emprestimos",
 					icon: "sap-icon://add-document",
 					url: "#/Biblioteca/RelatorioEmprestimos",
+					description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				},
 				{
 					name: "Relatório de multas",
 					icon: "sap-icon://add-document",
 					url: "#/Biblioteca/RelatorioMultas",
+					description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				},
 				{
 					name: "Relatório de Reservas",
 					icon: "sap-icon://add-document",
 					url: "#/Biblioteca/RelatorioReservas",
+					description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 				},
 			],
-		},
-	],
-});
-
-menuInicial.push({
-	name: "Biblioteca",
-	position: 2,
-	icon: "sap-icon://education",
-	items: [
-		{
-			titulo: "Cadastro",
-			icone: "sap-icon://add-coursebook",
-			url: "#/Biblioteca/Cadastro",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-		},
-		{
-			titulo: "Empréstimos e reservas",
-			icone: "sap-icon://bookmark-2",
-			url: "#/Biblioteca/Emprestimo",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-		},
-		{
-			titulo: "Relatório de Emprestimos",
-			icone: "sap-icon://add-document",
-			url: "#/Biblioteca/RelatorioEmprestimos",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-		},
-		{
-			titulo: "Relatório de multas",
-			icone: "sap-icon://add-document",
-			url: "#/Biblioteca/RelatorioMultas",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-		},
-		{
-			titulo: "Relatório de Reservas",
-			icone: "sap-icon://add-document",
-			url: "#/Biblioteca/RelatorioReservas",
-			descricao: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 	],
 });
@@ -96,18 +63,18 @@ export const BibliotecaModuleRoutes: FrameRoute[] = [
 		pattern: "Biblioteca/RelatorioEmprestimos",
 		name: "RelatorioEmprestimos",
 		viewId: "RelatorioEmprestimos",
-		view: "Biblioteca.pages.RelatorioEmprestimos.index",
+		view: "Biblioteca.pages.Relatorios.RelatorioEmprestimos.index",
 	},
 	{
 		pattern: "Biblioteca/RelatorioMultas",
 		name: "RelatorioMultas",
 		viewId: "RelatorioMultas",
-		view: "Biblioteca.pages.RelatorioMultas.index",
+		view: "Biblioteca.pages.Relatorios.RelatorioMultas.index",
 	},
 	{
 		pattern: "Biblioteca/RelatorioReservas",
 		name: "RelatorioReservas",
 		viewId: "RelatorioReservas",
-		view: "Biblioteca.pages.RelatorioReservas.index",
+		view: "Biblioteca.pages.Relatorios.RelatorioReservas.index",
 	},
 ];
