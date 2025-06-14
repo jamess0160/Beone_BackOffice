@@ -3,10 +3,10 @@ import AppController from "../../config.controller";
 import Control from "sap/ui/core/Control";
 import { events } from "bti_framework/utils/events";
 import { Base_Users_Connections } from "bti_framework/modules/base/connections/users.connection";
-import { MenuCabecalho, menuCabecalho } from "../../src/menuCabecalho";
 import { UserSelf } from "bti_framework/modules/base/connections/users.connection";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import { utils } from "bti_framework/utils/Utils/Utils";
+import { modulesMenus } from "bti_framework/modules/base/utils/modulesMenus";
 
 export class ConfigView extends BaseSection<AppController> {
 
@@ -38,9 +38,9 @@ export class ConfigView extends BaseSection<AppController> {
     }
 
     private async setSideMenuData() {
-        menuCabecalho.onPush(() => this.setSideMenuData())
+        modulesMenus.onPush(() => this.setSideMenuData())
 
-        this.instance.getModel("menu_lateral").setData(menuCabecalho.get())
+        this.instance.getModel("menu_lateral").setData(modulesMenus.get())
     }
 
     private async loadUserData(): Promise<void> {

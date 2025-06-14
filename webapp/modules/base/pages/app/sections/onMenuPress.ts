@@ -2,15 +2,15 @@ import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import AppController from "../config.controller";
 import Event from "sap/ui/base/Event";
 import Button, { $ButtonPressEventParameters } from "sap/m/Button";
-import { MenuCabecalho } from "../src/menuCabecalho";
 import MenuItem from "sap/m/MenuItem";
 import Menu from "sap/m/Menu";
+import { ModuleMenuItem } from "bti_framework/modules/base/utils/modulesMenus";
 
 export class onMenuPress extends BaseSection<AppController> {
 
 	run(event: Event<$ButtonPressEventParameters>) {
 		let button = event.getSource() as Button
-		let items = button.data("items") as MenuCabecalho[]
+		let items = button.data("items") as ModuleMenuItem[]
 		let url = button.data("url") as string
 
 		if (!items) {
@@ -27,14 +27,14 @@ export class onMenuPress extends BaseSection<AppController> {
 		menu.openBy(button, false)
 	}
 
-	private generateItem(item: Omit<MenuCabecalho, "position">): MenuItem {
+	private generateItem(item: ModuleMenuItem): MenuItem {
 
 		let menuItem = new MenuItem({
 			text: item.name,
 			icon: item.icon,
 		})
 
-		if (item.items) {
+		if ('items' in item) {
 			item.items.forEach(subItem => {
 				menuItem.addItem(this.generateItem(subItem))
 			});

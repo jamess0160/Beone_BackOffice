@@ -7,7 +7,7 @@
   "scripts": {
     "install": "cd webapp && npx bower install",
     "build": "ui5 build --clean-dest",
-    "start": "ui5 serve --port 8080 -o index.html",
+    "start": "ui5 serve --accept-remote-connections --port 8080 -o index.html",
     "ts": "tsc --noEmit"
   },
   "devDependencies": {

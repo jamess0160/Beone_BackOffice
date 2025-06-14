@@ -1,8 +1,7 @@
 import { FrameRoute } from "..";
-import { menuCabecalho } from "./pages/app/src/menuCabecalho";
-import { menuInicial } from "./pages/menuInicial/src/menuInicial";
+import { modulesMenus } from "./utils/modulesMenus";
 
-menuCabecalho.push({
+modulesMenus.push({
     name: "Início",
     position: 1,
     icon: "sap-icon://home",
@@ -11,42 +10,26 @@ menuCabecalho.push({
             name: "Menu",
             icon: "sap-icon://home",
             url: "#/menu",
+            description: "Menu inicial",
         },
         {
             name: "Cadastros",
             icon: "sap-icon://accelerated",
+            description: "Menu de cadastros",
             items: [
                 {
                     name: "Cadastros Operacionais",
                     icon: "sap-icon://building",
                     url: "#/cadastros/operacionais",
+                    description: "Aqui você pode acessar os cadastros operacionais"
                 },
                 {
                     name: "Cadastros de Usuários",
                     icon: "sap-icon://company-view",
                     url: "#/cadastros/usuarios",
+                    description: "Aqui você pode acessar os cadastros de usuários"
                 }
             ]
-        }
-    ]
-})
-
-menuInicial.push({
-    name: "Início",
-    position: 1,
-    icon: "sap-icon://home",
-    items: [
-        {
-            titulo: "Cadastros Operacionais",
-            icone: "sap-icon://building",
-            url: "#/cadastros/operacionais",
-            descricao: "Aqui você pode acessar os cadastros operacionais"
-        },
-        {
-            titulo: "Cadastros de Usuários",
-            icone: "sap-icon://company-view",
-            url: "#/cadastros/usuarios",
-            descricao: "Aqui você pode acessar os cadastros de usuários"
         }
     ]
 })
