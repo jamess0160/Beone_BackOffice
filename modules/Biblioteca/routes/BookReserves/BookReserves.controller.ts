@@ -1,17 +1,18 @@
 import { Request, Response } from "express"
-import { Biblioteca_BookReserves_model } from './BookReserves.model'
 import { CreateBookReserve } from "./sections/POST/create"
+import { GetBookReserveReport } from "./sections/POST/getReport"
 
 class Controller {
 
     private readonly Create = new CreateBookReserve()
+    private readonly GetBookReserveReport = new GetBookReserveReport()
 
     create = async (req: Request, res: Response) => {
-        res.json(await this.Create.run(req.body))
+        res.json(await this.Create.run(req.body, res.locals.user_id))
     }
 
-    delete = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_BookReserves_model.delete(parseInt(req.params.IdBookReserve)))
+    getReport = async (req: Request, res: Response) => {
+        res.json(await this.GetBookReserveReport.run(req.body))
     }
 }
 

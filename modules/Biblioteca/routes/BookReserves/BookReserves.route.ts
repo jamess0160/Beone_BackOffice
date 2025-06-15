@@ -7,4 +7,4 @@ export const Biblioteca_BookReserves_route = express()
 
 Biblioteca_BookReserves_route.post("/Biblioteca/BookReserves", Biblioteca_BookReserves_schema.create, AsyncHandler(Biblioteca_BookReserves_controller.create))
 
-Biblioteca_BookReserves_route.delete("/Biblioteca/BookReserves/IdBookReserve=:IdBookReserve", Biblioteca_BookReserves_schema.remove, AsyncHandler(Biblioteca_BookReserves_controller.delete))
+Biblioteca_BookReserves_route.post("/Biblioteca/BookReserves/report", Biblioteca_BookReserves_schema.getReport, AsyncHandler(Biblioteca_BookReserves_controller.getReport))

@@ -3,7 +3,7 @@ import { Database } from "root/Utils/Database"
 
 export class class_Biblioteca_BookReserves_model extends BaseModel {
 
-    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.BookReserves>("BookReserves").where("Active", 1).orderBy("IdBookReserve")
+    private readonly BaseQuery = this.KnexConnection.select("*").from<Database.BookReserves>("BookReserves").orderBy("IdBookReserve", "asc")
 
     getAllActive() {
         return this.BaseQuery.clone()

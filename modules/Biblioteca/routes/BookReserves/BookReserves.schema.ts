@@ -10,9 +10,12 @@ class Schema {
         }))
     ]
 
-    public readonly remove = [
-        joiController.validateParams(Joi.object({
-            IdBookReserve: Joi.number().integer().positive().required()
+    public readonly getReport = [
+        joiController.validateBody(Joi.object({
+            startDate: Joi.string().required(),
+            endDate: Joi.string().required(),
+            IdsBooks: Joi.array().items(Joi.number().integer().positive()).optional(),
+            IdsSubscriptions: Joi.array().items(Joi.number().integer().positive()).optional(),
         }))
     ]
 }
