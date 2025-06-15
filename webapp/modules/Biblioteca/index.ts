@@ -1,6 +1,5 @@
 import { FrameRoute } from "..";
 import { modulesMenus } from "../base/utils/modulesMenus";
-
 modulesMenus.push({
 	name: "Biblioteca",
 	position: 2,
@@ -16,6 +15,12 @@ modulesMenus.push({
 			name: "Movimentações de livros",
 			icon: "sap-icon://bookmark-2",
 			url: "#/Biblioteca/Movimentacoes",
+			description: "",
+		},
+		{
+			name: "Consulta de livros",
+			icon: "sap-icon://search",
+			url: "#/Biblioteca/ConsultaLivros",
 			description: "",
 		},
 		{
@@ -76,5 +81,11 @@ export const BibliotecaModuleRoutes: FrameRoute[] = [
 		name: "RelatorioReservas",
 		viewId: "RelatorioReservas",
 		view: "Biblioteca.pages.Relatorios.RelatorioReservas.index",
+	},
+	{
+		pattern: "Biblioteca/ConsultaLivros",
+		name: "ConsultaLivros",
+		viewId: "ConsultaLivros",
+		view: "Biblioteca.pages.ConsultaLivros.index",
 	},
 ];
