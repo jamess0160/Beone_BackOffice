@@ -110,10 +110,11 @@ interface HandleErrorOptions {
 }
 
 export class APIError {
-    msg: string
-    status: number
-    data: any
-    userErrorData?: any[]
+    msg: BTIErrorOptions['msg']
+    status: BTIErrorOptions['status']
+    data: BTIErrorOptions['data']
+    type?: BTIErrorOptions['type']
+    userErrorData?: BTIErrorOptions['userErrorData']
 
     constructor(options: BTIErrorOptions) {
 
@@ -122,6 +123,7 @@ export class APIError {
         this.msg = options.msg
         this.status = options.status
         this.data = options.data
+        this.type = options.type
         this.userErrorData = options.userErrorData
     }
 }
@@ -129,6 +131,7 @@ export class APIError {
 interface BTIErrorOptions {
     msg: string,
     status: number,
+    type?: "warning" | "information" | "success"
     data?: any
     userErrorData?: any[]
 }
