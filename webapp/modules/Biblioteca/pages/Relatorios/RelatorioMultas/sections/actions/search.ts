@@ -35,7 +35,7 @@ export class Search extends BaseSection<RelatorioMultasController> {
     private isFormValid(data: RelatorioMultasTypes.FormData) {
 
         if (!data.startDate || !data.endDate) {
-            MessageBox.warning("Preencha os campos de data e o campo de empresa para continuar!")
+            MessageBox.warning("Preencha os campos de data para continuar!")
             return false
         }
 
