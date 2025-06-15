@@ -56,7 +56,8 @@ export class ValidateSubscription {
 
         if (result === "Não") {
             throw new APIError({
-                msg: "Emprestimo cancelado!",
+                msg: "Operação cancelado!",
+                type: "information",
                 status: 406
             })
         }

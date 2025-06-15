@@ -14,6 +14,7 @@ export class PayFine {
         if (action === "Não") {
             throw new APIError({
                 msg: "Operação cancelada!",
+                type: "information",
                 status: 406,
             })
         }
