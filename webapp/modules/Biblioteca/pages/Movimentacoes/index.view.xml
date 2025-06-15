@@ -20,20 +20,21 @@
             <Panel class="sapUiSmallMarginBottom">
                 <form:SimpleForm editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
                     <Label text="Tipo de movimentação"/>
-                    <Select selectedKey="{form>/Action}" selectionChange="clearFields">
+                    <Select selectedKey="{form>/Action}" change="onActionChange">
                         <core:Item key="" text="" enabled="false" />
                         <core:Item key="borrow" text="Empréstimo" />
                         <core:Item key="reserve" text="Reserva" />
                         <core:Item key="devolution" text="Devolução" />
+                        <core:Item key="finePayment" text="Pagamento de multa" />
                     </Select>
 
                     <Label text="Livro"/>
-                    <ComboBox selectedKey="{form>/IdBook}" items="{combos>/Books}" selectionChange="searchBookBorrow">
+                    <ComboBox id="bookCombo" selectedKey="{form>/IdBook}" items="{combos>/Books}" selectionChange="searchBookBorrow">
                         <core:Item key="{combos>IdBook}" text="{combos>Title}" />
                     </ComboBox>
 
                     <Label text="Membro"/>
-                    <ComboBox enabled="{= ${form>/Action} !== 'devolution'}" selectedKey="{form>/IdSubscription}" items="{combos>/Subscriptions}">
+                    <ComboBox id="subscriptionCombo" selectedKey="{form>/IdSubscription}" items="{combos>/Subscriptions}">
                         <core:Item key="{combos>IdSubscription}" text="{combos>Users/Name}" />
                     </ComboBox>
                 </form:SimpleForm>
