@@ -1,11 +1,11 @@
 import { BaseSection } from "bti_framework/utils/base/BaseSection";
-import EmprestimoController from "../config.controller";
+import MovimentacaoController from "../config.controller";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import { utils } from "bti_framework/utils/Utils/Utils";
 import { Biblioteca_Subscriptions_Connections } from "bti_framework/modules/Biblioteca/connections/Subscriptions.connection";
 import { Biblioteca_Books_Connections } from "bti_framework/modules/Biblioteca/connections/Books.connection";
 
-export class OnInit extends BaseSection<EmprestimoController> {
+export class OnInit extends BaseSection<MovimentacaoController> {
     public async run() {
         this.createModels()
         this.loadCombos()

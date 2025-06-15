@@ -1,12 +1,12 @@
 import { BaseSection } from "bti_framework/utils/base/BaseSection";
-import EmprestimoController from "../config.controller";
+import MovimentacaoController from "../config.controller";
 import { utils } from "bti_framework/utils/Utils/Utils";
 import { EmprestimoTypes } from "./types";
 import MessageBox from "sap/m/MessageBox";
 import { Biblioteca_BookBorrows_Connections } from "bti_framework/modules/Biblioteca/connections/BookBorrows.connection";
 import { Biblioteca_BookReserves_Connections } from "bti_framework/modules/Biblioteca/connections/BookReserves.connection";
 
-export class Confirm extends BaseSection<EmprestimoController> {
+export class Confirm extends BaseSection<MovimentacaoController> {
 
     private readonly actionMessages: Record<EmprestimoTypes.Formdata['Action'], string> = {
         borrow: "emprestado",
