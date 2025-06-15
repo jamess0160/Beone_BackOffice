@@ -9,6 +9,14 @@ class Schema {
         }))
     ]
 
+    public readonly getReport = [
+        joiController.validateBody(Joi.object({
+            startDate: Joi.string().required(),
+            endDate: Joi.string().required(),
+            IdsBooks: Joi.array().items(Joi.number()).optional(),
+        }))
+    ]
+
     public readonly create = [
         joiController.validateBody(Joi.object({
             IdBook: Joi.number().integer().positive().required(),
