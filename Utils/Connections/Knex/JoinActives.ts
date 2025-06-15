@@ -1,7 +1,7 @@
 import { MaybeArray } from "root/Utils/Base";
 import knex from "knex";
 import { DBTypes } from "./KnexConnection";
-import { Utils } from "root/Utils/Utils";
+import { Utils } from "root/Utils/Utils/Utils";
 
 export class JoinActives {
 

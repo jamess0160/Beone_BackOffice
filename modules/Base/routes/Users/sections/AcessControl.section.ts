@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { Utils } from 'root/Utils/Utils'
+import { Utils } from 'root/Utils/Utils/Utils'
 
 Utils.configEnv()
 

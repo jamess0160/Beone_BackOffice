@@ -1,9 +1,12 @@
 import { config } from 'dotenv'
 import path from "path";
 import fs from 'fs/promises'
+import { Formatters } from './formatters';
 
 //  Funções de utilidades do projeto
 export namespace Utils {
+
+    export const formatters = new Formatters()
 
     //#region Utils functions
 

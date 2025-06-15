@@ -1,5 +1,5 @@
 import knex from 'knex'
-import { Utils } from 'root/Utils/Utils'
+import { Utils } from 'root/Utils/Utils/Utils'
 import { JoinActives } from './JoinActives'
 
 Utils.configEnv()

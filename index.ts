@@ -1,6 +1,6 @@
 import { server } from "./Utils/server"
 import { Logs } from "./Utils/Logs"
-import { Utils } from "./Utils/Utils"
+import { Utils } from "./Utils/Utils/Utils"
 
 Utils.configEnv()
 

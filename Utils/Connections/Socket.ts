@@ -1,5 +1,5 @@
 import { Server, Socket as SocketType } from "socket.io"
-import { Utils } from "../Utils"
+import { Utils } from "../Utils/Utils"
 
 Utils.configEnv()
 
