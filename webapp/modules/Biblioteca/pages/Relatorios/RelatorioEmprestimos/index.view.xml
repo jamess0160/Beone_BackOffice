@@ -10,6 +10,10 @@
                 <f:heading>
                     <Title text="Relatório de Emprestimos"/>
                 </f:heading>
+                <f:actions>
+                    <Button text="Limpar" press="clearAll" />
+                    <Button text="Pesquisar" type="Emphasized" press="search" />
+                </f:actions>
             </f:DynamicPageTitle>
         </f:title>
         <f:header>

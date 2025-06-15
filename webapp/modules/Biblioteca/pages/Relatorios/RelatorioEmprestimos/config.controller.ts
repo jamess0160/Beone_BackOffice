@@ -1,53 +1,37 @@
 import BaseController from "bti_framework/utils/base/BaseController";
-import MessageBox from "sap/m/MessageBox";
-import { RelatorioEmprestimosTypes } from "./sections/type";
-import moment from "moment";
-import DatePicker from "sap/m/DatePicker";
 import Event from "sap/ui/base/Event";
 import { $ComboBoxSelectionChangeEventParameters } from "sap/m/ComboBox";
+import { ValidateDate } from "./sections/fields/validateDate";
+import { ClearAll } from "./sections/actions/clearAll";
+import { OnDateRangeChange } from "./sections/fields/onDateRangeChange";
+import { OnInit } from "./sections/onInit";
+import { Search } from "./sections/actions/search";
 
 export default class RelatorioEmprestimosController extends BaseController {
 
-    public onInit(): void { }
+    private readonly OnInit = new OnInit(this)
+    private readonly ClearAll = new ClearAll(this)
+    private readonly ValidateDate = new ValidateDate(this)
+    private readonly OnDateRangeChange = new OnDateRangeChange(this)
+    private readonly Search = new Search(this)
+
+    public onInit(): void {
+        this.OnInit.run()
+    }
+
+    public clearAll() {
+        this.ClearAll.run()
+    }
+
+    public search() {
+        this.Search.run()
+    }
 
     public validateDate(type: "start" | "end") {
-        let formData: RelatorioEmprestimosTypes.FormData = this.getModel("form").getData()
-
-        if (type === "start" && formData.endDate) {
-            return
-        }
-
-        if (type === "end" && formData.startDate) {
-            return
-        }
-
-        if (type === "start") {
-            let dateDiff = moment(formData.startDate, "DD/MM/YYYY").diff(moment(), "days")
-
-            if (dateDiff > 0) {
-                return
-            }
-
-            this.getById<DatePicker>("endDate").setValue(new Date().toLocaleDateString('pt-br'))
-        }
-
-        if (type === "end") {
-            let dateDiff = moment(formData.endDate, "DD/MM/YYYY").diff(moment(), "days")
-
-            if (dateDiff < 0) {
-                return
-            }
-
-            this.getById<DatePicker>("startDate").setValue(new Date().toLocaleDateString('pt-br'))
-        }
+        this.ValidateDate.run(type)
     }
 
     public onDateRangeChange(event: Event<$ComboBoxSelectionChangeEventParameters>) {
-        let item = event.getParameter("selectedItem")
-
-        let bool = Boolean(item?.getKey())
-
-        this.getById<DatePicker>("startDate").setEnabled(!bool)
-        this.getById<DatePicker>("endDate").setEnabled(!bool)
+        this.OnDateRangeChange.run(event)
     }
 }
