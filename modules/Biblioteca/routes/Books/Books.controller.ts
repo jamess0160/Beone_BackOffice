@@ -3,11 +3,18 @@ import { Biblioteca_Books_model } from './Books.model'
 import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 import { CreateBook } from "./sections/POST/createBook"
 import { UpdateBook } from "./sections/PUT/updateBook"
+import { SearchBooks } from "./sections/GET/searchBooks"
 
 class Controller {
 
+    private readonly SearchBooks = new SearchBooks()
+
     getAllActive = async (req: Request, res: Response) => {
         res.json(await Biblioteca_Books_model.getAllActive())
+    }
+
+    searchBooks = async (req: Request, res: Response) => {
+        res.json(await this.SearchBooks.run((req.query.Search as string)))
     }
 
     getAllRegister = async (req: Request, res: Response) => {

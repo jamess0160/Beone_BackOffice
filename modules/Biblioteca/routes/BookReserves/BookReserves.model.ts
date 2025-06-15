@@ -17,6 +17,15 @@ export class class_Biblioteca_BookReserves_model extends BaseModel {
         return this.BaseQuery.clone().where("IdBook", IdBook).where("Finished", false)
     }
 
+    getLastFromBooks(IdsBooks: number[]) {
+        return this.BaseQuery.clone().whereIn("IdBookReserve", this.KnexConnection
+            .from<Database.BookReserves>("BookReserves")
+            .max("IdBookReserve")
+            .whereIn("IdBook", IdsBooks)
+            .groupBy("IdBook")
+        )
+    }
+
     create(records: MaybeArray<Partial<Database.BookReserves>>) {
         return this.KnexConnection.insert(records).into("BookReserves")
     }

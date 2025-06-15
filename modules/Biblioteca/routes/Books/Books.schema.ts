@@ -5,6 +5,12 @@ class Schema {
 
     public readonly getAll = []
 
+    public readonly searchBooks = [
+        joiController.validateQuery(Joi.object({
+            Search: Joi.string().optional(),
+        }))
+    ]
+
     public readonly create = [
         joiController.validateBody(Joi.object({
             Title: Joi.string().required(),
