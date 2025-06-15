@@ -1,7 +1,6 @@
 import { APIError } from "root/Utils/Logs";
 import moment from "moment";
 import { class_Biblioteca_BookBorrows_model } from "../../../BookBorrows.model";
-import { BookBorrowTypes } from "../../types";
 import { KnexConnectionType } from "root/Utils/Connections/Knex/KnexConnection";
 import { class_Biblioteca_BookReserves_model } from "../../../../BookReserves/BookReserves.model";
 import { ValidateSubscription } from "./validateSubscription";
@@ -19,7 +18,7 @@ export class CreateBookBorrow {
         this.ValidateSubscription = new ValidateSubscription(tx)
     }
 
-    public async run(data: BookBorrowTypes.Create, IdOperatorUser: number) {
+    public async run(data: Create, IdOperatorUser: number) {
 
         await this.validateLastBookBorrow(data.IdBook)
 
@@ -57,4 +56,9 @@ export class CreateBookBorrow {
         }
     }
 
+}
+
+interface Create {
+    IdBook: number
+    IdSubscription: number
 }
