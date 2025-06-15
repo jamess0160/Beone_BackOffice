@@ -13,7 +13,7 @@ class Schema {
         joiController.validateBody(Joi.object({
             startDate: Joi.string().required(),
             endDate: Joi.string().required(),
-            IdsBooks: Joi.array().items(Joi.number()).optional(),
+            IdsBooks: Joi.array().items(Joi.number().integer().positive()).optional(),
         }))
     ]
 

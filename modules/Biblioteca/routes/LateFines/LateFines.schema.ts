@@ -7,7 +7,13 @@ class Schema {
         joiController.validateBody(Joi.object({
             startDate: Joi.string().required(),
             endDate: Joi.string().required(),
-            IdsSubscriptions: Joi.array().items(Joi.number()).optional(),
+            IdsSubscriptions: Joi.array().items(Joi.number().integer().positive()).optional(),
+        }))
+    ]
+
+    public readonly payFine = [
+        joiController.validateBody(Joi.object({
+            IdSubscription: Joi.number().integer().positive().required(),
         }))
     ]
 }

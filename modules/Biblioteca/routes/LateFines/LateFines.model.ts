@@ -17,6 +17,15 @@ export class class_Biblioteca_LateFines_model extends BaseModel {
         return this.BaseQuery.clone().whereNull("PaidDate")
     }
 
+    getAllUnpaidFromSubscription(IdSubscription: number) {
+        return this.KnexConnection
+            .select<Database.LateFines[]>("LF.*")
+            .from<Database.LateFines>("LateFines AS LF")
+            .join<Database.BookBorrows>("BookBorrows AS BB", "BB.IdBookBorrow", "LF.IdBookBorrow")
+            .where("BB.IdSubscription", IdSubscription)
+            .whereNull("LF.PaidDate")
+    }
+
     create(records: MaybeArray<Partial<Database.LateFines>>) {
         return this.KnexConnection.insert(records).into("LateFines")
     }
