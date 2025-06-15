@@ -3,23 +3,13 @@ import { joiController } from "root/Utils/joiController"
 
 class Schema {
 
-    public readonly getAllUnpaid = []
-
-    public readonly create = [
+    public readonly getReport = [
         joiController.validateBody(Joi.object({
-            IdUser: Joi.number().integer().positive().required(),
-            IdBookBorrow: Joi.number().integer().positive().required(),
-            FineValue: Joi.number().required()
+            startDate: Joi.string().required(),
+            endDate: Joi.string().required(),
+            IdsSubscriptions: Joi.array().items(Joi.number()).optional(),
         }))
     ]
-
-    public readonly update = [
-        joiController.validateParams(Joi.object({
-            IdPaidFine: Joi.number().integer().positive().required()
-        })),
-        ...this.create
-    ]
-
 }
 
 export const Biblioteca_LateFines_schema = new Schema()

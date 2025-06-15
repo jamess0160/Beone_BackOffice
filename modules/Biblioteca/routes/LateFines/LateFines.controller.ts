@@ -1,18 +1,12 @@
 import { Request, Response } from "express"
-import { Biblioteca_LateFines_model } from './LateFines.model'
+import { GetLateFinesReport } from "./sections/POST/getReport"
 
 class Controller {
 
-    getAllUnpaid = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_LateFines_model.getAllUnpaid())
-    }
+    private readonly GetLateFinesReport = new GetLateFinesReport()
 
-    create = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_LateFines_model.create(req.body))
-    }
-
-    update = async (req: Request, res: Response) => {
-        res.json(await Biblioteca_LateFines_model.update(parseInt(req.params.IdPaidFine), req.body))
+    getReport = async (req: Request, res: Response) => {
+        res.json(await this.GetLateFinesReport.run(req.body))
     }
 
 }

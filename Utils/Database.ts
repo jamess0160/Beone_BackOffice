@@ -77,7 +77,7 @@ export namespace Database {
     }
 
     export interface LateFines {
-        IdPaidFine: number
+        IdLateFine: number
         IdBookBorrow: number
         PaidDate: string | Date
         FineValue: number
