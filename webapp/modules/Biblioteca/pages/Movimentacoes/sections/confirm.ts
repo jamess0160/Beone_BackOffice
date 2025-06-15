@@ -23,6 +23,13 @@ export class Confirm extends BaseSection<MovimentacaoController> {
         finePayment: "paga"
     }
 
+    private readonly actionRequiredFields: Record<EmprestimoTypes.Formdata['Action'], Array<keyof EmprestimoTypes.Formdata>> = {
+        borrow: ["IdBook", "IdSubscription"],
+        devolution: ["IdBook"],
+        reserve: ["IdBook", "IdSubscription"],
+        finePayment: ["IdSubscription"]
+    }
+
     public async run() {
         try {
             this.instance.busy = true
@@ -70,9 +77,18 @@ export class Confirm extends BaseSection<MovimentacaoController> {
     }
 
     private isFormValid(form: EmprestimoTypes.Formdata) {
-        if (!form.Action || !form.IdSubscription) {
-            MessageBox.warning("Por favor, preencha todos os campos para continuar!")
+        if (!form.Action) {
+            MessageBox.warning("Por favor, preencha o campo de tipo de movimentação para continuar!")
             return false
+        }
+
+        let requiredFields = this.actionRequiredFields[form.Action]
+
+        for (let key of requiredFields) {
+            if (!form[key]) {
+                MessageBox.warning("Por favor, preencha todos os campos para continuar!")
+                return false
+            }
         }
 
         return true
