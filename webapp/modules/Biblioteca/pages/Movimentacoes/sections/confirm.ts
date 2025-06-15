@@ -70,7 +70,7 @@ export class Confirm extends BaseSection<MovimentacaoController> {
     }
 
     private isFormValid(form: EmprestimoTypes.Formdata) {
-        if (!form.Action || !form.IdBook || !form.IdSubscription) {
+        if (!form.Action || !form.IdSubscription) {
             MessageBox.warning("Por favor, preencha todos os campos para continuar!")
             return false
         }

@@ -10,24 +10,24 @@ modulesMenus.push({
             name: "Menu",
             icon: "sap-icon://home",
             url: "#/menu",
-            description: "Menu inicial",
+            description: "",
         },
         {
             name: "Cadastros",
             icon: "sap-icon://accelerated",
-            description: "Menu de cadastros",
+            description: "",
             items: [
                 {
                     name: "Cadastros Operacionais",
                     icon: "sap-icon://building",
                     url: "#/cadastros/operacionais",
-                    description: "Aqui você pode acessar os cadastros operacionais"
+                    description: ""
                 },
                 {
                     name: "Cadastros de Usuários",
                     icon: "sap-icon://company-view",
                     url: "#/cadastros/usuarios",
-                    description: "Aqui você pode acessar os cadastros de usuários"
+                    description: ""
                 }
             ]
         }
