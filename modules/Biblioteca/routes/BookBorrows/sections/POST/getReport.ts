@@ -12,7 +12,7 @@ export class GetBookBorrowReport {
                 MemberName: item.Subscriptions?.Users?.Name || "",
                 BorrowDate: item.BorrowDate.toString(),
                 EstimatedReturnDate: item.ExpectedReturnDate.toString(),
-                ReturnDate: item.ReturnDate.toString(),
+                ReturnDate: item.ReturnDate?.toString(),
             }
         })
     }
