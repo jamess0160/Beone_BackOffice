@@ -22,7 +22,7 @@ export class HandleError extends BaseSection<Utils> {
         }
 
         if (error.response.status === 406) {
-            return this.showDetailError("warning", error.response.data.msg, error.response.data.userErrorData)
+            return this.showDetailError(error.response.data)
         }
 
         this.logError(error, title)
@@ -47,25 +47,30 @@ export class HandleError extends BaseSection<Utils> {
         }).catch(() => { })
     }
 
-    private async showError(errorType: keyof MessageBox, message: string, silent?: boolean) {
+    private async showError(errorType: keyof MessageBox, errorMessage: string, silent?: boolean) {
         if (silent || this.errorOnScreen) {
             return
         }
 
         this.errorOnScreen = true
-        await this.instance.asyncMessageBox(errorType, message + "\n\n" + new Date().toLocaleString('pt-br'))
+
+        let message = errorType === "warning" ? errorMessage + "\n\n" + new Date().toLocaleString('pt-br') : errorMessage
+
+        await this.instance.asyncMessageBox(errorType, message)
         this.errorOnScreen = false
     }
 
-    private async showDetailError(errorType: keyof MessageBox, message: string, data?: any[]) {
+    private async showDetailError(errorData: ApiErrorData) {
 
-        if (!data) {
-            return this.showError(errorType, message, false)
+        let type = errorData.type ? errorData.type : "warning"
+
+        if (!errorData.userErrorData) {
+            return this.showError(type, errorData.msg, false)
         }
 
         this.errorOnScreen = true
 
-        let action = await this.instance.asyncMessageBox(errorType, message + "\n\n" + new Date().toLocaleString('pt-br'), {
+        let action = await this.instance.asyncMessageBox(type, errorData.msg + "\n\n" + new Date().toLocaleString('pt-br'), {
             actions: ["Detalhes", "OK"],
             emphasizedAction: "OK"
         })
@@ -75,7 +80,7 @@ export class HandleError extends BaseSection<Utils> {
             return
         }
 
-        let keys = Array.from(new Set(data.flatMap((item) => Object.keys(item))))
+        let keys = Array.from(new Set(errorData.userErrorData.flatMap((item) => Object.keys(item))))
 
         let table = await controlsController.renderTable({
             config: {
@@ -85,7 +90,7 @@ export class HandleError extends BaseSection<Utils> {
             columns: keys.map((item) => {
                 return { label: item, path: item }
             }),
-            data: data
+            data: errorData.userErrorData
         })
 
         let dialog = new Dialog({
@@ -99,4 +104,10 @@ export class HandleError extends BaseSection<Utils> {
 
         dialog.open()
     }
+}
+
+interface ApiErrorData {
+    msg: string
+    type?: "warning" | "information" | "success"
+    userErrorData: any[]
 }
