@@ -8,10 +8,12 @@ import JSONModel from "sap/ui/model/json/JSONModel"
 import Table from "sap/ui/table/Table"
 import { HandleError } from "./sections/handleError"
 import moment from "moment"
+import { Formatters } from "./sections/formatters"
 
 export class Utils {
 
     public readonly HandleError = new HandleError(this)
+    public readonly Formatters = new Formatters()
 
     public pooling<T extends (...params: any[]) => Promise<void>>(poolingFunction: T, intervalMS: int, errorMessage: string, instance: any, ...params: Parameters<T>) {
 
