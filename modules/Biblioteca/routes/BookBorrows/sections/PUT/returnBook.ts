@@ -24,7 +24,7 @@ export class ReturnBook {
 
         if (!lastBookBorrow || lastBookBorrow.ReturnDate) {
             throw new APIError({
-                msg: "Esse livro não empréstado!",
+                msg: "Esse livro não está emprestado!",
                 status: 406,
             })
         }
@@ -46,17 +46,14 @@ export class ReturnBook {
 
         let FineValue = pastWeeks * this.finePerWeek
 
-        let message = `Essa devolução vai gerar uma multa de ${FineValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}, deseja confirmar o pagamento da multa?`
+        let message = `Essa devolução irá gerar uma multa de ${FineValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}, deseja confirmar o pagamento da multa?`
 
         let result = await messageController.sendMessage(message, ["Sim", "Não"], IdUser, "default")
 
-        if (result === "Sim") {
-            return
-        }
-
         await this.Biblioteca_LateFines_model.create({
             IdBookBorrow: lastBookBorrow.IdBook,
-            FineValue: FineValue
+            FineValue: FineValue,
+            PaidDate: result === "Sim" ? new Date() : undefined
         })
     }
 }

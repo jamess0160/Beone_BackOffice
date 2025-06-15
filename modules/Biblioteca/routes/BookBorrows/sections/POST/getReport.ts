@@ -6,13 +6,13 @@ export class GetBookBorrowReport {
         let data = await this.getData(body)
 
         return data.map<ReportResult>((item) => {
-            return <ReportResult>{
+            return {
                 IdBookBorrow: item.IdBookBorrow,
                 BookTitle: item.Books?.Title || "",
                 MemberName: item.Subscriptions?.Users?.Name || "",
-                BorrowDate: item.BorrowDate,
-                EstimatedReturnDate: item.ExpectedReturnDate,
-                ReturnDate: item.ReturnDate,
+                BorrowDate: item.BorrowDate.toString(),
+                EstimatedReturnDate: item.ExpectedReturnDate.toString(),
+                ReturnDate: item.ReturnDate.toString(),
             }
         })
     }
