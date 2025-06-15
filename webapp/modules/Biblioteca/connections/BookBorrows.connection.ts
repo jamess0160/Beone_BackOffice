@@ -7,7 +7,7 @@ class BookBorrowsConnections {
         return data
     }
 
-    public async getReports(body: ReportPayload) {
+    public async getReport(body: ReportPayload) {
         let { data } = await axios.post<ReportResult[]>("/Biblioteca/BookBorrows/report", body)
         return data
     }

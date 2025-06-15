@@ -2,7 +2,7 @@ import { Database } from "bti_framework/utils/Database";
 
 class LateFinesConnections {
 
-    public async getReports(body: ReportPayload) {
+    public async getReport(body: ReportPayload) {
         let { data } = await axios.post<ReportResult[]>("/Biblioteca/LateFines/report", body)
         return data
     }

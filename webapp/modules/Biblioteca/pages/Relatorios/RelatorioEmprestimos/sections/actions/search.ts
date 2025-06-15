@@ -17,7 +17,7 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
                 return
             }
 
-            let data = await Biblioteca_BookBorrows_Connections.getReports({
+            let data = await Biblioteca_BookBorrows_Connections.getReport({
                 startDate: formData.startDate,
                 endDate: formData.endDate,
                 IdsBooks: formData.IdsBooks?.map(Number)
