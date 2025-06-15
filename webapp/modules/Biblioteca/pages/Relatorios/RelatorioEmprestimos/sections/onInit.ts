@@ -10,7 +10,7 @@ export class OnInit extends BaseSection<RelatorioEmprestimosController> {
     public run() {
         this.createModels()
         this.loadCombos()
-        this.loadTable()
+        this.renderTable()
     }
 
     private createModels() {
@@ -29,7 +29,7 @@ export class OnInit extends BaseSection<RelatorioEmprestimosController> {
         }
     }
 
-    private async loadTable() {
+    private async renderTable() {
         let table = await controlsController.renderTable({
             config: {
                 id: "relatorio_emprestimos",

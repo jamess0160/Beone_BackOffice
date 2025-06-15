@@ -8,7 +8,7 @@ class BookBorrowsConnections {
     }
 
     public async getReports(body: ReportPayload) {
-        let { data } = await axios.post<ReportResut[]>("/Biblioteca/BookBorrows/report", body)
+        let { data } = await axios.post<ReportResult[]>("/Biblioteca/BookBorrows/report", body)
         return data
     }
 
@@ -34,7 +34,7 @@ interface ReportPayload {
     IdsBooks?: number[]
 }
 
-interface ReportResut {
+interface ReportResult {
     IdBookBorrow: number
     BookTitle: string
     MemberName: string
