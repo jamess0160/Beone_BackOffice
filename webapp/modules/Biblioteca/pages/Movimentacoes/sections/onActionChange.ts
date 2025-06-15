@@ -2,10 +2,11 @@ import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import MovimentacaoController from "../config.controller";
 import MessageBox from "sap/m/MessageBox";
 import ComboBox from "sap/m/ComboBox";
+import { EmprestimoTypes } from "./types";
 
 export class OnActionChange extends BaseSection<MovimentacaoController> {
 
-    private readonly actionsDictionary: Record<string, () => void> = {
+    private readonly actionsDictionary: Record<EmprestimoTypes.Formdata['Action'], () => void> = {
         borrow: this.borrowAction.bind(this),
         reserve: this.reserveAction.bind(this),
         devolution: this.devolutionAction.bind(this),
@@ -14,7 +15,7 @@ export class OnActionChange extends BaseSection<MovimentacaoController> {
 
     public run() {
 
-        let currentAction = this.instance.getModel("form").getProperty("/Action")
+        let currentAction = this.instance.getModel("form").getProperty("/Action") as EmprestimoTypes.Formdata['Action']
 
         let actionFn = this.actionsDictionary[currentAction]
 

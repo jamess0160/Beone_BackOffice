@@ -6,6 +6,10 @@ class LateFinesConnections {
         let { data } = await axios.post<ReportResult[]>("/Biblioteca/LateFines/report", body)
         return data
     }
+
+    public payFine(IdSubscription: number) {
+        return axios.put("/Biblioteca/LateFines/pay", { IdSubscription })
+    }
 }
 
 export const Biblioteca_LateFines_Connections = new LateFinesConnections()

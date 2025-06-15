@@ -5,13 +5,22 @@ import { EmprestimoTypes } from "./types";
 import MessageBox from "sap/m/MessageBox";
 import { Biblioteca_BookBorrows_Connections } from "bti_framework/modules/Biblioteca/connections/BookBorrows.connection";
 import { Biblioteca_BookReserves_Connections } from "bti_framework/modules/Biblioteca/connections/BookReserves.connection";
+import { Biblioteca_LateFines_Connections } from "bti_framework/modules/Biblioteca/connections/LateFines.connection";
 
 export class Confirm extends BaseSection<MovimentacaoController> {
+
+    private readonly actionItems: Record<EmprestimoTypes.Formdata['Action'], string> = {
+        borrow: "Livro",
+        devolution: "Livro",
+        reserve: "Livro",
+        finePayment: "Multa"
+    }
 
     private readonly actionMessages: Record<EmprestimoTypes.Formdata['Action'], string> = {
         borrow: "emprestado",
         devolution: "devolvido",
-        reserve: "reservado"
+        reserve: "reservado",
+        finePayment: "paga"
     }
 
     public async run() {
@@ -42,7 +51,14 @@ export class Confirm extends BaseSection<MovimentacaoController> {
                 })
             }
 
-            MessageBox.success(`Livro ${this.actionMessages[form.Action]} com sucesso!`)
+            if (form.Action === "finePayment") {
+                await Biblioteca_LateFines_Connections.payFine(Number(form.IdSubscription))
+            }
+
+            let item = this.actionItems[form.Action]
+            let message = this.actionMessages[form.Action]
+
+            MessageBox.success(`${item} ${message} com sucesso!`)
 
             this.instance.getModel("form").setData({})
 
