@@ -1,42 +1,62 @@
 import { APIError } from "root/Utils/Logs"
 import { class_Biblioteca_BookBorrows_model } from "../../BookBorrows.model"
-import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
+import { KnexConnectionType } from "root/Utils/Connections/Knex/KnexConnection"
 import { class_Biblioteca_LateFines_model } from "../../../LateFines/LateFines.model"
 import moment from "moment"
+import { Database } from "root/Utils/Database"
+import { messageController } from "root/modules/Base/routes/Utils/sections/MessageController"
 
 export class ReturnBook {
 
     private readonly lateTolerance = 2
     private readonly finePerWeek = 5
 
-    public run(IdBook: number) {
-        return KnexConnection.transaction(async (tx) => {
-            const Biblioteca_BookBorrows_model = new class_Biblioteca_BookBorrows_model(tx)
-            const Biblioteca_LateFines_model = new class_Biblioteca_LateFines_model(tx)
+    private readonly Biblioteca_BookBorrows_model: class_Biblioteca_BookBorrows_model
+    private readonly Biblioteca_LateFines_model: class_Biblioteca_LateFines_model
 
-            let lastBookBorrow = await Biblioteca_BookBorrows_model.getLastFromBook(IdBook)
+    constructor(tx: KnexConnectionType) {
+        this.Biblioteca_BookBorrows_model = new class_Biblioteca_BookBorrows_model(tx)
+        this.Biblioteca_LateFines_model = new class_Biblioteca_LateFines_model(tx)
+    }
 
-            if (!lastBookBorrow || lastBookBorrow.ReturnDate) {
-                throw new APIError({
-                    msg: "Esse livro não empréstado!",
-                    status: 406,
-                })
-            }
+    public async run(IdBook: number, IdUser: number) {
+        let lastBookBorrow = await this.Biblioteca_BookBorrows_model.getLastFromBook(IdBook)
 
-            await Biblioteca_BookBorrows_model.update(lastBookBorrow.IdBookBorrow, {
-                ReturnDate: new Date()
+        if (!lastBookBorrow || lastBookBorrow.ReturnDate) {
+            throw new APIError({
+                msg: "Esse livro não empréstado!",
+                status: 406,
             })
+        }
 
-            let pastWeeks = moment().diff(moment(lastBookBorrow.ExpectedReturnDate), "weeks")
+        await this.Biblioteca_BookBorrows_model.update(lastBookBorrow.IdBookBorrow, {
+            ReturnDate: new Date()
+        })
 
-            if (pastWeeks >= this.lateTolerance) {
-                await Biblioteca_LateFines_model.create({
-                    IdBookBorrow: lastBookBorrow.IdBook,
-                    FineValue: pastWeeks * this.finePerWeek
-                })
-            }
+        let pastWeeks = moment().diff(moment(lastBookBorrow.ExpectedReturnDate), "weeks")
 
-            return { msg: "Sucesso!" }
+        if (pastWeeks >= this.lateTolerance) {
+            await this.createFine(lastBookBorrow, pastWeeks, IdUser)
+        }
+
+        return { msg: "Sucesso!" }
+    }
+
+    private async createFine(lastBookBorrow: Database.BookBorrows, pastWeeks: number, IdUser: number) {
+
+        let FineValue = pastWeeks * this.finePerWeek
+
+        let message = `Essa devolução vai gerar uma multa de ${FineValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}, deseja confirmar o pagamento da multa?`
+
+        let result = await messageController.sendMessage(message, ["Sim", "Não"], IdUser, "default")
+
+        if (result === "Sim") {
+            return
+        }
+
+        await this.Biblioteca_LateFines_model.create({
+            IdBookBorrow: lastBookBorrow.IdBook,
+            FineValue: FineValue
         })
     }
 }
