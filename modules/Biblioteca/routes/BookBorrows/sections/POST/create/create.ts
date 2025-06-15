@@ -21,6 +21,7 @@ export class CreateBookBorrow {
     public async run(data: Create, IdOperatorUser: number) {
 
         await this.validateLastBookBorrow(data.IdBook)
+        await this.validateBookReserve(data.IdBook, data.IdSubscription)
 
         await this.ValidateSubscription.run(data.IdSubscription, IdOperatorUser)
 
@@ -51,6 +52,27 @@ export class CreateBookBorrow {
         if (lastBookBorrow && !lastBookBorrow.ReturnDate) {
             throw new APIError({
                 msg: `Esse livro não está disponivel para empréstimo! Ele está emprestado para o usuário "${lastBookBorrow.Subscriptions?.Users?.Name}"`,
+                status: 406,
+            })
+        }
+    }
+
+    private async validateBookReserve(IdBook: number, IdSubscription: number) {
+        let currentBookReserve = await this.Biblioteca_BookReserves_model.getActivesFromBook(IdBook).first().joinActives({
+            Subscriptions: {
+                selfPath: "IdSubscription",
+                type: 'single',
+                append(knex) {
+                    return knex.joinActives({
+                        Users: { selfPath: "IdUser", type: "single" }
+                    })
+                },
+            }
+        })
+
+        if (currentBookReserve && currentBookReserve.IdSubscription !== IdSubscription) {
+            throw new APIError({
+                msg: `Esse livro não está disponivel para empréstimo! Ele está reservado para o usuário "${currentBookReserve.Subscriptions?.Users?.Name}"`,
                 status: 406,
             })
         }
