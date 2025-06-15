@@ -1,4 +1,4 @@
-<mvc:View controllerName="bti_framework.modules.Biblioteca.pages.Emprestimo.config"
+<mvc:View controllerName="bti_framework.modules.Biblioteca.pages.Movimentacoes.config"
     xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
     xmlns:f="sap.f"
     xmlns:form="sap.ui.layout.form"

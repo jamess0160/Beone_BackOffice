@@ -13,9 +13,9 @@ modulesMenus.push({
 			description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
-			name: "Empréstimos e reservas",
+			name: "Movimentacões de livros",
 			icon: "sap-icon://bookmark-2",
-			url: "#/Biblioteca/Emprestimo",
+			url: "#/Biblioteca/Movimentacoes",
 			description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 		},
 		{
@@ -54,10 +54,10 @@ export const BibliotecaModuleRoutes: FrameRoute[] = [
 		view: "Biblioteca.pages.Cadastro.index",
 	},
 	{
-		pattern: "Biblioteca/Emprestimo",
-		name: "Emprestimo",
-		viewId: "Emprestimo",
-		view: "Biblioteca.pages.Emprestimo.index",
+		pattern: "Biblioteca/Movimentacoes",
+		name: "Movimentacoes",
+		viewId: "Movimentacoes",
+		view: "Biblioteca.pages.Movimentacoes.index",
 	},
 	{
 		pattern: "Biblioteca/RelatorioEmprestimos",
