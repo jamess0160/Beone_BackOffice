@@ -13,7 +13,7 @@ modulesMenus.push({
 			description: "",
 		},
 		{
-			name: "Movimentacões de livros",
+			name: "Movimentações de livros",
 			icon: "sap-icon://bookmark-2",
 			url: "#/Biblioteca/Movimentacoes",
 			description: "",
