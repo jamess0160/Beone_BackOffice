@@ -18,12 +18,6 @@ modulesMenus.push({
             description: "",
             items: [
                 {
-                    name: "Cadastros Operacionais",
-                    icon: "sap-icon://building",
-                    url: "#/cadastros/operacionais",
-                    description: ""
-                },
-                {
                     name: "Cadastros de Usuários",
                     icon: "sap-icon://company-view",
                     url: "#/cadastros/usuarios",

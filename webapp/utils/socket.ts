@@ -1,4 +1,6 @@
-const envUrl = globalThis.env.urlSocket
+import { ManagerOptions, SocketOptions } from "socket.io-client"
+
+const envConfig = globalThis.env.socketConfig
 
 export class SocketConnection {
     public readonly connection
@@ -18,8 +20,8 @@ export class SocketConnection {
         }
     }
 
-    constructor(url: string = envUrl) {
-        this.connection = io(url)
+    constructor(config: string | Partial<ManagerOptions & SocketOptions> = envConfig) {
+        this.connection = io(config)
         this.setDefaultEvents()
     }
 

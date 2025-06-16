@@ -8,7 +8,7 @@
         <!-- Imagem tela inicial -->
 
         <FlexBox class="menuBanner sapUiTinyMarginTopBottom" justifyContent="Center" height="15rem" alignItems="Center" backgroundDesign="Solid">
-            <Image src="modules/base/pages/menuInicial/src/bti.jpg" width="100%" />
+            <Image src="modules/base/pages/menuInicial/src/BTI.jpg" width="100%" />
         </FlexBox>
 
         <IconTabBar id="iconTab" select="onModuleChange" items="{menuInicial>/}">

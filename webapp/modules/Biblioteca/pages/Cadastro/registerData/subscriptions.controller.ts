@@ -5,7 +5,7 @@ import Input from "sap/m/Input"
 import MaskInput from "sap/m/MaskInput"
 
 export const subscriptions: Cadastro = {
-    childPath: "bti_framework.modules.biblioteca.pages.cadastro.registerData.subscriptions",
+    childPath: "bti_framework.modules.Biblioteca.pages.Cadastro.registerData.Subscriptions",
     data: {
         title: "Cadastro de Membros",
         description: "Aqui você pode cadastrar novos membros",

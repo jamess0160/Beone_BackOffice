@@ -4,7 +4,7 @@
     xmlns="sap.m">
     <Page class="login" showHeader="false">
         <FlexBox class="imglogin sapUiSmallMarginBottom" justifyContent="Center" width="100%">
-            <Image src="modules/base/pages/login/src/bti.jpg" width="60%"/>
+            <Image src="modules/base/pages/login/src/BTI.jpg" width="60%"/>
         </FlexBox>
         <FlexBox justifyContent="Center" renderType="Bare">
             <VBox justifyContent="Center" height="15vh">

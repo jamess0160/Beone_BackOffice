@@ -7,7 +7,7 @@ import Input from "sap/m/Input"
 import Item from "sap/ui/core/Item"
 
 export const books: Cadastro = {
-    childPath: "bti_framework.modules.biblioteca.pages.cadastro.registerData.Books",
+    childPath: "bti_framework.modules.Biblioteca.pages.Cadastro.registerData.Books",
     data: {
         title: "Cadastro de Livros",
         description: "Aqui você pode cadastrar novos livros",
