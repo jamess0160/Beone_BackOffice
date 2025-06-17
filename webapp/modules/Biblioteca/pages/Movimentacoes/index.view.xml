@@ -37,10 +37,10 @@
                     <ComboBox id="subscriptionCombo" selectedKey="{form>/IdSubscription}" items="{combos>/Subscriptions}">
                         <core:Item key="{combos>IdSubscription}" text="{combos>Users/Name}" />
                     </ComboBox>
-                </form:SimpleForm>
-                <HBox>
+                    
+                    <Label text=""/>
                     <Button visible="{= ${device>/browser/mobile} ? true: false }" text="Confirmar" type="Emphasized" press="confirm" />
-                </HBox>
+                </form:SimpleForm>
             </Panel>
         </f:content>
     </f:DynamicPage>
