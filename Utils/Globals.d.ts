@@ -1,6 +1,7 @@
 declare namespace Express {
     interface Locals {
-        user_id: number
-        company_id: number
+        IdUser: number
+        MessageKey: string
+        IdCompany: number
     }
 }

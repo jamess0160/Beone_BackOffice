@@ -32,7 +32,8 @@ class Controller {
             return false
         }
 
-        res.locals.user_id = result.id
+        res.locals.IdUser = result.id
+        res.locals.MessageKey = req.headers['messagekey'] as string
 
         return true
     }
@@ -42,7 +43,7 @@ class Controller {
     }
 
     getSelf = async (req: Request, res: Response) => {
-        res.json(await new GetSelf().run(res.locals.user_id))
+        res.json(await new GetSelf().run(res.locals.IdUser))
     }
 
     checkLogin = async (req: Request, res: Response) => {
@@ -60,7 +61,7 @@ class Controller {
     }
 
     updatePassword = async (req: Request, res: Response) => {
-        res.json(await Base_User_model.update(res.locals.user_id, { Password: req.params.newPassword }))
+        res.json(await Base_User_model.update(res.locals.IdUser, { Password: req.params.newPassword }))
     }
 
     delete = async (req: Request, res: Response) => {

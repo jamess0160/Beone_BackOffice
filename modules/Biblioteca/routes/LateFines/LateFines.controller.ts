@@ -12,7 +12,7 @@ class Controller {
     }
 
     payFine = async (req: Request, res: Response) => {
-        res.json(await this.PayFine.run(req.body.IdSubscription, res.locals.user_id))
+        res.json(await this.PayFine.run(req.body.IdSubscription, res.locals.MessageKey))
     }
 }
 

@@ -19,7 +19,7 @@ export class ReturnBook {
         this.Biblioteca_LateFines_model = new class_Biblioteca_LateFines_model(tx)
     }
 
-    public async run(IdBook: number, IdUser: number) {
+    public async run(IdBook: number, MessageKey: string) {
         let lastBookBorrow = await this.Biblioteca_BookBorrows_model.getLastFromBook(IdBook)
 
         if (!lastBookBorrow || lastBookBorrow.ReturnDate) {
@@ -36,19 +36,19 @@ export class ReturnBook {
         let pastWeeks = moment().diff(moment(lastBookBorrow.ExpectedReturnDate), "weeks")
 
         if (pastWeeks >= this.lateTolerance) {
-            await this.createFine(lastBookBorrow, pastWeeks, IdUser)
+            await this.createFine(lastBookBorrow, pastWeeks, MessageKey)
         }
 
         return { msg: "Sucesso!" }
     }
 
-    private async createFine(lastBookBorrow: Database.BookBorrows, pastWeeks: number, IdUser: number) {
+    private async createFine(lastBookBorrow: Database.BookBorrows, pastWeeks: number, MessageKey: string) {
 
         let FineValue = pastWeeks * this.finePerWeek
 
         let message = `Essa devolução irá gerar uma multa de ${FineValue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}, deseja confirmar o pagamento da multa?`
 
-        let result = await messageController.sendMessage(message, ["Sim", "Não"], IdUser, "default")
+        let result = await messageController.sendMessage(message, ["Sim", "Não"], MessageKey, "default")
 
         await this.Biblioteca_LateFines_model.create({
             IdBookBorrow: lastBookBorrow.IdBook,

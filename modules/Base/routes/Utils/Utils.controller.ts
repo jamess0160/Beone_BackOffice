@@ -10,7 +10,7 @@ class Controller {
     }
 
     receiveResultMessage = async (req: Request, res: Response) => {
-        res.json(await messageController.receiveMessage(res.locals.user_id, req.body.Result))
+        res.json(await messageController.receiveMessage(res.locals.MessageKey, req.body.Result))
     }
 }
 

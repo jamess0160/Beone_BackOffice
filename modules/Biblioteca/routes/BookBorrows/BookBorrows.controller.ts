@@ -18,11 +18,11 @@ class Controller {
     }
 
     create = async (req: Request, res: Response) => {
-        res.json(await KnexConnection.transaction((tx) => new CreateBookBorrow(tx).run(req.body, res.locals.user_id)))
+        res.json(await KnexConnection.transaction((tx) => new CreateBookBorrow(tx).run(req.body, res.locals.MessageKey)))
     }
 
     returnBook = async (req: Request, res: Response) => {
-        res.json(await KnexConnection.transaction((tx) => new ReturnBook(tx).run(parseInt(req.params.IdBook), res.locals.user_id)))
+        res.json(await KnexConnection.transaction((tx) => new ReturnBook(tx).run(parseInt(req.params.IdBook), res.locals.MessageKey)))
     }
 }
 

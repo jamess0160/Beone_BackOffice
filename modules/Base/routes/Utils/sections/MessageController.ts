@@ -8,19 +8,19 @@ export class MessageController {
     private readonly MessageEvents: Record<string, (result: any) => void> = {}
     private readonly timeout = moment.duration(1, "minute").asMilliseconds()
 
-    public async sendMessage<T extends string>(message: string, actions: T[], IdUser: number, type: MessageTypes): Promise<T> {
+    public async sendMessage<T extends string>(message: string, actions: T[], MessageKey: string, type: MessageTypes): Promise<T> {
 
-        await cacheEngine.setProp(MessageCache.cacheKey, IdUser.toString(), <MessageData>{
+        await cacheEngine.setProp(MessageCache.cacheKey, MessageKey, <MessageData>{
             type: type,
             message: message,
             actions: actions,
         })
 
         return new Promise((resolve, reject) => {
-            this.MessageEvents[IdUser.toString()] = resolve
+            this.MessageEvents[MessageKey] = resolve
 
             setTimeout(() => {
-                delete this.MessageEvents[IdUser.toString()]
+                delete this.MessageEvents[MessageKey]
 
                 reject(new APIError({
                     msg: "Excedido o tempo de resposta (timeout)",
@@ -31,8 +31,8 @@ export class MessageController {
         })
     }
 
-    public receiveMessage(IdUser: number, result: string) {
-        let userMessageResolve = this.MessageEvents[IdUser.toString()]
+    public receiveMessage(MessageKey: string, result: string) {
+        let userMessageResolve = this.MessageEvents[MessageKey]
 
         if (!userMessageResolve) {
             return
@@ -40,7 +40,7 @@ export class MessageController {
 
         userMessageResolve(result)
 
-        return cacheEngine.removeProp(MessageCache.cacheKey, IdUser.toString())
+        return cacheEngine.removeProp(MessageCache.cacheKey, MessageKey)
     }
 }
 

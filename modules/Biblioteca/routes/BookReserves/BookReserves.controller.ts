@@ -8,7 +8,7 @@ class Controller {
     private readonly GetBookReserveReport = new GetBookReserveReport()
 
     create = async (req: Request, res: Response) => {
-        res.json(await this.Create.run(req.body, res.locals.user_id))
+        res.json(await this.Create.run(req.body, res.locals.MessageKey))
     }
 
     getReport = async (req: Request, res: Response) => {

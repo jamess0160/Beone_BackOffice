@@ -15,14 +15,14 @@ export class ValidateSubscription {
         this.Biblioteca_Subscriptions_model = new class_Biblioteca_Subscriptions_model(tx)
     }
 
-    public async run(IdSubscription: number, IdOperatorUser: number) {
+    public async run(IdSubscription: number, MessageKey: string) {
 
         let subscription = await this.getSubscription(IdSubscription)
 
         await this.validateLateFine(IdSubscription)
 
         if (moment(subscription.ExpirationDate).diff(moment(), "days") < 0) {
-            await this.expirationDateMessage(subscription.IdSubscription, IdOperatorUser)
+            await this.expirationDateMessage(subscription.IdSubscription, MessageKey)
         }
     }
 
@@ -51,8 +51,8 @@ export class ValidateSubscription {
         }
     }
 
-    private async expirationDateMessage(IdSubscription: number, IdOperatorUser: number) {
-        let result = await messageController.sendMessage("A inscrição desse membro expirou! Deseja fazer a renovação?", ["Sim", "Não"], IdOperatorUser, "default")
+    private async expirationDateMessage(IdSubscription: number, MessageKey: string) {
+        let result = await messageController.sendMessage("A inscrição desse membro expirou! Deseja fazer a renovação?", ["Sim", "Não"], MessageKey, "default")
 
         if (result === "Não") {
             throw new APIError({

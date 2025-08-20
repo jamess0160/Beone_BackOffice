@@ -18,12 +18,12 @@ export class CreateBookBorrow {
         this.ValidateSubscription = new ValidateSubscription(tx)
     }
 
-    public async run(data: Create, IdOperatorUser: number) {
+    public async run(data: Create, MessageKey: string) {
 
         await this.validateLastBookBorrow(data.IdBook)
         await this.validateBookReserve(data.IdBook, data.IdSubscription)
 
-        await this.ValidateSubscription.run(data.IdSubscription, IdOperatorUser)
+        await this.ValidateSubscription.run(data.IdSubscription, MessageKey)
 
         await this.Biblioteca_BookBorrows_model.create({
             IdBook: data.IdBook,

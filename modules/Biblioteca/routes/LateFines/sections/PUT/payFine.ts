@@ -6,10 +6,10 @@ import { APIError } from "root/Utils/Logs";
 import { Database } from "root/Utils/Database";
 
 export class PayFine {
-    public async run(IdSubscription: number, IdUser: number) {
+    public async run(IdSubscription: number, MessageKey: string) {
         let subscriptionFines = await this.getSubscriptionFines(IdSubscription)
 
-        let action = await this.getMessageAction(subscriptionFines, IdUser)
+        let action = await this.getMessageAction(subscriptionFines, MessageKey)
 
         if (action === "Não") {
             throw new APIError({
@@ -35,12 +35,12 @@ export class PayFine {
         return userFines
     }
 
-    private getMessageAction(subscriptionFines: Database.LateFines[], IdUser: number) {
+    private getMessageAction(subscriptionFines: Database.LateFines[], MessageKey: string) {
         let sumFines = Utils.formatters.priceFormatter(subscriptionFines.reduce((old, item) => old + item.FineValue, 0))
 
         let message = `Deseja confirmar o pagamento da multa de ${subscriptionFines.length} livros, no valor de ${sumFines}?`
 
-        return messageController.sendMessage(message, ["Sim", "Não"], IdUser, "default")
+        return messageController.sendMessage(message, ["Sim", "Não"], MessageKey, "default")
     }
 
     private updateFines(subscriptionFines: Database.LateFines[]) {

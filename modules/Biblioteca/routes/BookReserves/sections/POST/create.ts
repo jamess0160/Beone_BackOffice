@@ -7,7 +7,7 @@ import { Database } from "root/Utils/Database";
 import { messageController } from "root/modules/Base/routes/Utils/sections/MessageController";
 
 export class CreateBookReserve {
-    public async run(data: BookReserveTypes.Create, IdUser: number) {
+    public async run(data: BookReserveTypes.Create, MessageKey: string) {
 
         let result = await Utils.resolveObjectPromises({
             lastBookBorrow: Biblioteca_BookBorrows_model.getLastFromBook(data.IdBook),
@@ -17,7 +17,7 @@ export class CreateBookReserve {
         let subscriptionReserve = result.activeReserves.some((item) => item.IdSubscription === data.IdSubscription)
 
         if (subscriptionReserve) {
-            return this.removeBookReserve(data, IdUser)
+            return this.removeBookReserve(data, MessageKey)
         } else {
             return this.createBookReserve(data, result)
         }
@@ -38,8 +38,8 @@ export class CreateBookReserve {
         return Biblioteca_BookReserves_model.create(data)
     }
 
-    private async removeBookReserve(data: BookReserveTypes.Create, IdUser: number) {
-        let action = await messageController.sendMessage("Este livro já está resevado para este membro, deseja remover a reserva?", ["Sim", "Não"], IdUser, "default")
+    private async removeBookReserve(data: BookReserveTypes.Create, MessageKey: string) {
+        let action = await messageController.sendMessage("Este livro já está resevado para este membro, deseja remover a reserva?", ["Sim", "Não"], MessageKey, "default")
 
         if (action === "Não") {
             throw new APIError({

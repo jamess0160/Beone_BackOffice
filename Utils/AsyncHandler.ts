@@ -28,7 +28,7 @@ export function AsyncHandler(routeFunction: ExpressPromise, requireToken = true)
                 Logs.handleError(`Ocorreu um erro na rota ${req.originalUrl}`, error, {
                     rota: req.originalUrl,
                     methodo: req.method,
-                    user_id: res.locals.user_id,
+                    user_id: res.locals.IdUser,
                     data: req.body,
                 })
             }
