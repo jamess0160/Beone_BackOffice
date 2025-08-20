@@ -9,14 +9,14 @@ export class SocketMessages extends BaseSection<AppController> {
     private readonly cacheKey = "Messages"
 
     private readonly MessagetTypes: Record<MessageTypes, MessageCallBack> = {
-        "default": this.defaultMessage
+        "default": this.defaultMessage,
     }
 
     public async run() {
 
-        let userData = await this.instance.getUserData()
+        let MessageKey = axios.defaults.headers.common['Messagekey'] as string
 
-        Socket.observeCacheKey<MessageData>(this.cacheKey, userData.IdUser.toString(), async (data) => {
+        Socket.observeCacheKey<MessageData>(this.cacheKey, MessageKey, async (data) => {
             try {
                 let messageCallBack = this.MessagetTypes[data.type]
 
@@ -24,7 +24,7 @@ export class SocketMessages extends BaseSection<AppController> {
                     throw new Error(`MessageType "${data.type}" não encontrado!`)
                 }
 
-                let result = await messageCallBack(data)
+                let result = await messageCallBack.call(this, data)
 
                 await Base_Utils_Connections.sendResultMessage(result)
 

@@ -9,7 +9,8 @@
 
 	<title>BackOffice B1</title>
 
-	<script id="sap-ui-bootstrap" src="https://sdk.openui5.org/1.120.30/resources/sap-ui-core.js" data-sap-ui-resourceroots='{
+	<script id="sap-ui-bootstrap" src="https://sdk.openui5.org/1.120.30/resources/sap-ui-core.js"
+		data-sap-ui-resourceroots='{
 				"bti_framework": "./"
 			}' data-sap-ui-theme="sap_horizon" data-sap-ui-oninit="module:sap/ui/core/ComponentSupport" data-sap-ui-async="true"
 		data-sap-ui-compatVersion="edge" data-sap-ui-frameOptions="trusted" data-sap-ui-xx-waitForTheme="true"
@@ -44,6 +45,11 @@
 		axios.defaults.baseURL = globalThis.env.url
 		axios.defaults.headers.common['Authorization'] = localStorage.getItem("token")
 		document.querySelector("title").innerHTML = `Ambiente BES ${window.env.enviroment}`
+
+		const array = new Uint8Array(20);
+		window.crypto.getRandomValues(array);
+
+		axios.defaults.headers.common['Messagekey'] = Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('')
 	</script>
 
 	<style>
