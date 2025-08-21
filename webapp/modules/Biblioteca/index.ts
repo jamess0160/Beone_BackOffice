@@ -1,5 +1,6 @@
 import { FrameRoute } from "..";
 import { modulesMenus } from "../base/utils/modulesMenus";
+
 modulesMenus.push({
 	name: "Biblioteca",
 	position: 2,
