@@ -84,4 +84,16 @@ export namespace Database {
         CreatedDate: string | Date
         UpdatedDate: string | Date
     }
+
+    export interface SalesAppointments {
+        IdSalesAppointment: number
+        IdUser: number
+        ClientName: string
+        AmountCharged: number
+        AdicionalItems: string
+        PaymentMethod: string
+        Observation: string
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
+    }
 }
