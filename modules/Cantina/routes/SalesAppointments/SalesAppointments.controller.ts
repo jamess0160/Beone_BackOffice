@@ -3,11 +3,11 @@ import { CreateSalesAppointments } from "./sections/POST/create"
 import { GetSalesAppointmentsReport } from "./sections/POST/getReports"
 import { UpdateSalesAppointments } from "./sections/PUT/update"
 import { DeleteSalesAppointments } from "./sections/DELETE/delete"
+import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 
 class Controller {
 
     private readonly GetReport = new GetSalesAppointmentsReport()
-    private readonly Create = new CreateSalesAppointments()
     private readonly Update = new UpdateSalesAppointments()
     private readonly Delete = new DeleteSalesAppointments()
 
@@ -16,7 +16,7 @@ class Controller {
     }
 
     create = async (req: Request, res: Response) => {
-        res.json(await this.Create.run(req.body, res.locals.IdUser))
+        res.json(await KnexConnection.transaction((tx) => new CreateSalesAppointments(tx).run(req.body, res.locals.IdUser, res.locals.MessageKey)))
     }
 
     update = async (req: Request, res: Response) => {

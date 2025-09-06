@@ -16,9 +16,9 @@ class Schema {
         joiController.validateBody(Joi.object({
             ClientName: Joi.string().required(),
             AmountCharged: Joi.number().positive().required(),
-            AdicionalItems: Joi.string().required(),
+            AdicionalItems: Joi.string().optional(),
             PaymentMethod: Joi.string().valid(...Object.values(CantinaNamespace.PaymentMethods)).required(),
-            Observation: Joi.string().optional(),
+            Observation: Joi.string().optional().allow(null),
         }))
     ]
 
