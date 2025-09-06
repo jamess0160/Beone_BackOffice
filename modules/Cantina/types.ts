@@ -14,7 +14,8 @@ export namespace CantinaNamespace {
     }
 
     export interface ReportPayload {
-        startDate: string
-        endDate: string
+        StartDate: string
+        EndDate: string
+        PaymentMethod?: string
     }
 }

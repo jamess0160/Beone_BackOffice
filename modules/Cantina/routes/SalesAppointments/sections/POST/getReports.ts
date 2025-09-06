@@ -5,9 +5,15 @@ import moment from "moment";
 export class GetSalesAppointmentsReport {
     public run(data: CantinaNamespace.ReportPayload) {
 
-        let startDate = moment(data.startDate, "DD/MM/YYYY").startOf("day").toDate()
-        let endDate = moment(data.endDate, "DD/MM/YYYY").endOf("day").toDate()
+        let startDate = moment(data.StartDate, "DD/MM/YYYY").startOf("day").toDate()
+        let endDate = moment(data.EndDate, "DD/MM/YYYY").endOf("day").toDate()
 
-        return Cantina_SalesAppointments_model.getBydate(startDate, endDate)
+        let query = Cantina_SalesAppointments_model.getBydate(startDate, endDate)
+
+        if (data.PaymentMethod) {
+            query.where("PaymentMethod", data.PaymentMethod)
+        }
+
+        return query
     }
 }

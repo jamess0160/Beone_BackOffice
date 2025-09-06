@@ -6,8 +6,9 @@ class Schema {
 
     public readonly getReports = [
         joiController.validateBody(Joi.object({
-            startDate: Joi.string().required(),
-            endDate: Joi.string().required(),
+            StartDate: Joi.string().required(),
+            EndDate: Joi.string().required(),
+            PaymentMethod: Joi.string().optional(),
         }))
     ]
 
