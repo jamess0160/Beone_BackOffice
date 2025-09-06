@@ -11,6 +11,7 @@ import Button from "sap/m/Button";
 import { Database } from "bti_framework/utils/Database";
 import { EditRow } from "./sections/actions/editRow";
 import { DeleteRow } from "./sections/actions/deleteRow";
+import { utils } from "bti_framework/utils/Utils/Utils";
 
 export default class RelatorioController extends BaseController {
 
@@ -55,5 +56,9 @@ export default class RelatorioController extends BaseController {
 
     public deleteRow() {
         this.DeleteRow.run()
+    }
+
+    public moneyFormatter(value = 0) {
+        return utils.Formatters.priceFormatter(value)
     }
 }

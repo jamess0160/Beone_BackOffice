@@ -50,6 +50,32 @@
                 </FlexBox>
             </f:DynamicPageHeader>
         </f:header>
+        <f:content>
+            <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
+                <Panel headerText="Resumo" class="sapUiSmallMarginBottom">
+                    <GenericTile header="Total" frameType="OneByHalf" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <Text text="{path: 'page>/Total', formatter: '.moneyFormatter'}" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile header="Pix" frameType="OneByHalf" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <Text text="{path: 'page>/Pix', formatter: '.moneyFormatter'}" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile header="Dinheiro" frameType="OneByHalf" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <Text text="{path: 'page>/Dinheiro', formatter: '.moneyFormatter'}" />
+                        </TileContent>
+                    </GenericTile>
+                    <GenericTile header="Dividas" frameType="OneByHalf" class="sapUiSmallMarginEnd">
+                        <TileContent>
+                            <Text text="{path: 'page>/Divida', formatter: '.moneyFormatter'}" />
+                        </TileContent>
+                    </GenericTile>
+                </Panel>
+            </VBox>
+        </f:content>
     </f:DynamicPage>
 
     <ActionSheet id="ActionSheet" visible="false">

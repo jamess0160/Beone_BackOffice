@@ -5,6 +5,7 @@ import { RelatorioEmprestimosTypes } from "../type";
 import MessageBox from "sap/m/MessageBox";
 import moment from "moment";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
+import { Database } from "bti_framework/utils/Database";
 
 export class Search extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
@@ -22,6 +23,8 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
                 EndDate: formData.endDate,
                 PaymentMethod: formData.PaymentMethod,
             })
+
+            this.updateTiles(data)
 
             this.instance.getModel("table").setData(data)
 
@@ -49,5 +52,23 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
         }
 
         return true
+    }
+
+    private updateTiles(data: Database.SalesAppointments[]) {
+        let groupedValues = data.reduce<Record<string, number>>((old, item) => {
+
+            if (!old[item.PaymentMethod]) {
+                old[item.PaymentMethod] = 0
+            }
+
+            old[item.PaymentMethod] += item.AmountCharged
+            old["Total"] += item.AmountCharged
+
+            return old
+        }, { Total: 0 })
+
+        Object.keys(groupedValues).forEach((key) => {
+            this.instance.getModel("page").setProperty(`/${key}`, groupedValues[key])
+        })
     }
 }

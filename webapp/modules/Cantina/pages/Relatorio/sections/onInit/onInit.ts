@@ -13,6 +13,7 @@ export class OnInit extends BaseSection<RelatorioEmprestimosController> {
     }
 
     private createModels() {
+        this.instance.setModel(new JSONModel({}), "page")
         this.instance.setModel(new JSONModel({}), "form")
         this.instance.setModel(new JSONModel([]), "table")
     }

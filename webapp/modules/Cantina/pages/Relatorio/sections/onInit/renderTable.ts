@@ -2,10 +2,10 @@ import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import RelatorioController from "../../config.controller";
 import { controlsController } from "bti_framework/Frame/controls/controlsController";
 import { utils } from "bti_framework/utils/Utils/Utils";
-import DynamicPage from "sap/f/DynamicPage";
 import Event from "sap/ui/base/Event";
 import { $TableRowSelectionChangeEventParameters } from "sap/ui/table/Table";
 import { Database } from "bti_framework/utils/Database";
+import VBox from "sap/m/VBox";
 
 export class RenderTable extends BaseSection<RelatorioController> {
     public async run() {
@@ -28,7 +28,10 @@ export class RenderTable extends BaseSection<RelatorioController> {
 
         table.getTable().attachRowSelectionChange(this.onSelectionChange.bind(this))
 
-        this.instance.getById<DynamicPage>("page").setContent(table.component)
+        table.getTable().setVisibleRowCountMode("Fixed")
+        table.getTable().setVisibleRowCount(10)
+
+        this.instance.getById<VBox>("vbox").addItem(table.component)
     }
 
     private onSelectionChange(event: Event<$TableRowSelectionChangeEventParameters>) {

@@ -7,7 +7,7 @@ export class Formatters {
     }
 
     public priceFormatter(value?: number) {
-        if (!value) return ""
+        if (!value && value !== 0) return ""
 
         return value.toLocaleString("pt-br", { style: "currency", currency: "BRL" })
     }
