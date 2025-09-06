@@ -41,10 +41,6 @@ export class Confirm extends BaseSection<ApontamentoController> {
             return false
         }
 
-        if (!form.AdicionalItems) {
-            return false
-        }
-
         if (!form.PaymentMethod) {
             return false
         }
