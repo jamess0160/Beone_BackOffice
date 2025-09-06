@@ -21,6 +21,19 @@ class Schema {
             Observation: Joi.string().optional(),
         }))
     ]
+
+    public readonly update = [
+        ...this.create,
+        joiController.validateParams(Joi.object({
+            IdSalesAppointment: Joi.number().positive().required(),
+        }))
+    ]
+
+    public readonly delete = [
+        joiController.validateParams(Joi.object({
+            IdSalesAppointment: Joi.number().positive().required(),
+        }))
+    ]
 }
 
 export const Cantina_SalesAppointments_schema = new Schema()

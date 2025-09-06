@@ -18,7 +18,7 @@ export class class_Cantina_SalesAppointments_model extends BaseModel {
     }
 
     delete(IdSalesAppointment: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("SalesAppointments").where("IdSalesAppointment", IdSalesAppointment)
+        return this.KnexConnection.delete().from("SalesAppointments").where("IdSalesAppointment", IdSalesAppointment)
     }
 }
 
