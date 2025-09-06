@@ -13,6 +13,7 @@
                 <f:actions>
                     <Button text="Limpar" press="clearAll" />
                     <Button text="Pesquisar" type="Emphasized" press="search" />
+                    <Button text="Ações" type="Emphasized" enabled="{= ${table>/length} > 0}" press="openActions" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>
@@ -39,7 +40,7 @@
                     </HBox>
 
                     <HBox alignItems="Center" class="sapUiTinyMarginEnd">
-                        <ComboBox placeholder="Forma de pagamento" selectedKey="{form>/PaymentMethod}" showSelectAll="true" showClearIcon="true" >
+                        <ComboBox placeholder="Forma de pagamento" selectedKey="{form>/PaymentMethod}" showClearIcon="true">
                             <core:Item key="" text="" enabled="false" />
                             <core:Item key="Pix" text="Pix" />
                             <core:Item key="Dinheiro" text="Dinheiro" />
@@ -50,4 +51,9 @@
             </f:DynamicPageHeader>
         </f:header>
     </f:DynamicPage>
+
+    <ActionSheet id="ActionSheet" visible="false">
+        <Button icon="sap-icon://edit" text="Editar" press="editRow" />
+        <Button icon="sap-icon://delete" text="Deletar" press="deleteRow" />
+    </ActionSheet>
 </mvc:View>

@@ -1,5 +1,5 @@
 import { Database } from "bti_framework/utils/Database";
-import { ApontamentoNamespace } from "../pages/Apontamento/sections/types";
+import { CantinaNamespace } from "../types";
 
 class Connection {
 
@@ -8,8 +8,18 @@ class Connection {
         return data
     }
 
-    public async create(body: ApontamentoNamespace.FormData) {
+    public async create(body: CantinaNamespace.CreateSalesAppointment) {
         let { data } = await axios.post("/Cantina/SalesAppointments", body)
+        return data
+    }
+
+    public async update(IdSalesAppointment: number, body: CantinaNamespace.CreateSalesAppointment) {
+        let { data } = await axios.put(`/Cantina/SalesAppointments/IdSalesAppointment=${IdSalesAppointment}`, body)
+        return data
+    }
+
+    public async delete(IdSalesAppointment: number) {
+        let { data } = await axios.delete(`/Cantina/SalesAppointments/IdSalesAppointment=${IdSalesAppointment}`)
         return data
     }
 }
