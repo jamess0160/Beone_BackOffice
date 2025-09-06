@@ -1,5 +1,5 @@
-export namespace ApontamentoNamespace {
-    export interface FormData {
+export namespace CantinaNamespace {
+    export interface CreateSalesAppointment {
         ClientName: string
         AmountCharged: string
         AdicionalItems: string

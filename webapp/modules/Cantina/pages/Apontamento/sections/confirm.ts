@@ -1,17 +1,17 @@
 import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import ApontamentoController from "../config.controller";
 import { utils } from "bti_framework/utils/Utils/Utils";
-import { ApontamentoNamespace } from "./types";
 import MessageBox from "sap/m/MessageBox";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
 import MessageToast from "sap/m/MessageToast";
+import { CantinaNamespace } from "bti_framework/modules/Cantina/types";
 
 export class Confirm extends BaseSection<ApontamentoController> {
     public async run() {
         try {
             this.instance.busy = true
 
-            let form = this.instance.getModel("form").getData() as ApontamentoNamespace.FormData
+            let form = this.instance.getModel("form").getData() as CantinaNamespace.CreateSalesAppointment
 
             if (this.isFormValid(form) === false) {
                 MessageBox.warning("Por favor, preencha todos os campos para continuar!")
@@ -31,7 +31,7 @@ export class Confirm extends BaseSection<ApontamentoController> {
         }
     }
 
-    private isFormValid(form: ApontamentoNamespace.FormData) {
+    private isFormValid(form: CantinaNamespace.CreateSalesAppointment) {
 
         if (!form.ClientName) {
             return false

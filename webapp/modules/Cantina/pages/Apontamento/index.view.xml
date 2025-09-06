@@ -29,7 +29,7 @@
                     <Input value="{form>/AdicionalItems}" />
 
                     <Label text="Forma de pagamento"/>
-                    <Select selectedKey="{form>/PaymentMethod}" change="onActionChange">
+                    <Select selectedKey="{form>/PaymentMethod}">
                         <core:Item key="" text="" enabled="false" />
                         <core:Item key="Pix" text="Pix" />
                         <core:Item key="Dinheiro" text="Dinheiro" />
