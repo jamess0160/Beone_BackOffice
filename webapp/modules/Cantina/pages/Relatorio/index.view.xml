@@ -4,7 +4,7 @@
     xmlns:core="sap.ui.core"
     xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
     xmlns="sap.m">
-    <f:DynamicPage id="page" >
+    <f:DynamicPage id="page">
         <f:title>
             <f:DynamicPageTitle>
                 <f:heading>
@@ -35,6 +35,15 @@
                             <core:Item key="pastWeek" text="Semana passada" />
                             <core:Item key="thisMonth" text="Este mês" />
                             <core:Item key="pastMonth" text="Mês passado" />
+                        </ComboBox>
+                    </HBox>
+
+                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
+                        <ComboBox placeholder="Forma de pagamento" selectedKey="{form>/PaymentMethod}" showSelectAll="true" showClearIcon="true" >
+                            <core:Item key="" text="" enabled="false" />
+                            <core:Item key="Pix" text="Pix" />
+                            <core:Item key="Dinheiro" text="Dinheiro" />
+                            <core:Item key="Divida" text="Divida" />
                         </ComboBox>
                     </HBox>
                 </FlexBox>

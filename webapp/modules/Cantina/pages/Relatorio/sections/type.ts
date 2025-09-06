@@ -3,6 +3,6 @@ export namespace RelatorioEmprestimosTypes {
         startDate: string
         endDate: string
         dataRange: string
-        IdsBooks?: string[]
+        PaymentMethod?: string
     }
 }

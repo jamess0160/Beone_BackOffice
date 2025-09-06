@@ -18,8 +18,9 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
             }
 
             let data = await Cantina_SalesAppointments_Connection.getReport({
-                startDate: formData.startDate,
-                endDate: formData.endDate,
+                StartDate: formData.startDate,
+                EndDate: formData.endDate,
+                PaymentMethod: formData.PaymentMethod,
             })
 
             this.instance.getModel("table").setData(data)

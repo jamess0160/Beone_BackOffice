@@ -17,6 +17,7 @@ class Connection {
 export const Cantina_SalesAppointments_Connection = new Connection()
 
 interface ReportPayload {
-    startDate: string
-    endDate: string
+    StartDate: string
+    EndDate: string
+    PaymentMethod?: string
 }
