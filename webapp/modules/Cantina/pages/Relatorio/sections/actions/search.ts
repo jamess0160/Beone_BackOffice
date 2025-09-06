@@ -68,7 +68,9 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
             return old
         }, { Total: 0 })
 
-        Object.keys(CantinaNamespace.PaymentMethods).forEach((key) => {
+        let tiles = [...Object.keys(CantinaNamespace.PaymentMethods), "Total"]
+
+        tiles.forEach((key) => {
             this.instance.getModel("page").setProperty(`/${key}`, groupedValues[key] || 0)
         })
     }
