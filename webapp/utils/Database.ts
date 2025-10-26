@@ -94,4 +94,14 @@ export namespace Database {
         CreatedDate: string | Date
         UpdatedDate: string | Date
     }
+
+    export interface StockItems {
+        IdStockItem: number
+        Description: string
+        TotalQuantity: number
+        UnitySalesValue: number
+        UnityCost: number
+        CreatedDate: string | Date
+        UpdatedDate: string | Date
+    }
 }

@@ -1,4 +1,4 @@
-export namespace CantinaNamespace {
+export namespace CantinaTypes {
 
     export enum PaymentMethods {
         Pix = "Pix",

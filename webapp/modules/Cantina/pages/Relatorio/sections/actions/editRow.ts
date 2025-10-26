@@ -12,7 +12,7 @@ import Item from "sap/ui/core/Item";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import Button from "sap/m/Button";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
-import { CantinaNamespace } from "bti_framework/modules/Cantina/types";
+import { CantinaTypes } from "bti_framework/modules/Cantina/types";
 import MessageToast from "sap/m/MessageToast";
 
 export class EditRow extends BaseSection<RelatorioEmprestimosController> {
@@ -46,7 +46,7 @@ export class EditRow extends BaseSection<RelatorioEmprestimosController> {
     }
 
     private getEditData(data: Database.SalesAppointments) {
-        return new Promise<false | CantinaNamespace.CreateSalesAppointment>((resolve) => {
+        return new Promise<false | CantinaTypes.CreateSalesAppointment>((resolve) => {
 
             let model = new JSONModel(data)
 
@@ -87,7 +87,7 @@ export class EditRow extends BaseSection<RelatorioEmprestimosController> {
                 endButton: new Button({
                     text: "Enviar",
                     press: () => {
-                        let data = model.getData() as CantinaNamespace.CreateSalesAppointment
+                        let data = model.getData() as CantinaTypes.CreateSalesAppointment
 
                         if (!data.ClientName || !data.AmountCharged || !data.PaymentMethod) {
                             MessageBox.warning("Preencha os campos obrigatórios para continuar!")

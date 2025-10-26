@@ -18,6 +18,12 @@ modulesMenus.push({
 			url: "#/Cantina/Relatorio",
 			description: "",
 		},
+		{
+			name: "Controle de estoque",
+			icon: "sap-icon://product",
+			url: "#/Cantina/Estoque",
+			description: "",
+		},
 	],
 });
 
@@ -33,5 +39,11 @@ export const CantinaModuleRoutes: FrameRoute[] = [
 		name: "Relatorio",
 		viewId: "Relatorio",
 		view: "Cantina.pages.Relatorio.index",
+	},
+	{
+		pattern: "Cantina/Estoque",
+		name: "Estoque",
+		viewId: "Estoque",
+		view: "Cantina.pages.Estoque.index",
 	},
 ];

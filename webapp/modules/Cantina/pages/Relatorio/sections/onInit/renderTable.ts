@@ -39,8 +39,6 @@ export class RenderTable extends BaseSection<RelatorioController> {
 
         let data = context?.getObject() as Database.SalesAppointments
 
-        console.log(data)
-
         this.instance.selectedRow = data
     }
 }

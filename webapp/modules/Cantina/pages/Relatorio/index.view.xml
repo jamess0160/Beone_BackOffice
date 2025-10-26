@@ -2,6 +2,7 @@
     xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
     xmlns:f="sap.f"
     xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid"
     xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
     xmlns="sap.m">
     <f:DynamicPage id="page">
@@ -52,28 +53,35 @@
         </f:header>
         <f:content>
             <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
-                <Panel headerText="Resumo" class="sapUiSmallMarginBottom">
-                    <GenericTile header="Total" frameType="OneByHalf" class="sapUiSmallMarginEnd">
-                        <TileContent>
+                <f:GridList>
+                    <f:customLayout>
+                        <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                    </f:customLayout>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Total" wrapping="true" />
                             <Text text="{path: 'page>/Total', formatter: '.moneyFormatter'}" />
-                        </TileContent>
-                    </GenericTile>
-                    <GenericTile header="Pix" frameType="OneByHalf" class="sapUiSmallMarginEnd">
-                        <TileContent>
+                        </VBox>
+                    </f:GridListItem>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Pix" wrapping="true" />
                             <Text text="{path: 'page>/Pix', formatter: '.moneyFormatter'}" />
-                        </TileContent>
-                    </GenericTile>
-                    <GenericTile header="Dinheiro" frameType="OneByHalf" class="sapUiSmallMarginEnd">
-                        <TileContent>
+                        </VBox>
+                    </f:GridListItem>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Dinheiro" wrapping="true" />
                             <Text text="{path: 'page>/Dinheiro', formatter: '.moneyFormatter'}" />
-                        </TileContent>
-                    </GenericTile>
-                    <GenericTile header="Dividas" frameType="OneByHalf" class="sapUiSmallMarginEnd">
-                        <TileContent>
+                        </VBox>
+                    </f:GridListItem>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Dividas" wrapping="true" />
                             <Text text="{path: 'page>/Divida', formatter: '.moneyFormatter'}" />
-                        </TileContent>
-                    </GenericTile>
-                </Panel>
+                        </VBox>
+                    </f:GridListItem>
+                </f:GridList>
             </VBox>
         </f:content>
     </f:DynamicPage>

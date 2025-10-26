@@ -6,7 +6,7 @@ import MessageBox from "sap/m/MessageBox";
 import moment from "moment";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
 import { Database } from "bti_framework/utils/Database";
-import { CantinaNamespace } from "bti_framework/modules/Cantina/types";
+import { CantinaTypes } from "bti_framework/modules/Cantina/types";
 
 export class Search extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
@@ -68,7 +68,7 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
             return old
         }, { Total: 0 })
 
-        let tiles = [...Object.keys(CantinaNamespace.PaymentMethods), "Total"]
+        let tiles = [...Object.keys(CantinaTypes.PaymentMethods), "Total"]
 
         tiles.forEach((key) => {
             this.instance.getModel("page").setProperty(`/${key}`, groupedValues[key] || 0)

@@ -1,0 +1,48 @@
+<mvc:View controllerName="bti_framework.modules.Cantina.pages.Estoque.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="page">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Controle de estoque"/>
+                </f:heading>
+                <f:actions>
+                    <Button icon="sap-icon://add" text="Adicionar" press="addStockItem" />
+                    <Button icon="sap-icon://edit" text="Editar" press="editStockItem" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <VBox id="vbox" renderType="Bare">
+                <f:GridList class="sapUiSmallMarginBottom">
+                    <f:customLayout>
+                        <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                    </f:customLayout>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Quantidade total" wrapping="true" />
+                            <Text text="{tiles>/TotalQuantity}" />
+                        </VBox>
+                    </f:GridListItem>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Valor total" wrapping="true" />
+                            <Text text="{path: 'tiles>/TotalValue', formatter: '.moneyFormatter'}" />
+                        </VBox>
+                    </f:GridListItem>
+                    <f:GridListItem>
+                        <VBox class="sapUiSmallMargin">
+                            <Title text="Custo total" wrapping="true" />
+                            <Text text="{path: 'tiles>/TotalCost', formatter: '.moneyFormatter'}" />
+                        </VBox>
+                    </f:GridListItem>
+                </f:GridList>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

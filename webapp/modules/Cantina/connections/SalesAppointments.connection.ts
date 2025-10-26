@@ -1,5 +1,5 @@
 import { Database } from "bti_framework/utils/Database";
-import { CantinaNamespace } from "../types";
+import { CantinaTypes } from "../types";
 
 class Connection {
 
@@ -8,12 +8,12 @@ class Connection {
         return data
     }
 
-    public async create(body: CantinaNamespace.CreateSalesAppointment) {
+    public async create(body: CantinaTypes.CreateSalesAppointment) {
         let { data } = await axios.post("/Cantina/SalesAppointments", body)
         return data
     }
 
-    public async update(IdSalesAppointment: number, body: CantinaNamespace.CreateSalesAppointment) {
+    public async update(IdSalesAppointment: number, body: CantinaTypes.CreateSalesAppointment) {
         let { data } = await axios.put(`/Cantina/SalesAppointments/IdSalesAppointment=${IdSalesAppointment}`, body)
         return data
     }
