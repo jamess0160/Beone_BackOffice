@@ -3,7 +3,6 @@ import Button from "sap/m/Button";
 import IconTabBar from "sap/m/IconTabBar";
 import InputBase from "sap/m/InputBase";
 import MessageBox from "sap/m/MessageBox";
-import SplitApp from "sap/m/SplitApp";
 import Event from "sap/ui/base/Event";
 import Table from "sap/ui/table/Table";
 import Control from "sap/ui/core/Control";
@@ -24,15 +23,6 @@ export default class Default extends BaseFragment<ICadastro> {
     dadosCadastro: JSONCadastro
     tabela: Table
     formFragment: { component: IFormDinamico['component'] } & IFormDinamico['methods']
-
-    //#region Navegação da lista lateral
-
-    voltarMaster() {
-        let lista = this.getById("lista");
-        this.getById<SplitApp>("SplitApp").toMaster(lista.getId(), "", {}, {})
-    }
-
-    //#endregion
 
     //#region Configuração de telas
 

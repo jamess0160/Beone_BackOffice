@@ -6,6 +6,8 @@ import Controller from "sap/ui/core/mvc/Controller";
 import StandardListItem from "sap/m/StandardListItem";
 import List from "sap/m/List";
 import SplitApp from "sap/m/SplitApp";
+import SideNavigation from "sap/tnt/SideNavigation";
+import NavigationListItem from "sap/tnt/NavigationListItem";
 
 export default class Cadastros extends Padrao {
 
@@ -28,7 +30,7 @@ export default class Cadastros extends Padrao {
     }
 
     getFirstPage() {
-        let [first] = this.getModel("listaCadastro").getData()
+        let [first] = this.getParam("listaCadastro")
         return first.page
     }
 
@@ -37,7 +39,11 @@ export default class Cadastros extends Padrao {
         this.setModel(new JSONModel(this.getParam("config")), "config")
 
         // Cria o model para a lista de cadastros e para os campos
-        this.setModel(new JSONModel(this.getParam("listaCadastro")), "listaCadastro")
+        let lista = this.getParam("listaCadastro")
+        this.setModel(new JSONModel([
+            { icone: "sap-icon://expand", titulo: "Expandir", page: "" },
+            ...lista
+        ]), "listaCadastro")
 
         // Cria models para MVC
         this.setModel(new JSONModel(), "telaCadastro")
@@ -46,13 +52,19 @@ export default class Cadastros extends Padrao {
     }
 
     navCadastros(evento: Event<any>) {
-        let item = evento.getParameter("listItem") as StandardListItem
+        let item = evento.getParameter("item") as NavigationListItem
         let page = item.data("page")
 
         this.init(page)
     }
 
     public async init(page: string) {
+
+        if (!page) {
+            let side = this.getById<SideNavigation>("SideNavigation")
+            side.setExpanded(!side.getExpanded())
+        }
+
         let controlador = await this.pegarFilho(page)
 
         let funcoes = Object.getPrototypeOf(controlador)
@@ -67,35 +79,23 @@ export default class Cadastros extends Padrao {
         this.getById<IconTabBar>("barra").setSelectedKey("tabela")
 
         this.buttonChange("tabela")
-        this.setListSelection(page)
 
         // Vincula a função ao evento de troca de tela
         this.configurarCadastros(page);
     }
 
-    private async pegarFilho(page: string) {
+    private pegarFilho(page: string) {
         let { childPath } = this.getParam("registerData")[page]
 
         if (childPath) {
-            return await Controller.create({
+            return Controller.create({
                 name: childPath
             })
         }
-        return await Controller.create({
+        return Controller.create({
             name: `bti_framework.Frame.templates.Cadastros.default`
         })
     }
-
-    private setListSelection(page: string) {
-        let list = this.getById<List>("lista")
-        list.getItems().forEach((item) => {
-            if (item.data("page") === page) {
-                list.setSelectedItem(item)
-            }
-        })
-    }
-
-    public voltarMaster_handler = () => this.voltarMaster()
 
     public navToCadastro_handler = () => this.navToCadastro()
 
@@ -136,6 +136,7 @@ interface CadastroParams {
 
 interface ItemLista {
     titulo: string
+    icone: string
     page: string
 }
 

@@ -7,8 +7,8 @@ export default class CadastroUsuarios extends BaseController {
     async onInit() {
         let cadastro = await templatesController.renderRegister({
             listaCadastro: [
-                { titulo: "Grupos de usuário", page: "user_groups" },
-                { titulo: "Usuários", page: "users" },
+                { titulo: "Grupos de usuário", page: "user_groups", icone: "sap-icon://company-view" },
+                { titulo: "Usuários", page: "users", icone: "sap-icon://add-employee" },
             ],
             registerData: RegisterData
         })
