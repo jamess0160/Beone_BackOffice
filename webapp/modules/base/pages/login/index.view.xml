@@ -3,8 +3,8 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page class="login" showHeader="false">
-        <FlexBox class="imglogin sapUiSmallMarginBottom" justifyContent="Center" width="100%">
-            <Image src="modules/base/pages/login/src/BTI.jpg" width="60%"/>
+        <FlexBox class="imglogin sapUiSmallMarginTopBottom" justifyContent="Center" width="100%">
+            <Image src="modules/base/pages/login/src/beone.webp" width="25%"/>
         </FlexBox>
         <FlexBox justifyContent="Center" renderType="Bare">
             <VBox justifyContent="Center" height="15vh">

@@ -16,8 +16,8 @@ export default class AppController extends BaseController {
 
 	public actionSheet: ActionSheet | null = null
 
-	public async onInit() {
-		await this.OnInit.run()
+	public onInit() {
+		this.OnInit.run()
 	}
 
 	public onMenuPress(event: Event) {
