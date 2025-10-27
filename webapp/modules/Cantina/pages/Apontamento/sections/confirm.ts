@@ -22,7 +22,7 @@ export class Confirm extends BaseSection<ApontamentoController> {
 
             MessageToast.show("Apontamento criado com sucesso!")
 
-            this.instance.getModel("form").setData({})
+            this.instance.clearForm()
 
         } catch (error) {
             utils.HandleError.run(error, "Ocorreu um erro ao enviar o apontamento!")

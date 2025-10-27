@@ -12,21 +12,22 @@
                     <Title text="Apontamento"/>
                 </f:heading>
                 <f:actions>
+                    <Button visible="{= ${device>/browser/mobile} ? false: true }" text="Limpar" press="clearForm" />
                     <Button visible="{= ${device>/browser/mobile} ? false: true }" text="Confirmar" type="Emphasized" press="confirm" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>
         <f:content>
             <Panel class="sapUiSmallMarginBottom">
-                <form:SimpleForm editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
+                <form:SimpleForm id="form" editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
                     <Label text="Cliente"/>
                     <Input value="{form>/ClientName}" />
 
+                    <Label text=""/>
+                    <Button text="Adicionar item" press="addItem" />
+
                     <Label text="Valor cobrado"/>
                     <Input value="{form>/AmountCharged}" type="Number" />
-
-                    <Label text="Itens adicionais"/>
-                    <Input value="{form>/AdicionalItems}" />
 
                     <Label text="Forma de pagamento"/>
                     <Select selectedKey="{form>/PaymentMethod}">
@@ -40,6 +41,7 @@
                     <Input value="{form>/Observation}" />
 
                     <Label text=""/>
+                    <Button visible="{= ${device>/browser/mobile} ? true: false }" text="Limpar" press="clearForm" />
                     <Button visible="{= ${device>/browser/mobile} ? true: false }" text="Confirmar" type="Emphasized" press="confirm" />
                 </form:SimpleForm>
             </Panel>
