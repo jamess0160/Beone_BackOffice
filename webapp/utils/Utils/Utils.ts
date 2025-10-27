@@ -231,6 +231,21 @@ export class Utils {
             return old ? old[key] : null
         }, obj) as T
     }
+
+    public generateDictionary<T>(data: T[], key: keyof T): Record<string, T[]> {
+        return data.reduce<Record<string, T[]>>((old, item) => {
+
+            let prop = item[key] as string
+
+            if (!old[prop]) {
+                old[prop] = []
+            }
+
+            old[prop].push(item)
+
+            return old
+        }, {})
+    }
 }
 
 export const utils = new Utils()
