@@ -22,7 +22,7 @@ export class class_Cantina_StockItems_model extends BaseModel {
     }
 
     delete(IdStockItem: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("StockItems").where("IdStockItem", IdStockItem)
+        return this.KnexConnection.delete().from("StockItems").where("IdStockItem", IdStockItem)
     }
 }
 

@@ -14,6 +14,16 @@ export class GetSalesAppointmentsReport {
             query.where("PaymentMethod", data.PaymentMethod)
         }
 
-        return query
+        return query.joinActives({
+            StockConsumptions: {
+                selfPath: "IdSalesAppointment",
+                type: "multi",
+                append(knex) {
+                    return knex.joinActives({
+                        StockItems: { selfPath: "IdStockItem", type: "single" }
+                    })
+                },
+            }
+        })
     }
 }
