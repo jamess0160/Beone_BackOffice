@@ -24,4 +24,7 @@ export interface DBTypes {
     Books: Database.Books
     BookBorrows: Database.BookBorrows
     LateFines: Database.LateFines
+    SalesAppointments: Database.SalesAppointments
+    StockItems: Database.StockItems
+    StockConsumptions: Database.StockConsumptions
 }
