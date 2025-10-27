@@ -90,7 +90,6 @@ export namespace Database {
         IdUser: number
         ClientName: string
         AmountCharged: number
-        AdicionalItems: string
         PaymentMethod: string
         Observation: string
         CreatedDate: string | Date
@@ -105,5 +104,12 @@ export namespace Database {
         UnityCost: number
         CreatedDate: string | Date
         UpdatedDate: string | Date
+    }
+
+    export interface StockConsumptions {
+        IdStockConsumtion: number
+        IdStockItem: number
+        IdSalesAppointment: number
+        Quantity: number
     }
 }

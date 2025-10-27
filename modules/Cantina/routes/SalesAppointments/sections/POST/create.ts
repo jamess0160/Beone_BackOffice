@@ -4,27 +4,37 @@ import { messageController } from "root/modules/Base/routes/Utils/sections/Messa
 import { APIError } from "root/Utils/Logs";
 import { KnexConnectionType } from "root/Utils/Connections/Knex/KnexConnection";
 import { Utils } from "root/Utils/Utils/Utils";
+import { class_Cantina_StockConsumptions_model } from "../../../StockConsumptions/StockConsumptions.model";
 
 export class CreateSalesAppointments {
 
     private readonly Cantina_SalesAppointments_model: class_Cantina_SalesAppointments_model
+    private readonly Cantina_StockConsumptions_model: class_Cantina_StockConsumptions_model
 
     constructor(tx: KnexConnectionType) {
         this.Cantina_SalesAppointments_model = new class_Cantina_SalesAppointments_model(tx)
+        this.Cantina_StockConsumptions_model = new class_Cantina_StockConsumptions_model(tx)
     }
 
     public async run(data: CantinaNamespace.CreateSalesAppointment, IdUser: number, MessageKey: string) {
 
         await this.checkDebts(data, MessageKey)
 
-        return this.Cantina_SalesAppointments_model.create({
+        let [saleAppointment] = await this.Cantina_SalesAppointments_model.create({
             IdUser: IdUser,
             ClientName: data.ClientName,
             AmountCharged: data.AmountCharged,
-            AdicionalItems: data.AdicionalItems,
             PaymentMethod: data.PaymentMethod,
             Observation: data.Observation,
         })
+
+        await this.Cantina_StockConsumptions_model.create(data.StockItems.map((item) => {
+            return {
+                IdSalesAppointment: saleAppointment.IdSalesAppointment,
+                IdStockItem: item.IdStockItem,
+                Quantity: item.Quantity
+            }
+        }))
     }
 
     private async checkDebts(data: CantinaNamespace.CreateSalesAppointment, MessageKey: string) {

@@ -15,7 +15,7 @@ export class class_Cantina_SalesAppointments_model extends BaseModel {
     }
 
     create(records: MaybeArray<Partial<Database.SalesAppointments>>) {
-        return this.KnexConnection.insert(records).into("SalesAppointments")
+        return this.KnexConnection.insert(records).into<Database.SalesAppointments>("SalesAppointments").returning("*")
     }
 
     update(IdSalesAppointment: number, record: Partial<Database.SalesAppointments>) {

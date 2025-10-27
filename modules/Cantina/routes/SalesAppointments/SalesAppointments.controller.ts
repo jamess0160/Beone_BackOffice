@@ -8,7 +8,6 @@ import { KnexConnection } from "root/Utils/Connections/Knex/KnexConnection"
 class Controller {
 
     private readonly GetReport = new GetSalesAppointmentsReport()
-    private readonly Update = new UpdateSalesAppointments()
     private readonly Delete = new DeleteSalesAppointments()
 
     getReports = async (req: Request, res: Response) => {
@@ -20,7 +19,7 @@ class Controller {
     }
 
     update = async (req: Request, res: Response) => {
-        res.json(await this.Update.run(Number(req.params.IdSalesAppointment), req.body))
+        res.json(await KnexConnection.transaction((tx) => new UpdateSalesAppointments(tx).run(Number(req.params.IdSalesAppointment), req.body)))
     }
 
     delete = async (req: Request, res: Response) => {
