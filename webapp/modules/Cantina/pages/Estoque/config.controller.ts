@@ -5,6 +5,7 @@ import { Database } from "bti_framework/utils/Database";
 import { AddStockItem } from "./sections/actions/addStockItem";
 import { LoadData } from "./sections/loadData";
 import { EditStockItem } from "./sections/actions/editStockItem";
+import { DeleteStockItem } from "./sections/actions/deleteStockItem";
 
 export default class EstoqueController extends BaseController {
 
@@ -15,6 +16,7 @@ export default class EstoqueController extends BaseController {
     private readonly OnInit = new OnInit(this)
     private readonly AddStockItem = new AddStockItem(this)
     private readonly EditStockItem = new EditStockItem(this)
+    private readonly DeleteStockItem = new DeleteStockItem(this)
 
     public onInit() {
         this.OnInit.run()
@@ -26,6 +28,10 @@ export default class EstoqueController extends BaseController {
 
     public editStockItem() {
         this.EditStockItem.run()
+    }
+
+    public deleteStockItem() {
+        this.DeleteStockItem.run()
     }
 
     public moneyFormatter(value = 0) {

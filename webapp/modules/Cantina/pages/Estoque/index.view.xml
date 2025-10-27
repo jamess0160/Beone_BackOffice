@@ -14,6 +14,7 @@
                 <f:actions>
                     <Button icon="sap-icon://add" text="Adicionar" press="addStockItem" />
                     <Button icon="sap-icon://edit" text="Editar" press="editStockItem" />
+                    <Button icon="sap-icon://delete" text="Deletar" press="deleteStockItem" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>

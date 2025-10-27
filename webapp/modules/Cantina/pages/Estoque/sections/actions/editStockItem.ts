@@ -5,6 +5,7 @@ import { Cantina_StockItems_Connection } from "bti_framework/modules/Cantina/con
 import MessageToast from "sap/m/MessageToast";
 import { StockItemForm } from "./stockItemForm";
 import moment from "moment";
+import MessageBox from "sap/m/MessageBox";
 
 export class EditStockItem extends BaseSection<EstoqueController> {
     private readonly StockItemForm = new StockItemForm(this.instance)
@@ -12,6 +13,10 @@ export class EditStockItem extends BaseSection<EstoqueController> {
     public async run() {
         try {
             this.instance.busy = true
+
+            if (!this.instance.selectedRow) {
+                MessageBox.warning("Por favor, selecione um item do estoque para continuar!")
+            }
 
             let data = await this.StockItemForm.run({
                 Description: this.instance.selectedRow.Description,
