@@ -1,0 +1,65 @@
+import { BaseSection } from "bti_framework/utils/base/BaseSection";
+import Event from "sap/ui/base/Event";
+import Button from "sap/m/Button";
+import Label from "sap/m/Label";
+import ComboBox from "sap/m/ComboBox";
+import Item from "sap/ui/core/Item";
+import StepInput from "sap/m/StepInput";
+import { CantinaTypes } from "bti_framework/modules/Cantina/types";
+import { utils } from "bti_framework/utils/Utils/Utils";
+import { StockItemsFormManager } from "./formManager";
+
+export class AddItem extends BaseSection<StockItemsFormManager> {
+
+    public run(event: Event) {
+        let button = event.getSource() as Button
+        let path = `/StockItems/${this.instance.itemCount}`
+
+        this.instance.formModel.setProperty(path, {})
+        this.instance.formModel.bindProperty(`${path}/IdStockItem`).attachChange(this.recalculateItensValue.bind(this))
+        this.instance.formModel.bindProperty(`${path}/Quantity`).attachChange(this.recalculateItensValue.bind(this))
+
+        let buttonIndex = this.instance.form.indexOfContent(button)
+
+        let formItems = this.getFormItems()
+        let formContent = this.instance.form.removeAllContent()
+
+        formContent.splice(buttonIndex - 1, 0, ...formItems)
+
+        formContent.forEach((item) => {
+            this.instance.form.addContent(item)
+        })
+
+        this.instance.itemCount++
+    }
+
+    private getFormItems() {
+        return [
+            new Label({ text: "Item" }),
+            new ComboBox({
+                selectedKey: `{form>/StockItems/${this.instance.itemCount}/IdStockItem}`,
+                items: {
+                    model: "combos",
+                    path: "/stockItems",
+                    template: new Item({ key: "{combos>IdStockItem}", text: "{combos>Description}" })
+                }
+            }),
+            new StepInput({
+                min: 0,
+                value: `{form>/StockItems/${this.instance.itemCount}/Quantity}`
+            })
+        ]
+    }
+
+    private recalculateItensValue() {
+        let model = this.instance.formModel
+        let items = model.getProperty("/StockItems") as CantinaTypes.StockItems[]
+
+        let comboDic = utils.generateDictionary(this.instance.StockItems, "IdStockItem")
+
+        model.setProperty("/AmountCharged", items.reduce((old, item) => {
+            let [stockItem] = comboDic[item.IdStockItem] || []
+            return old + stockItem.UnitySalesValue * (item.Quantity || 0)
+        }, 0))
+    }
+}
