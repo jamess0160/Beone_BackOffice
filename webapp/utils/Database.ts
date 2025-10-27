@@ -101,6 +101,7 @@ export namespace Database {
         TotalQuantity: number
         UnitySalesValue: number
         UnityCost: number
+        ExpirationDate: string | Date
         CreatedDate: string | Date
         UpdatedDate: string | Date
     }

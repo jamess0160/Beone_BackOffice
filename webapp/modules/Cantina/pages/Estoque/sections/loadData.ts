@@ -7,7 +7,7 @@ import { EstoqueTypes } from "./type";
 export class LoadData extends BaseSection<EstoqueController> {
 
     public async run() {
-        let data = await Cantina_StockItems_Connection.getAll()
+        let data = await Cantina_StockItems_Connection.getToStockControl()
 
         this.instance.getModel("table").setData(data)
 

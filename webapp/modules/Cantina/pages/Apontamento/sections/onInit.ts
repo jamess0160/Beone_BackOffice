@@ -26,7 +26,7 @@ export class OnInit extends BaseSection<ApontamentoController> {
     private async loadCombos() {
         try {
             this.instance.getModel("combos").setData(await utils.resolvePromiseObj({
-                stockItems: Cantina_StockItems_Connection.getAll()
+                stockItems: Cantina_StockItems_Connection.getToStockControl()
             }))
         } catch (error) {
             utils.HandleError.run(error, "Ocorreu um erro ao carregar os combos!")

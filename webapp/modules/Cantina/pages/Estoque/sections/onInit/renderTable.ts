@@ -5,6 +5,7 @@ import VBox from "sap/m/VBox";
 import Event from "sap/ui/base/Event";
 import { $TableRowSelectionChangeEventParameters } from "sap/ui/table/Table";
 import { Database } from "bti_framework/utils/Database";
+import { utils } from "bti_framework/utils/Utils/Utils";
 
 export class RenderTable extends BaseSection<EstoqueController> {
 
@@ -18,9 +19,10 @@ export class RenderTable extends BaseSection<EstoqueController> {
                 { label: "ID", path: "IdStockItem" },
                 { label: "Descrição", path: "Description" },
                 { label: "Quantidade", path: "TotalQuantity" },
-                { label: "Quantidade consumida", path: "TotalQuantity" },
+                { label: "Quantidade consumida", path: "ConsumedQuantity" },
                 { label: "Valor de venda unitário", path: "UnitySalesValue" },
-                { label: "Custo unitário", path: "UnityCost" }
+                { label: "Custo unitário", path: "UnityCost" },
+                { label: "Data de expiração", path: "ExpirationDate", formatter: this.formatExpirationDate },
             ],
             data: this.instance.getModel("table")
         })
@@ -39,5 +41,13 @@ export class RenderTable extends BaseSection<EstoqueController> {
         let data = context?.getObject() as Database.StockItems
 
         this.instance.selectedRow = data
+    }
+
+    private formatExpirationDate(date?: string) {
+        if (!date) {
+            return "-"
+        }
+
+        return utils.Formatters.dateFormatter(date)
     }
 }

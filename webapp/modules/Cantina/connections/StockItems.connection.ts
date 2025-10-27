@@ -3,8 +3,13 @@ import { EstoqueTypes } from "../pages/Estoque/sections/type";
 
 class Connection {
 
-    public async getAll() {
-        let { data } = await axios.get<Database.StockItems[]>("/Cantina/StockItems/all")
+    public async getToStockControl() {
+        let { data } = await axios.get<EstoqueTypes.StockItems[]>("/Cantina/StockItems/stockControl")
+        return data
+    }
+
+    public async getValids() {
+        let { data } = await axios.get<Database.StockItems[]>("/Cantina/StockItems/valid")
         return data
     }
 

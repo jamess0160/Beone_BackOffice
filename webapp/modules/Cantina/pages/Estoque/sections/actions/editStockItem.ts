@@ -4,6 +4,7 @@ import { utils } from "bti_framework/utils/Utils/Utils";
 import { Cantina_StockItems_Connection } from "bti_framework/modules/Cantina/connections/StockItems.connection";
 import MessageToast from "sap/m/MessageToast";
 import { StockItemForm } from "./stockItemForm";
+import moment from "moment";
 
 export class EditStockItem extends BaseSection<EstoqueController> {
     private readonly StockItemForm = new StockItemForm(this.instance)
@@ -17,6 +18,7 @@ export class EditStockItem extends BaseSection<EstoqueController> {
                 TotalQuantity: this.instance.selectedRow.TotalQuantity,
                 UnitySalesValue: this.instance.selectedRow.UnitySalesValue,
                 UnityCost: this.instance.selectedRow.UnityCost,
+                ExpirationDate: moment(this.instance.selectedRow.ExpirationDate).format("DD/MM/YYYY")
             })
 
             if (!data) {

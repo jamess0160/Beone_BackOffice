@@ -8,6 +8,7 @@ import Input from "sap/m/Input";
 import Button from "sap/m/Button";
 import MessageBox from "sap/m/MessageBox";
 import JSONModel from "sap/ui/model/json/JSONModel";
+import DatePicker from "sap/m/DatePicker";
 
 export class StockItemForm extends BaseSection<EstoqueController> {
     public async run(currentData?: EstoqueTypes.SendApiData) {
@@ -58,6 +59,8 @@ export class StockItemForm extends BaseSection<EstoqueController> {
                     new Input({ required: true, value: "{form>/UnitySalesValue}", type: "Number" }),
                     new Label({ text: "Custo unitário" }),
                     new Input({ required: true, value: "{form>/UnityCost}", type: "Number" }),
+                    new Label({ text: "Data de expiração" }),
+                    new DatePicker({ value: "{form>/ExpirationDate}", displayFormat: "dd/MM/YYYY", valueFormat: "YYYY-MM-dd" }),
                 ]
             }),
         })
@@ -77,6 +80,7 @@ export class StockItemForm extends BaseSection<EstoqueController> {
             TotalQuantity: data.TotalQuantity,
             UnitySalesValue: data.UnitySalesValue,
             UnityCost: data.UnityCost,
+            ExpirationDate: data.ExpirationDate
         }
     }
 }
