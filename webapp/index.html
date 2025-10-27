@@ -44,7 +44,7 @@
 		// Configuração axios
 		axios.defaults.baseURL = globalThis.env.url
 		axios.defaults.headers.common['Authorization'] = localStorage.getItem("token")
-		document.querySelector("title").innerHTML = `Ambiente BES ${window.env.enviroment}`
+		document.querySelector("title").innerHTML = `${document.querySelector("title").innerHTML} ${window.env.enviroment}`
 
 		const array = new Uint8Array(20);
 		window.crypto.getRandomValues(array);
