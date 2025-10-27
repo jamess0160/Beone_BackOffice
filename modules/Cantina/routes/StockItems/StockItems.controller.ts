@@ -1,10 +1,17 @@
 import { Request, Response } from "express"
 import { Cantina_StockItems_model } from './StockItems.model'
+import { GetToStockControl } from "./sections/GET/getToStockControl"
 
 class Controller {
 
-    getAll = async (req: Request, res: Response) => {
-        res.json(await Cantina_StockItems_model.getAll())
+    private readonly GetToStockControl = new GetToStockControl()
+
+    getToStockControl = async (req: Request, res: Response) => {
+        res.json(await this.GetToStockControl.run())
+    }
+
+    getValids = async (req: Request, res: Response) => {
+        res.json(await Cantina_StockItems_model.getValids())
     }
 
     create = async (req: Request, res: Response) => {

@@ -3,7 +3,9 @@ import { joiController } from "root/Utils/joiController"
 
 class Schema {
 
-    public readonly getAll = []
+    public readonly getToStockControl = []
+
+    public readonly getValids = []
 
     public readonly create = [
         joiController.validateBody(Joi.object({
@@ -11,6 +13,7 @@ class Schema {
             TotalQuantity: Joi.string().required(),
             UnitySalesValue: Joi.string().required(),
             UnityCost: Joi.string().required(),
+            ExpirationDate: Joi.string().optional().allow(null),
         }))
     ]
 
