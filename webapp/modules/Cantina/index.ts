@@ -13,9 +13,9 @@ modulesMenus.push({
 			description: "",
 		},
 		{
-			name: "Relatório",
+			name: "Relatório de vendas",
 			icon: "sap-icon://manager-insight",
-			url: "#/Cantina/Relatorio",
+			url: "#/Cantina/RelatorioVendas",
 			description: "",
 		},
 		{
@@ -35,10 +35,10 @@ export const CantinaModuleRoutes: FrameRoute[] = [
 		view: "Cantina.pages.Apontamento.index",
 	},
 	{
-		pattern: "Cantina/Relatorio",
-		name: "Relatorio",
-		viewId: "Relatorio",
-		view: "Cantina.pages.Relatorio.index",
+		pattern: "Cantina/RelatorioVendas",
+		name: "RelatorioVendas",
+		viewId: "RelatorioVendas",
+		view: "Cantina.pages.RelatorioVendas.index",
 	},
 	{
 		pattern: "Cantina/Estoque",

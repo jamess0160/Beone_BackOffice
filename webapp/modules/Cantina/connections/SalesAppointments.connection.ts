@@ -1,5 +1,5 @@
 import { CantinaTypes } from "../types";
-import { RelatorioVendasTypes } from "../pages/Relatorio/sections/type";
+import { RelatorioVendasTypes } from "../pages/RelatorioVendas/sections/type";
 
 class Connection {
 
