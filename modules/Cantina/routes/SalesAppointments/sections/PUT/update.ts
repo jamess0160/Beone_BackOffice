@@ -1,4 +1,4 @@
-import { CantinaNamespace } from "root/modules/Cantina/types";
+import { CantinaTypes } from "root/modules/Cantina/types";
 import { class_Cantina_SalesAppointments_model } from "../../SalesAppointments.model";
 import { class_Cantina_StockConsumptions_model } from "../../../StockConsumptions/StockConsumptions.model";
 import { KnexConnectionType } from "root/Utils/Connections/Knex/KnexConnection";
@@ -13,7 +13,7 @@ export class UpdateSalesAppointments {
         this.Cantina_StockConsumptions_model = new class_Cantina_StockConsumptions_model(tx)
     }
 
-    public async run(IdSalesAppointment: number, data: CantinaNamespace.CreateSalesAppointment) {
+    public async run(IdSalesAppointment: number, data: CantinaTypes.CreateSalesAppointment) {
         await this.Cantina_SalesAppointments_model.update(IdSalesAppointment, {
             ClientName: data.ClientName,
             AmountCharged: data.AmountCharged,

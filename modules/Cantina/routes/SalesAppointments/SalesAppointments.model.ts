@@ -1,12 +1,12 @@
 import { BaseModel, MaybeArray } from "root/Utils/Base"
 import { Database } from "root/Utils/Database"
-import { CantinaNamespace } from "../../types"
+import { CantinaTypes } from "../../types"
 
 export class class_Cantina_SalesAppointments_model extends BaseModel {
 
     private readonly BaseQuery = this.KnexConnection.select("*").from<Database.SalesAppointments>("SalesAppointments").orderBy("IdSalesAppointment")
 
-    getByPaymentMethod(PaymentMethod: CantinaNamespace.PaymentMethods) {
+    getByPaymentMethod(PaymentMethod: CantinaTypes.PaymentMethods) {
         return this.BaseQuery.clone().where("PaymentMethod", PaymentMethod)
     }
 

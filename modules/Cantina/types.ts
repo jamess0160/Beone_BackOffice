@@ -1,4 +1,4 @@
-export namespace CantinaNamespace {
+export namespace CantinaTypes {
     export enum PaymentMethods {
         Pix = "Pix",
         Dinheiro = "Dinheiro",
@@ -10,10 +10,12 @@ export namespace CantinaNamespace {
         AmountCharged: number
         PaymentMethod: PaymentMethods
         Observation: string
-        StockItems: Array<{
-            IdStockItem: number
-            Quantity: number
-        }>
+        StockItems: StockItems[]
+    }
+
+    export interface StockItems {
+        IdStockItem: number
+        Quantity: number
     }
 
     export interface ReportPayload {

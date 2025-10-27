@@ -1,6 +1,6 @@
 import Joi from "joi"
 import { joiController } from "root/Utils/joiController"
-import { CantinaNamespace } from "../../types"
+import { CantinaTypes } from "../../types"
 
 class Schema {
 
@@ -16,7 +16,7 @@ class Schema {
         joiController.validateBody(Joi.object({
             ClientName: Joi.string().required(),
             AmountCharged: Joi.number().positive().required(),
-            PaymentMethod: Joi.string().valid(...Object.values(CantinaNamespace.PaymentMethods)).required(),
+            PaymentMethod: Joi.string().valid(...Object.values(CantinaTypes.PaymentMethods)).required(),
             Observation: Joi.string().optional().allow(null),
             StockItems: Joi.array().items(Joi.object({
                 IdStockItem: Joi.number().positive().required(),
