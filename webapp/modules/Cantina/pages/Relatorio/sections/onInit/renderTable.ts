@@ -4,26 +4,25 @@ import { controlsController } from "bti_framework/Frame/controls/controlsControl
 import { utils } from "bti_framework/utils/Utils/Utils";
 import Event from "sap/ui/base/Event";
 import { $TableRowSelectionChangeEventParameters } from "sap/ui/table/Table";
-import { Database } from "bti_framework/utils/Database";
 import VBox from "sap/m/VBox";
+import { RelatorioVendasTypes } from "../type";
 
-export class RenderTable extends BaseSection<RelatorioController> {
+export class RenderSalesTable extends BaseSection<RelatorioController> {
     public async run() {
         let table = await controlsController.renderTable({
             config: {
-                id: "relatorio_emprestimos",
-                title: "Apontamentos",
+                id: "cantina_relatorio_vendas",
+                title: "Vendas",
             },
             columns: [
                 { label: "ID", path: "IdSalesAppointment" },
                 { label: "Cliente", path: "ClientName" },
                 { label: "Valor cobrado", path: "AmountCharged", formatter: utils.Formatters.priceFormatter },
-                { label: "Itens adicionais", path: "AdicionalItems" },
                 { label: "Forma de pagamento", path: "PaymentMethod" },
-                { label: "Observação", path: "Observation" },
+                { label: "Observação", path: "Observation", formatter: (obs) => obs || "-" },
                 { label: "Data", path: "CreatedDate", formatter: utils.Formatters.dateTimeFormatter },
             ],
-            data: this.instance.getModel("table"),
+            data: this.instance.getModel("salesTable"),
         })
 
         table.getTable().attachRowSelectionChange(this.onSelectionChange.bind(this))
@@ -32,13 +31,20 @@ export class RenderTable extends BaseSection<RelatorioController> {
         table.getTable().setVisibleRowCount(10)
 
         this.instance.getById<VBox>("vbox").addItem(table.component)
+
+        this.instance.salesTable = table
     }
 
     private onSelectionChange(event: Event<$TableRowSelectionChangeEventParameters>) {
         let context = event.getParameter("rowContext")
 
-        let data = context?.getObject() as Database.SalesAppointments
+        let data = context?.getObject() as RelatorioVendasTypes.SalesAppointments
 
         this.instance.selectedRow = data
+
+        if (data) {
+            this.instance.getModel("itemsTable").setData(data.StockConsumptions)
+            this.instance.getModel("page").setProperty("/SelectedRow", data)
+        }
     }
 }

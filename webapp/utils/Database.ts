@@ -1,3 +1,5 @@
+import { CantinaTypes } from "bti_framework/modules/Cantina/types"
+
 export namespace Database {
 
     export interface Users {
@@ -88,8 +90,7 @@ export namespace Database {
         IdUser: number
         ClientName: string
         AmountCharged: number
-        AdicionalItems: string
-        PaymentMethod: string
+        PaymentMethod: CantinaTypes.PaymentMethods
         Observation: string
         CreatedDate: string | Date
         UpdatedDate: string | Date
@@ -104,5 +105,12 @@ export namespace Database {
         ExpirationDate: string | Date
         CreatedDate: string | Date
         UpdatedDate: string | Date
+    }
+
+    export interface StockConsumptions {
+        IdStockConsumtion: number
+        IdStockItem: number
+        IdSalesAppointment: number
+        Quantity: number
     }
 }

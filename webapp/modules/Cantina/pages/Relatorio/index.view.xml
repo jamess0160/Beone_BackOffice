@@ -5,16 +5,16 @@
     xmlns:grid="sap.ui.layout.cssgrid"
     xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
     xmlns="sap.m">
-    <f:DynamicPage id="page">
+    <f:DynamicPage id="page" class="sapUiNoContentPadding">
         <f:title>
             <f:DynamicPageTitle>
                 <f:heading>
                     <Title text="Relatório"/>
                 </f:heading>
                 <f:actions>
-                    <Button text="Limpar" press="clearAll" />
-                    <Button text="Pesquisar" type="Emphasized" press="search" />
-                    <Button text="Ações" type="Emphasized" enabled="{= ${table>/length} > 0}" press="openActions" />
+                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
+                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Pesquisar" type="Emphasized" press="search" />
+                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>
@@ -52,37 +52,50 @@
             </f:DynamicPageHeader>
         </f:header>
         <f:content>
-            <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
-                <f:GridList>
-                    <f:customLayout>
-                        <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
-                    </f:customLayout>
-                    <f:GridListItem>
-                        <VBox class="sapUiSmallMargin">
-                            <Title text="Total" wrapping="true" />
-                            <Text text="{path: 'page>/Total', formatter: '.moneyFormatter'}" />
+            <IconTabBar selectedKey="{page>/SelectedIconTabKey}">
+                <items>
+                    <IconTabFilter key="sales" text="Vendas" icon="sap-icon://paid-leave">
+                        <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
+                            <f:GridList>
+                                <f:customLayout>
+                                    <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                                </f:customLayout>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Total" wrapping="true" />
+                                        <Text text="{path: 'page>/Total', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Pix" wrapping="true" />
+                                        <Text text="{path: 'page>/Pix', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Dinheiro" wrapping="true" />
+                                        <Text text="{path: 'page>/Dinheiro', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Dividas" wrapping="true" />
+                                        <Text text="{path: 'page>/Divida', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                            </f:GridList>
                         </VBox>
-                    </f:GridListItem>
-                    <f:GridListItem>
-                        <VBox class="sapUiSmallMargin">
-                            <Title text="Pix" wrapping="true" />
-                            <Text text="{path: 'page>/Pix', formatter: '.moneyFormatter'}" />
-                        </VBox>
-                    </f:GridListItem>
-                    <f:GridListItem>
-                        <VBox class="sapUiSmallMargin">
-                            <Title text="Dinheiro" wrapping="true" />
-                            <Text text="{path: 'page>/Dinheiro', formatter: '.moneyFormatter'}" />
-                        </VBox>
-                    </f:GridListItem>
-                    <f:GridListItem>
-                        <VBox class="sapUiSmallMargin">
-                            <Title text="Dividas" wrapping="true" />
-                            <Text text="{path: 'page>/Divida', formatter: '.moneyFormatter'}" />
-                        </VBox>
-                    </f:GridListItem>
-                </f:GridList>
-            </VBox>
+                    </IconTabFilter>
+                    <IconTabFilter id="itemsFilter" key="items" text="Itens" icon="sap-icon://activity-items" enabled="{= ${itemsTable>/length} > 0}">
+                        <List class="sapUiSmallMarginBottom">
+                            <StandardListItem title="Cliente: {page>/SelectedRow/ClientName}" />
+                            <StandardListItem title="Valor cobrado: {path: 'page>/SelectedRow/AmountCharged', formatter: '.moneyFormatter'}" />
+                            <StandardListItem title="Forma de pagamento: {page>/SelectedRow/PaymentMethod}" />
+                        </List>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
         </f:content>
     </f:DynamicPage>
 

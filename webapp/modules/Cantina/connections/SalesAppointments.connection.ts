@@ -1,10 +1,10 @@
-import { Database } from "bti_framework/utils/Database";
 import { CantinaTypes } from "../types";
+import { RelatorioVendasTypes } from "../pages/Relatorio/sections/type";
 
 class Connection {
 
     public async getReport(body: ReportPayload) {
-        let { data } = await axios.post<Database.SalesAppointments[]>("/Cantina/SalesAppointments/Reports", body)
+        let { data } = await axios.post<RelatorioVendasTypes.SalesAppointments[]>("/Cantina/SalesAppointments/Reports", body)
         return data
     }
 

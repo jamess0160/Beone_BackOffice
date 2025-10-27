@@ -15,7 +15,10 @@ export class AddItem extends BaseSection<StockItemsFormManager> {
         let button = event.getSource() as Button
         let path = `/StockItems/${this.instance.itemCount}`
 
-        this.instance.formModel.setProperty(path, {})
+        if (!this.instance.formModel.getProperty(path)) {
+            this.instance.formModel.setProperty(path, {})
+        }
+
         this.instance.formModel.bindProperty(`${path}/IdStockItem`).attachChange(this.recalculateItensValue.bind(this))
         this.instance.formModel.bindProperty(`${path}/Quantity`).attachChange(this.recalculateItensValue.bind(this))
 
@@ -38,16 +41,14 @@ export class AddItem extends BaseSection<StockItemsFormManager> {
             new Label({ text: "Item" }),
             new ComboBox({
                 selectedKey: `{form>/StockItems/${this.instance.itemCount}/IdStockItem}`,
-                items: {
-                    model: "combos",
-                    path: "/stockItems",
-                    template: new Item({ key: "{combos>IdStockItem}", text: "{combos>Description}" })
-                }
-            }),
+                items: this.instance.StockItems.map((item) => {
+                    return new Item({ key: item.IdStockItem.toString(), text: item.Description })
+                })
+            }).setModel(this.instance.formModel, "form"),
             new StepInput({
                 min: 0,
                 value: `{form>/StockItems/${this.instance.itemCount}/Quantity}`
-            })
+            }).setModel(this.instance.formModel, "form")
         ]
     }
 

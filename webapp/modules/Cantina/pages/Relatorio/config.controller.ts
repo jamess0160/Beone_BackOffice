@@ -8,10 +8,12 @@ import Event from "sap/ui/base/Event";
 import { $ComboBoxSelectionChangeEventParameters } from "sap/m/ComboBox";
 import ActionSheet from "sap/m/ActionSheet";
 import Button from "sap/m/Button";
-import { Database } from "bti_framework/utils/Database";
-import { EditRow } from "./sections/actions/editRow";
 import { DeleteRow } from "./sections/actions/deleteRow";
 import { utils } from "bti_framework/utils/Utils/Utils";
+import { RelatorioVendasTypes } from "./sections/type";
+import { EditRow } from "./sections/actions/editRow/editRow";
+import { FragmentReturn } from "bti_framework/Frame/BaseFragment";
+import { ITabelaPadrao } from "bti_framework/Frame/controls/tabelaPadrao/config.controller";
 
 export default class RelatorioController extends BaseController {
 
@@ -23,7 +25,8 @@ export default class RelatorioController extends BaseController {
     private readonly EditRow = new EditRow(this)
     private readonly DeleteRow = new DeleteRow(this)
 
-    public selectedRow: Database.SalesAppointments
+    public salesTable: FragmentReturn<ITabelaPadrao>
+    public selectedRow: RelatorioVendasTypes.SalesAppointments
 
     public onInit(): void {
         this.OnInit.run()
