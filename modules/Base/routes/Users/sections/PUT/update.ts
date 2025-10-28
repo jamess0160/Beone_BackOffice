@@ -12,8 +12,6 @@ export class Update {
 
             let UserGroups = body.UserGroups
 
-            delete body.UserGroups
-
             let checkLogin = await Base_User_model_tx.getByLogin(body.Login)
 
             if (checkLogin && checkLogin.IdUser !== IdUser) {
@@ -23,7 +21,12 @@ export class Update {
                 })
             }
 
-            await Base_User_model_tx.update(IdUser, body)
+            await Base_User_model_tx.update(IdUser, {
+                Name: body.Name,
+                Login: body.Login,
+                Cellphone: body.Cellphone,
+                CreatedDate: body.CreatedDate
+            })
 
             if (UserGroups) {
                 await Base_UsersXUserGroups_model_tx.deleteFromUser(IdUser)
