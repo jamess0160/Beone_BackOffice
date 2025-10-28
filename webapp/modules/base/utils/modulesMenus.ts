@@ -41,6 +41,7 @@ export interface ModulesMenus {
     name: string
     position: number
     icon: string
+    Key: string
     items: ModuleMenuItem[]
 }
 
@@ -49,5 +50,6 @@ export type ModuleMenuItem = IMenuItem & ({ url: string } | { items: ModuleMenuI
 interface IMenuItem {
     name: string
     icon: string
-    description: string
+    Key: string
+    description?: string
 }
