@@ -18,7 +18,7 @@
                 </FlexBox>
 
                 <FlexBox justifyContent="Center">
-                    <Link text="Esqueci minha senha" href="#/recuperarSenha" />
+                    <Link text="Esqueci minha senha" href="#/Base/RecuperarSenha" />
                 </FlexBox>
             </VBox>
         </FlexBox>
