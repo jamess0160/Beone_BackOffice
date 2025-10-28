@@ -20,7 +20,7 @@ export class onUserPress extends BaseSection<AppController> {
 				new Button({ text: "Troca de senha", icon: "sap-icon://key", press: () => this.changePassWord(usuario.Password) }),
 				new Button({ text: "Sair", icon: "sap-icon://visits", press: () => this.exit() })
 			]
-		})
+		}).addStyleClass("sapUiSizeCompact")
 
         this.instance.actionSheet = actionSheet
 		actionSheet.openBy(this.instance.getById<Button>("botaoUsuario"))

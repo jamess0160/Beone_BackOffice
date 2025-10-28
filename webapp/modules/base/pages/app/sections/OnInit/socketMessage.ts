@@ -2,7 +2,7 @@ import { BaseSection } from "bti_framework/utils/base/BaseSection";
 import { Socket } from "bti_framework/utils/socket";
 import AppController from "../../config.controller";
 import { utils } from "bti_framework/utils/Utils/Utils";
-import { Base_Utils_Connections } from "bti_framework/modules/base/connections/utils.connection";
+import { Base_Utils_Connection } from "bti_framework/modules/base/connections/utils.connection";
 
 export class SocketMessages extends BaseSection<AppController> {
 
@@ -26,7 +26,7 @@ export class SocketMessages extends BaseSection<AppController> {
 
                 let result = await messageCallBack.call(this, data)
 
-                await Base_Utils_Connections.sendResultMessage(result)
+                await Base_Utils_Connection.sendResultMessage(result)
 
             } catch (error) {
                 utils.HandleError.run(error, "Ocorreu um erro no processamento de mensagens do cache")

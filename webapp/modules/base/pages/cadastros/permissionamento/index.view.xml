@@ -1,0 +1,36 @@
+<mvc:View controllerName="bti_framework.modules.base.pages.cadastros.Permissionamento.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="permissionPage" class="sapUiNoContentPadding">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Permissionamento"/>
+                </f:heading>
+                <f:actions>
+                    <Button text="Limpar" press="onClean" />
+                    <Button text="Salvar" press="onSave" type="Emphasized" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <FlexBox wrap="Wrap">
+                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
+                        <ComboBox id="userGroupCombo" placeholder="grupo de usuários" selectedKey="{forms>/IdUserGroup}" items="{combos>/UserGroups}" change="onSearch">
+                            <core:Item key="{combos>IdUserGroup}" text="{combos>Description}" />
+                        </ComboBox>
+                    </HBox>
+                </FlexBox>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Tree id="Tree" items="{treeModel>/list}" mode="MultiSelect" selectionChange="onSelection">
+                <StandardTreeItem title="{treeModel>name}" icon="{treeModel>icon}" selected="{treeModel>selected}" />
+            </Tree>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

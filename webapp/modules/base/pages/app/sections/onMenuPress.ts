@@ -22,7 +22,7 @@ export class onMenuPress extends BaseSection<AppController> {
 			items: items.map((item) => {
 				return this.generateItem(item)
 			})
-		})
+		}).addStyleClass("sapUiSizeCompact")
 
 		menu.openBy(button, false)
 	}
