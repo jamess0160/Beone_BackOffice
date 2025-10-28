@@ -1,6 +1,6 @@
 import { Database } from "bti_framework/utils/Database";
 
-class UsersConnections {
+class Connection {
 
     public async login(login: string, password: string) {
         let { data } = await axios.get<{ token: string }>(`/Base/users/login=${login}/password=${md5(password)}`)
@@ -12,18 +12,14 @@ class UsersConnections {
         return data
     }
 
-    public async checkLogin(Login: string, IdCompany: number) {
-        let { data } = await axios.get<{ exists: boolean }>(`/Base/Users/checkLogin/Login=${Login}/IdCompany=${IdCompany}`)
-        return data
-    }
-
     public updatePassword(newPassword: string) {
         return axios.put(`/Base/Users/updatePassword/newPassword=${newPassword}`)
     }
 }
 
-export const Base_Users_Connections = new UsersConnections()
+export const Base_Users_Connections = new Connection()
 
 export interface UserSelf extends Database.Users {
-    UserGroups: Database.UserGroups[]
+    UserGroups: Database.UserGroups[],
+    permissions: Database.Permissions[]
 }

@@ -6,17 +6,18 @@ import { LoadMenuTiles } from "./sections/loadMenuTiles";
 
 export default class MenuController extends BaseController {
 
-	secOnInit = new OnInit(this)
-	secLoadMenuTiles = new LoadMenuTiles(this)
+	private readonly OnInit = new OnInit(this)
+
+	public readonly LoadMenuTiles = new LoadMenuTiles(this)
 
 	public onInit(): void {
-		this.secOnInit.run()
+		this.OnInit.run()
 	}
 
 	public async onModuleChange(event: Event<$IconTabBarSelectEventParameters>) {
 		let selectedModule = event.getParameter("item")
 		let menuItems = selectedModule.data("items")
 
-		await this.secLoadMenuTiles.run(menuItems)
+		await this.LoadMenuTiles.run(menuItems)
 	}
 }

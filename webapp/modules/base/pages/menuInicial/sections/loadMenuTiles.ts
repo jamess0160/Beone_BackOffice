@@ -17,6 +17,8 @@ export class LoadMenuTiles extends BaseSection<MenuController> {
 
 	async run(menuItems: ModuleMenuItem[]) {
 
+		menuItems = menuItems.filter((item) => Boolean(item.description))
+
 		let blockLayout = this.instance.getById<BlockLayout>("BlockLayout")
 
 		blockLayout.destroyContent()

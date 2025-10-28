@@ -21,7 +21,7 @@ export class OnEnterPress extends BaseSection<LoginController> {
             
             localStorage.setItem("token", data.token)
 
-            location.hash = "#/menu"
+            location.hash = "#/Base/menu"
             location.reload()
 
         } catch (error: any) {

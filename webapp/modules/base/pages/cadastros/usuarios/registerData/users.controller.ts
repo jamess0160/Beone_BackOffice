@@ -36,10 +36,10 @@ export const users: Cadastro = {
         add: {
             title: "Novo usuário",
             defaultForm: {
-                Pass: "123456"
+                Password: "123456"
             },
             name: "Name",
-            ignore: ["IdUser"],
+            ignore: ["IdUser", "UsersXUserGroups"],
             fields: [
                 {
                     id: "Name",
@@ -79,7 +79,7 @@ export const users: Cadastro = {
                         enabled: false,
                         width: "30rem",
                         maxLength: 255,
-                        value: "{campos>/Pass}",
+                        value: "{campos>/Password}",
                         tooltip: "Senha padrão"
                     }
                 },
@@ -139,15 +139,6 @@ export default class Usuarios extends Default {
 
         try {
 
-            if (body.Login) {
-
-                let { exists } = await Base_Users_Connections.checkLogin(body.Login, body.IdCompany)
-
-                if (exists) {
-                    return MessageBox.warning("Esse login já está sendo utilizado!")
-                }
-            }
-
             body = this.fieldClearANDCheckInt(body)
 
             let query: query = this.tabela.data("query")
@@ -179,15 +170,6 @@ export default class Usuarios extends Default {
         }
 
         try {
-
-            if (body.Login) {
-
-                let { exists } = await Base_Users_Connections.checkLogin(body.Login, body.IdCompany)
-
-                if (exists) {
-                    return MessageBox.warning("Esse login já está sendo utilizado!")
-                }
-            }
 
             body = this.fieldClearANDCheckInt(body)
 

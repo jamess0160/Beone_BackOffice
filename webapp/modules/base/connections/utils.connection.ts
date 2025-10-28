@@ -7,4 +7,4 @@ class UtilsConnections {
     }
 }
 
-export const Base_Utils_Connections = new UtilsConnections()
+export const Base_Utils_Connection = new UtilsConnections()
