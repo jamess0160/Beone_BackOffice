@@ -16,11 +16,11 @@ class Controller {
     }
 
     update = async (req: Request, res: Response) => {
-        res.json(await Base_UserGroups_model.update(parseInt(req.params.IdUserGroupName), req.body))
+        res.json(await Base_UserGroups_model.update(parseInt(req.params.IdUserGroup), req.body))
     }
 
     delete = async (req: Request, res: Response) => {
-        res.json(await Base_UserGroups_model.delete(parseInt(req.params.IdUserGroupName)))
+        res.json(await Base_UserGroups_model.delete(parseInt(req.params.IdUserGroup)))
     }
 }
 

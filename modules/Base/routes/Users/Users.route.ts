@@ -10,7 +10,7 @@ Base_Users_route.get("/Base/Users/register", AsyncHandler(Base_Users_controller.
 
 Base_Users_route.get("/Base/Users/getSelf", AsyncHandler(Base_Users_controller.getSelf))
 
-Base_Users_route.get("/Base/Users/checkLogin/Login=:Login/IdCompany=:IdCompany", AsyncHandler(Base_Users_controller.checkLogin))
+Base_Users_route.get("/Base/Users/checkLogin/Login=:Login", AsyncHandler(Base_Users_controller.checkLogin))
 
 Base_Users_route.post("/Base/Users", AsyncHandler(Base_Users_controller.create))
 

@@ -21,11 +21,11 @@ export class class_Base_UsersXUserGroups_model extends BaseModel {
     }
 
     delete(IdUserXUserGroup: number) {
-        return this.KnexConnection.delete("UsersXUserGroups").where("IdUserXUserGroup", IdUserXUserGroup)
+        return this.KnexConnection.delete().from("UsersXUserGroups").where("IdUserXUserGroup", IdUserXUserGroup)
     }
 
     deleteFromUser(IdUser: number) {
-        return this.KnexConnection.delete("UsersXUserGroups").where("IdUser", IdUser)
+        return this.KnexConnection.delete().from("UsersXUserGroups").where("IdUser", IdUser)
     }
 }
 

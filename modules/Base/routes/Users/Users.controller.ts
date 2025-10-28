@@ -47,9 +47,9 @@ class Controller {
     }
 
     checkLogin = async (req: Request, res: Response) => {
-        let { Login, IdCompany } = req.params
+        let { Login } = req.params
 
-        res.json(await new CheckLogin().run(Login, Number(IdCompany)))
+        res.json(await new CheckLogin().run(Login))
     }
 
     create = async (req: Request, res: Response) => {
