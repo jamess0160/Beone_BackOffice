@@ -1,4 +1,4 @@
-<mvc:View controllerName="bti_framework.modules.base.pages.cadastros.Permissionamento.config"
+<mvc:View controllerName="bti_framework.modules.base.pages.cadastros.permissionamento.config"
     xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
     xmlns:f="sap.f"
     xmlns:core="sap.ui.core"

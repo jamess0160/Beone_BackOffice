@@ -66,12 +66,6 @@ export const baseModuleRoutes: FrameRoute[] = [
         view: "base.pages.recuperarSenha.index"
     },
     {
-        pattern: "Base/Cadastros/Operacionais",
-        name: "cadastros_operacionais",
-        viewId: "cadastros_operacionais",
-        view: "base.pages.cadastros.operacionais.index"
-    },
-    {
         pattern: "Base/Cadastros/Usuarios",
         name: "cadastros_usuarios",
         viewId: "cadastros_usuarios",
@@ -84,15 +78,9 @@ export const baseModuleRoutes: FrameRoute[] = [
         view: "base.pages.visualizarRecuperacao.index"
     },
     {
-        pattern: "Base/SystemParams",
-        name: "",
-        viewId: "parametrosSistema",
-        view: "base.pages.systemParams.index"
-    },
-    {
         pattern: "Base/Cadastros/Permissionamento",
         name: "Permissionamento",
         viewId: "Permissionamento",
-        view: "base.pages.cadastros.Permissionamento.index"
+        view: "base.pages.cadastros.permissionamento.index"
     }
 ]
