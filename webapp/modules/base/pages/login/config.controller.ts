@@ -2,22 +2,28 @@ import BaseController from "bti_framework/utils/base/BaseController";
 import { OnInit } from "./sections/OnInit/OnInit";
 import { onAfterRendering } from "./sections/OnAfterRedering/OnAfterRendering";
 import { OnEnterPress } from "./sections/OnEnterPress";
+import { ShowHidePassword } from "./sections/showHidePassword";
 
 export default class LoginController extends BaseController {
 
-	secOnInit = new OnInit(this)
-	secOnAfterRendering = new onAfterRendering(this)
-	secOnEnterPress = new OnEnterPress(this)
+	private readonly OnInit = new OnInit(this)
+	private readonly OnAfterRendering = new onAfterRendering(this)
+	private readonly OnEnterPress = new OnEnterPress(this)
+	private readonly ShowHidePassword = new ShowHidePassword(this)
 
 	public onInit() {
-		this.secOnInit.run()
+		this.OnInit.run()
 	}
 
 	public onAfterRendering() {
-		this.secOnAfterRendering.run()
+		this.OnAfterRendering.run()
 	}
 
 	public async onEnterPress() {
-		this.secOnEnterPress.run()
+		this.OnEnterPress.run()
+	}
+
+	public showHidePassword() {
+		this.ShowHidePassword.run()
 	}
 }

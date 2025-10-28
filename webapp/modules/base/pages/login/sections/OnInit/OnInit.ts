@@ -11,5 +11,6 @@ export class OnInit extends BaseSection<LoginController> {
 
 	private async initModels() {
 		this.instance.setModel(new JSONModel(), "formData")
+		this.instance.setModel(new JSONModel(), "page")
 	}
 }

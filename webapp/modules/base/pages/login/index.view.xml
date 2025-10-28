@@ -4,14 +4,14 @@
     xmlns="sap.m">
     <Page class="login" showHeader="false">
         <FlexBox class="imglogin sapUiSmallMarginTopBottom" justifyContent="Center" width="100%">
-            <Image src="modules/base/pages/login/src/beone.webp" width="25%"/>
+            <Image src="modules/base/pages/login/src/beone.webp" width="{= ${device>/browser/mobile} ? '13rem' : '20%'}"/>
         </FlexBox>
         <FlexBox justifyContent="Center" renderType="Bare">
             <VBox justifyContent="Center" height="15vh">
 
                 <Input width="20rem" placeholder="Nome" value="{formData>/nome}" submit="onEnterPress" />
 
-                <Input width="20rem" placeholder="Senha" type="Password" value="{formData>/senha}" submit="onEnterPress"/>
+                <Input width="20rem" placeholder="Senha" type="{= ${page>/PasswordRevealed} ? 'Text' : 'Password'}" value="{formData>/senha}" showValueHelp="true" valueHelpIconSrc="{= ${page>/PasswordRevealed} ? 'sap-icon://hide' : 'sap-icon://show'}" valueHelpRequest="showHidePassword" submit="onEnterPress"/>
 
                 <FlexBox justifyContent="Center">
                     <Button width="15rem" text="Entrar" press="onEnterPress"/>
