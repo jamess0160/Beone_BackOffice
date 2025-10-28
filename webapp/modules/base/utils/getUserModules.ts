@@ -17,18 +17,18 @@ export class GetUserModules {
     private filterModules(modules: ModulesMenus[], allowedKeys: Set<string>): ModulesMenus[] {
         return modules.filter((item) => {
 
-            item.items = this.filterMenuItems(item.items, allowedKeys)
+            item.Items = this.filterMenuItems(item.Items, allowedKeys)
 
-            return item.items.length !== 0
+            return item.Items.length !== 0
         })
     }
 
     private filterMenuItems(items: ModuleMenuItem[], allowedKeys: Set<string>): ModuleMenuItem[] {
         return items.filter((item) => {
 
-            if ('items' in item) {
-                item.items = this.filterMenuItems(item.items, allowedKeys)
-                return item.items.length > 0
+            if ('Items' in item) {
+                item.Items = this.filterMenuItems(item.Items, allowedKeys)
+                return item.Items.length > 0
             }
 
             return allowedKeys.has(item.Key)

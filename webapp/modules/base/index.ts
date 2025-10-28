@@ -2,45 +2,46 @@ import { FrameRoute } from "..";
 import { modulesMenus } from "./utils/modulesMenus";
 
 modulesMenus.push({
-    name: "BES",
-    position: 1,
-    icon: "sap-icon://bold-text",
+    Name: "BES",
+    Position: 1,
+    Icon: "sap-icon://bold-text",
     Key: "BES",
-    items: [
+    Items: [
         {
             Key: "BES_Menus",
-            name: "Menu",
-            icon: "sap-icon://home",
-            url: "#/Base/Menu",
+            Name: "Menu",
+            Icon: "sap-icon://home",
+            ShowOnMenu: false,
+            Url: "#/Base/Menu",
         },
         {
             Key: "BES_Cadastros",
-            name: "Cadastros",
-            icon: "sap-icon://accelerated",
-            description: "Aqui você pode acessar o menu de cadastros do modulo BES",
-            items: [
+            Name: "Cadastros",
+            Icon: "sap-icon://accelerated",
+            Description: "",
+            Items: [
                 {
-                    name: "Cadastros de Usuários",
+                    Name: "Cadastros de Usuários",
                     Key: "BES_Cadastros_Usuarios",
-                    icon: "sap-icon://company-view",
-                    description: "Aqui você pode acessar os cadastros de usuários",
-                    url: "#/Base/Cadastros/Usuarios",
+                    Icon: "sap-icon://company-view",
+                    Description: "",
+                    Url: "#/Base/Cadastros/Usuarios",
                 },
                 {
-                    name: "Permissionamento",
+                    Name: "Permissionamento",
                     Key: "BES_Cadastros_Permissionamento",
-                    icon: "sap-icon://company-view",
-                    description: "Aqui você pode ajustar o permissionamento de telas.",
-                    url: "#/Base/Cadastros/Permissionamento",
+                    Icon: "sap-icon://role",
+                    Description: "",
+                    Url: "#/Base/Cadastros/Permissionamento",
                 }
             ]
         },
         {
-            name: "Gestão de senhas",
+            Name: "Gestão de senhas",
             Key: "Gestão_Senhas",
-            icon: "sap-icon://private",
-            description: "Aqui você pode acessar a gestão de senhas",
-            url: "#/Base/VisualizarRecuperacao",
+            Icon: "sap-icon://private",
+            Description: "",
+            Url: "#/Base/VisualizarRecuperacao",
         },
     ]
 })

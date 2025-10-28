@@ -2,27 +2,31 @@ import { FrameRoute } from "..";
 import { modulesMenus } from "../base/utils/modulesMenus";
 
 modulesMenus.push({
-	name: "Cantina",
-	position: 3,
-	icon: "sap-icon://meal",
-	items: [
+	Name: "Cantina",
+	Position: 3,
+	Icon: "sap-icon://meal",
+	Key: "cantina",
+	Items: [
 		{
-			name: "Apontamento",
-			icon: "sap-icon://add",
-			url: "#/Cantina/Apontamento",
-			description: "",
+			Name: "Apontamento",
+			Icon: "sap-icon://add",
+			Url: "#/Cantina/Apontamento",
+			Description: "",
+			Key: "cantina_apontamento",
 		},
 		{
-			name: "Relatório de vendas",
-			icon: "sap-icon://manager-insight",
-			url: "#/Cantina/RelatorioVendas",
-			description: "",
+			Name: "Relatório de vendas",
+			Icon: "sap-icon://manager-insight",
+			Url: "#/Cantina/RelatorioVendas",
+			Description: "",
+			Key: "cantina_relatorio_vendas",
 		},
 		{
-			name: "Controle de estoque",
-			icon: "sap-icon://product",
-			url: "#/Cantina/Estoque",
-			description: "",
+			Name: "Controle de estoque",
+			Icon: "sap-icon://product",
+			Url: "#/Cantina/Estoque",
+			Description: "",
+			Key: "cantina_controle_estoque",
 		},
 	],
 });

@@ -29,7 +29,7 @@
         </f:header>
         <f:content>
             <Tree id="Tree" items="{treeModel>/list}" mode="MultiSelect" selectionChange="onSelection">
-                <StandardTreeItem title="{treeModel>name}" icon="{treeModel>icon}" selected="{treeModel>selected}" />
+                <StandardTreeItem title="{treeModel>Name}" icon="{treeModel>Icon}" selected="{treeModel>Selected}" />
             </Tree>
         </f:content>
     </f:DynamicPage>

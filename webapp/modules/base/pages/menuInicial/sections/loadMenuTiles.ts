@@ -17,8 +17,6 @@ export class LoadMenuTiles extends BaseSection<MenuController> {
 
 	async run(menuItems: ModuleMenuItem[]) {
 
-		menuItems = menuItems.filter((item) => Boolean(item.description))
-
 		let blockLayout = this.instance.getById<BlockLayout>("BlockLayout")
 
 		blockLayout.destroyContent()
@@ -48,11 +46,11 @@ export class LoadMenuTiles extends BaseSection<MenuController> {
 			content: [
 				new VBox({
 					items: [
-						new ObjectIdentifier({ title: item.name, titleActive: true, titlePress: this.link.bind(this), }).addStyleClass("title").data("data", item),
-						new ObjectStatus({ text: item.description, state: "Success" }),
+						new ObjectIdentifier({ title: item.Name, titleActive: true, titlePress: this.link.bind(this), }).addStyleClass("title").data("data", item),
+						new ObjectStatus({ text: item.Description, state: "Success" }),
 						new HBox({
 							justifyContent: "Center",
-							items: new Icon({ src: item.icon, color: "Default", decorative: false, press: this.link.bind(this) }).addStyleClass("sapUiMediumMarginTopBottom hover").data("data", item)
+							items: new Icon({ src: item.Icon, color: "Default", decorative: false, press: this.link.bind(this) }).addStyleClass("sapUiMediumMarginTopBottom hover").data("data", item)
 						})
 					]
 				})
@@ -91,10 +89,10 @@ export class LoadMenuTiles extends BaseSection<MenuController> {
 		let botao = event.getSource() as Control
 		let data = botao.data("data") as ModuleMenuItem
 
-		if ('url' in data) {
-			location.hash = data.url
+		if ('Url' in data) {
+			location.hash = data.Url
 		} else {
-			this.run(data.items)
+			this.run(data.Items)
 		}
 	}
 }

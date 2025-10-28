@@ -17,7 +17,7 @@
 
 		<tnt:subHeader>
 			<tnt:ToolHeader id="header" content="{menu_lateral>/}">
-				<Button text="{menu_lateral>name}" icon="{menu_lateral>icon}" press="onMenuPress" cd:items="{menu_lateral>items}" cd:url="{menu_lateral>url}" />
+				<Button text="{menu_lateral>Name}" icon="{menu_lateral>Icon}" press="onMenuPress" cd:items="{menu_lateral>Items}" cd:url="{menu_lateral>Url}" />
 			</tnt:ToolHeader>
 		</tnt:subHeader>
 

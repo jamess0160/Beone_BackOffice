@@ -30,17 +30,17 @@ export class onMenuPress extends BaseSection<AppController> {
 	private generateItem(item: ModuleMenuItem): MenuItem {
 
 		let menuItem = new MenuItem({
-			text: item.name,
-			icon: item.icon,
+			text: item.Name,
+			icon: item.Icon,
 		})
 
-		if ('items' in item) {
-			item.items.forEach(subItem => {
+		if ('Items' in item) {
+			item.Items.forEach(subItem => {
 				menuItem.addItem(this.generateItem(subItem))
 			});
 		} else {
 			menuItem.attachPress(() => {
-				location.href = item.url
+				location.href = item.Url
 			})
 		}
 

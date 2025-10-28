@@ -24,10 +24,15 @@ export class OnInit extends BaseSection<MenuController> {
 
 	private async configModulesData() {
 		let user = await this.instance.getUserData()
-		let modules = this.GetUserModules.run(user)
+		let modules = this.GetUserModules.run(user).filter((item) => {
+
+			item.Items = item.Items.filter((item) => item.ShowOnMenu !== false)
+
+			return item.Items.length > 0
+		})
 
 		this.instance.getModel("menuInicial").setData(modules)
 
-		await this.instance.LoadMenuTiles.run(modules[0].items)
+		await this.instance.LoadMenuTiles.run(modules[0].Items)
 	}
 }

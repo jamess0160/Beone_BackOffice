@@ -3,6 +3,7 @@ import PermissionsController from "../../config.controller";
 import { Base_Permissions_Connections } from "bti_framework/modules/base/connections/permissions.connection";
 import { ModuleMenuItem, modulesMenus } from "bti_framework/modules/base/utils/modulesMenus";
 import Tree from "sap/m/Tree";
+import { PermissionamentoTypes } from "../types";
 
 export class OnSearch extends BaseSection<PermissionsController> {
 
@@ -21,9 +22,9 @@ export class OnSearch extends BaseSection<PermissionsController> {
         this.instance.getModel("treeModel").setProperty("/list", modules.map((item) => {
             return {
                 ...item,
-                selected: allowedKeys.has(item.Key),
-                items: item.items.map(item => this.markItem(item, allowedKeys))
-            }
+                Selected: allowedKeys.has(item.Key),
+                Items: item.Items.map(item => this.markItem(item, allowedKeys))
+            } satisfies PermissionamentoTypes.TreeNode
         }))
 
         if (!currentData || currentData.length === 0) {
@@ -32,15 +33,15 @@ export class OnSearch extends BaseSection<PermissionsController> {
     }
 
     private markItem<T extends ModuleMenuItem>(item: T, allowedKeys: Set<string>) {
-        let selected = allowedKeys.has(item.Key)
+        let Selected = allowedKeys.has(item.Key)
 
         let newItem: any = {
             ...item,
-            selected
+            Selected
         }
 
-        if ("items" in item && Array.isArray(item.items)) {
-            newItem.items = item.items.map(child => this.markItem(child, allowedKeys))
+        if ("Items" in item && Array.isArray(item.Items)) {
+            newItem.Items = item.Items.map(child => this.markItem(child, allowedKeys))
         }
 
         return newItem

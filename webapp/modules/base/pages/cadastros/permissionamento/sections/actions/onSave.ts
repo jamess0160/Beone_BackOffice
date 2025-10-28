@@ -34,12 +34,12 @@ export class OnSave extends BaseSection<PermissionsController> {
     private getSelectedKeys(treeData: PermissionamentoTypes.TreeNode[]): string[] {
         return treeData.reduce<string[]>((old, item) => {
 
-            if (item.selected) {
+            if (item.Selected) {
                 old.push(item.Key)
             }
 
-            if (item.items) {
-                old.push(...this.getSelectedKeys(item.items))
+            if (item.Items) {
+                old.push(...this.getSelectedKeys(item.Items))
             }
 
             return old

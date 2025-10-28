@@ -6,7 +6,7 @@ export class ModulesMenuProxy {
     private pushEvents: (() => unknown)[] = []
 
     get(): ModulesMenus[] {
-        return this.itens.sort((a, b) => a.position - b.position)
+        return this.itens.sort((a, b) => a.Position - b.Position)
     }
 
     push(item: ModulesMenus) {
@@ -38,18 +38,19 @@ function singleTon() {
 export const modulesMenus = singleTon()
 
 export interface ModulesMenus {
-    name: string
-    position: number
-    icon: string
+    Name: string
+    Position: number
+    Icon: string
     Key: string
-    items: ModuleMenuItem[]
+    Items: ModuleMenuItem[]
 }
 
-export type ModuleMenuItem = IMenuItem & ({ url: string } | { items: ModuleMenuItem[] })
+export type ModuleMenuItem = IMenuItem & ({ Url: string } | { Items: ModuleMenuItem[] })
 
 interface IMenuItem {
-    name: string
-    icon: string
+    Name: string
+    Icon: string
     Key: string
-    description?: string
+    ShowOnMenu?: boolean
+    Description?: string
 }

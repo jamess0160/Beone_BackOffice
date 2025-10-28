@@ -13,7 +13,7 @@
 
         <IconTabBar id="iconTab" visible="{= ${menuInicial>/length} > 0}" select="onModuleChange" items="{menuInicial>/}">
             <items>
-                <IconTabFilter icon="{menuInicial>icon}" cd:items="{menuInicial>items}" text="{menuInicial>name}"/>
+                <IconTabFilter icon="{menuInicial>Icon}" cd:items="{menuInicial>Items}" text="{menuInicial>Name}"/>
             </items>
             <content>
                 <l:BlockLayout id="BlockLayout" background="Dashboard"/>

@@ -1,11 +1,11 @@
 export namespace PermissionamentoTypes {
 	export interface TreeNode {
-		name: string
-		icon: string
+		Name: string
+		Icon: string
 		Key: string
-		selected: boolean
-		description?: string
-		items?: TreeNode[]
+		Selected: boolean
+		Description?: string
+		Items?: TreeNode[]
 	}
 
 	export type ModuleMenuItem = TreeNode & (| { url: string } | { items: ModuleMenuItem[] })

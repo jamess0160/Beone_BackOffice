@@ -6,8 +6,8 @@ export class OnSelection extends BaseSection<PermissionsController> {
 
     run(newState: boolean, data: PermissionamentoTypes.TreeNode, splash: boolean = false) {
 
-        if (data.items?.length > 0 && splash === false) {
-            this.selectChildren(data.items, newState)
+        if (data.Items?.length > 0 && splash === false) {
+            this.selectChildren(data.Items, newState)
         }
 
         let parent = this.getParent(data)
@@ -16,9 +16,9 @@ export class OnSelection extends BaseSection<PermissionsController> {
             return
         }
 
-        let isAllSelected = parent.items?.every((item) => item.selected)
+        let isAllSelected = parent.Items?.every((item) => item.Selected)
 
-        parent.selected = isAllSelected
+        parent.Selected = isAllSelected
 
         this.run(isAllSelected, parent, true)
     }
@@ -26,10 +26,10 @@ export class OnSelection extends BaseSection<PermissionsController> {
     private selectChildren(nodes: PermissionamentoTypes.TreeNode[], newState: boolean) {
         nodes.forEach((item) => {
 
-            item.selected = newState
+            item.Selected = newState
 
-            if (item.items?.length > 0) {
-                return this.selectChildren(item.items, newState)
+            if (item.Items?.length > 0) {
+                return this.selectChildren(item.Items, newState)
             }
         })
     }
@@ -44,7 +44,7 @@ export class OnSelection extends BaseSection<PermissionsController> {
 
         let parent = treeData.find((item) => {
 
-            let itemKeys = item.items?.map((item) => item.Key) || []
+            let itemKeys = item.Items?.map((item) => item.Key) || []
 
             return itemKeys.includes(data.Key)
         })
@@ -53,7 +53,7 @@ export class OnSelection extends BaseSection<PermissionsController> {
             return parent
         }
 
-        let childs = treeData.flatMap((item) => item.items).filter(Boolean)
+        let childs = treeData.flatMap((item) => item.Items).filter(Boolean)
 
         return this.getParent(data, childs)
     }
