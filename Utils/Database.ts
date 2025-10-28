@@ -24,6 +24,24 @@ export namespace Database {
         CreatedDate: string | Date
     }
 
+    export interface PasswordRecoverys {
+        IdPasswordRecovery: number
+        IdUserAsk: number
+        DateEventAsk: string
+        Approved: boolean
+        IdUserApproved: number
+        DateEventApproved: string
+        IdUserChange: number
+        CreatedDate: string
+    }
+
+    export interface Permissions {
+        IdPermission: number
+        IdUserGroup: number
+        Key: string
+        CreatedDate: string
+    }
+
     export interface Subscriptions {
         IdSubscription: number
         IdUser: number
