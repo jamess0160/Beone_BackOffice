@@ -6,7 +6,7 @@
     <Page class="login" showHeader="false">
 
         <FlexBox class="imglogin sapUiSmallMarginTopBottom" justifyContent="Center" width="100%">
-            <Image src="modules/base/pages/login/src/beone.webp" width="25%"/>
+            <Image src="modules/base/pages/login/src/beone.webp" width="{= ${device>/browser/mobile} ? '13rem' : '20%'}"/>
         </FlexBox>
 
         <FlexBox class="sapUiSmallMargin" justifyContent="Center">

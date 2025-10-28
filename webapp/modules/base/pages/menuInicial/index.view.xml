@@ -7,8 +7,8 @@
     <Page id="paginaInicial" showHeader="false" class="sapUiNoContentPadding">
         <!-- Imagem tela inicial -->
 
-        <FlexBox class="menuBanner sapUiTinyMarginTopBottom" renderType="Bare" justifyContent="Center" height="15rem" alignItems="Center" backgroundDesign="Solid">
-            <Image src="modules/base/pages/menuInicial/src/beone.webp" width="40%" />
+        <FlexBox class="menuBanner sapUiTinyMarginTopBottom" renderType="Bare" justifyContent="Center" alignItems="Center" backgroundDesign="Solid">
+            <Image src="modules/base/pages/menuInicial/src/beone.webp" width="{= ${device>/browser/mobile} ? '90%' : '40%'}"/>
         </FlexBox>
 
         <IconTabBar id="iconTab" visible="{= ${menuInicial>/length} > 0}" select="onModuleChange" items="{menuInicial>/}">
