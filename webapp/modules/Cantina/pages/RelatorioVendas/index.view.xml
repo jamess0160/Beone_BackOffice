@@ -62,8 +62,26 @@
                                 </f:customLayout>
                                 <f:GridListItem>
                                     <VBox class="sapUiSmallMargin">
-                                        <Title text="Total" wrapping="true" />
-                                        <Text text="{path: 'page>/Total', formatter: '.moneyFormatter'}" />
+                                        <Title text="Faturamento" wrapping="true" />
+                                        <Text text="{path: 'page>/Revenue', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Custo" wrapping="true" />
+                                        <Text text="{path: 'page>/Cost', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Lucro previsto" wrapping="true" />
+                                        <Text text="{path: 'page>/ExpectedProfit', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Lucro" wrapping="true" />
+                                        <Text text="{path: 'page>/RealProfit', formatter: '.moneyFormatter'}" />
                                     </VBox>
                                 </f:GridListItem>
                                 <f:GridListItem>

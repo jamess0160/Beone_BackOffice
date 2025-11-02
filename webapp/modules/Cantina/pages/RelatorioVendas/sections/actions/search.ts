@@ -56,23 +56,35 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
     }
 
     private updateTiles(data: RelatorioVendasTypes.SalesAppointments[]) {
-        let groupedValues = data.reduce<Record<string, number>>((old, item) => {
 
-            if (!old[item.PaymentMethod]) {
-                old[item.PaymentMethod] = 0
-            }
+        let dataDictionary = utils.generateDictionary(data, "PaymentMethod")
 
-            old[item.PaymentMethod] += item.AmountCharged
-            old["Total"] += item.AmountCharged
+        let pixData = dataDictionary["Pix"] || []
+        let dinheiroData = dataDictionary["Dinheiro"] || []
+        let dividaData = dataDictionary["Divida"] || []
 
-            return old
-        }, { Total: 0 })
+        let revenue = data.reduce((old, item) => old + item.AmountCharged, 0)
 
-        let tiles = [...Object.keys(CantinaTypes.PaymentMethods), "Total"]
+        let totalCost = data.reduce((old, item) => {
+            return old + item.StockConsumptions.reduce((old, item) => {
+                return old + item.StockItems.UnityCost
+            }, 0)
+        }, 0)
 
-        tiles.forEach((key) => {
-            this.instance.getModel("page").setProperty(`/${key}`, groupedValues[key] || 0)
-        })
+        let expectedProfit = data.reduce((old, item) => {
+            return old + item.StockConsumptions.reduce((old, item) => {
+                return old + item.StockItems.UnitySalesValue
+            }, 0)
+        }, 0)
+
+        this.instance.getModel("page").setProperty("/Revenue", revenue)
+        this.instance.getModel("page").setProperty("/Cost", totalCost)
+        this.instance.getModel("page").setProperty("/ExpectedProfit", expectedProfit)
+        this.instance.getModel("page").setProperty("/RealProfit", revenue - totalCost)
+
+        this.instance.getModel("page").setProperty("/Pix", pixData.reduce((old, item) => old + item.AmountCharged, 0))
+        this.instance.getModel("page").setProperty("/Dinheiro", dinheiroData.reduce((old, item) => old + item.AmountCharged, 0))
+        this.instance.getModel("page").setProperty("/Divida", dividaData.reduce((old, item) => old + item.AmountCharged, 0))
     }
 
     private clearSelection() {
