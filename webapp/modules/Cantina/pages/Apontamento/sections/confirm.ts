@@ -18,6 +18,8 @@ export class Confirm extends BaseSection<ApontamentoController> {
                 return
             }
 
+            form.StockItems = form.StockItems.filter((item) => item.Quantity !== 0)
+
             await Cantina_SalesAppointments_Connection.create(form)
 
             MessageToast.show("Apontamento criado com sucesso!")
@@ -42,6 +44,12 @@ export class Confirm extends BaseSection<ApontamentoController> {
         }
 
         if (!form.PaymentMethod) {
+            return false
+        }
+
+        let someItem = form.StockItems.some((item) => item.Quantity > 0)
+
+        if (form.StockItems.length === 0 || !someItem) {
             return false
         }
 

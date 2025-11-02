@@ -38,14 +38,16 @@ export class AddItem extends BaseSection<StockItemsFormManager> {
 
     private getFormItems() {
         return [
-            new Label({ text: "Item" }),
+            new Label({ text: `Item #${this.instance.itemCount + 1}` }),
             new ComboBox({
+                required: this.instance.itemCount === 0,
                 selectedKey: `{form>/StockItems/${this.instance.itemCount}/IdStockItem}`,
                 items: this.instance.StockItems.map((item) => {
                     return new Item({ key: item.IdStockItem.toString(), text: item.Description })
                 })
             }).setModel(this.instance.formModel, "form"),
             new StepInput({
+                required: this.instance.itemCount === 0,
                 min: 0,
                 value: `{form>/StockItems/${this.instance.itemCount}/Quantity}`
             }).setModel(this.instance.formModel, "form")

@@ -21,16 +21,16 @@
             <Panel class="sapUiSmallMarginBottom">
                 <form:SimpleForm id="form" editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
                     <Label text="Cliente"/>
-                    <Input value="{form>/ClientName}" />
+                    <Input required="true" value="{form>/ClientName}" />
 
                     <Label text=""/>
                     <Button text="Adicionar item" press="addItem" />
 
                     <Label text="Valor cobrado"/>
-                    <Input value="{form>/AmountCharged}" type="Number" />
+                    <Input required="true" value="{form>/AmountCharged}" type="Number" />
 
                     <Label text="Forma de pagamento"/>
-                    <Select selectedKey="{form>/PaymentMethod}">
+                    <Select required="true" selectedKey="{form>/PaymentMethod}">
                         <core:Item key="" text="" enabled="false" />
                         <core:Item key="Pix" text="Pix" />
                         <core:Item key="Dinheiro" text="Dinheiro" />
