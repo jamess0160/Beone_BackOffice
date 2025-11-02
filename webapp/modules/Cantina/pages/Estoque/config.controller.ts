@@ -6,6 +6,7 @@ import { AddStockItem } from "./sections/actions/addStockItem";
 import { LoadData } from "./sections/loadData";
 import { EditStockItem } from "./sections/actions/editStockItem";
 import { DeleteStockItem } from "./sections/actions/deleteStockItem";
+import { ExpireStockItem } from "./sections/actions/expireStockItem";
 
 export default class EstoqueController extends BaseController {
 
@@ -16,6 +17,7 @@ export default class EstoqueController extends BaseController {
     private readonly OnInit = new OnInit(this)
     private readonly AddStockItem = new AddStockItem(this)
     private readonly EditStockItem = new EditStockItem(this)
+    private readonly ExpireStockItem = new ExpireStockItem(this)
     private readonly DeleteStockItem = new DeleteStockItem(this)
 
     public onInit() {
@@ -28,6 +30,10 @@ export default class EstoqueController extends BaseController {
 
     public editStockItem() {
         this.EditStockItem.run()
+    }
+
+    public expireStockItem() {
+        this.ExpireStockItem.run()
     }
 
     public deleteStockItem() {

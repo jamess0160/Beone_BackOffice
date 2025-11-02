@@ -20,9 +20,9 @@ export class RenderTable extends BaseSection<EstoqueController> {
                 { label: "Descrição", path: "Description" },
                 { label: "Quantidade", path: "TotalQuantity" },
                 { label: "Quantidade consumida", path: "ConsumedQuantity" },
-                { label: "Valor de venda unitário", path: "UnitySalesValue" },
-                { label: "Custo unitário", path: "UnityCost" },
-                { label: "Data de expiração", path: "ExpirationDate", formatter: this.formatExpirationDate },
+                { label: "Valor de venda unitário", path: "UnitySalesValue", formatter: utils.Formatters.priceFormatter },
+                { label: "Custo unitário", path: "UnityCost", formatter: utils.Formatters.priceFormatter },
+                { label: "Expirado", path: "ExpirationDate", formatter: (date) => date ? "Sim" : "Não" },
             ],
             data: this.instance.getModel("table")
         })
@@ -40,14 +40,16 @@ export class RenderTable extends BaseSection<EstoqueController> {
 
         let data = context?.getObject() as Database.StockItems
 
-        this.instance.selectedRow = data
-    }
-
-    private formatExpirationDate(date?: string) {
-        if (!date) {
-            return "-"
+        if (!data) {
+            this.instance.selectedRow = undefined
+            return
         }
 
-        return utils.Formatters.dateFormatter(date)
+        if (this.instance.selectedRow && data.IdStockItem === this.instance.selectedRow.IdStockItem) {
+            this.instance.selectedRow = undefined
+            return
+        }
+
+        this.instance.selectedRow = data
     }
 }

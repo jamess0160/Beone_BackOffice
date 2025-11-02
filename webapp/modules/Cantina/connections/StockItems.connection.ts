@@ -23,6 +23,11 @@ class Connection {
         return data
     }
 
+    public async expire(IdStockItem: number) {
+        let { data } = await axios.put(`/Cantina/StockItems/expire/IdStockItem=${IdStockItem}`)
+        return data
+    }
+
     public async delete(IdStockItem: number) {
         let { data } = await axios.delete(`/Cantina/StockItems/IdStockItem=${IdStockItem}`)
         return data

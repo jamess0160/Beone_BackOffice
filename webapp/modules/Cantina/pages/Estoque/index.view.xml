@@ -11,10 +11,14 @@
                 <f:heading>
                     <Title text="Controle de estoque"/>
                 </f:heading>
+                <f:expandedContent>
+                    <Label text="Items expirados somem após 1 dia da expiração"/>
+                </f:expandedContent>
                 <f:actions>
-                    <Button icon="sap-icon://add" text="Adicionar" press="addStockItem" />
-                    <Button icon="sap-icon://edit" text="Editar" press="editStockItem" />
-                    <Button icon="sap-icon://delete" text="Deletar" press="deleteStockItem" />
+                    <Button type="Success" icon="sap-icon://add" text="Adicionar" press="addStockItem" tooltip="Adiciona um novo item ao estoque" />
+                    <Button type="Emphasized" icon="sap-icon://edit" text="Editar" press="editStockItem" tooltip="Edita um item do estoque" />
+                    <Button type="Reject" icon="sap-icon://decline" text="Expirar" press="expireStockItem" tooltip="Expirada um item do estoque, desabilitando ele para novos apontamentos mas preservando histórico de apontamentos desse item" />
+                    <Button type="Negative" icon="sap-icon://delete" text="Deletar" press="deleteStockItem" tooltip="Deleta um item do estoque, removendo o histórico de apontamentos desse item" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>

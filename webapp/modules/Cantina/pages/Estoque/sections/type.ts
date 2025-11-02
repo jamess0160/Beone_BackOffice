@@ -6,7 +6,6 @@ export namespace EstoqueTypes {
         TotalQuantity: number
         UnitySalesValue: number
         UnityCost: number
-        ExpirationDate: string
     }
 
     export interface TileData {
