@@ -22,7 +22,6 @@ export class RenderTable extends BaseSection<EstoqueController> {
                 { label: "Quantidade consumida", path: "ConsumedQuantity" },
                 { label: "Valor de venda unitário", path: "UnitySalesValue", formatter: utils.Formatters.priceFormatter },
                 { label: "Custo unitário", path: "UnityCost", formatter: utils.Formatters.priceFormatter },
-                { label: "Expirado", path: "ExpirationDate", formatter: (date) => date ? "Sim" : "Não" },
             ],
             data: this.instance.getModel("table")
         })

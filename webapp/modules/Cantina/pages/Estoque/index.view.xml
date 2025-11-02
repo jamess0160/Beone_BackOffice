@@ -11,9 +11,6 @@
                 <f:heading>
                     <Title text="Controle de estoque"/>
                 </f:heading>
-                <f:expandedContent>
-                    <Label text="Items expirados somem após 1 dia da expiração"/>
-                </f:expandedContent>
                 <f:actions>
                     <Button type="Success" icon="sap-icon://add" text="Adicionar" press="addStockItem" tooltip="Adiciona um novo item ao estoque" />
                     <Button type="Emphasized" icon="sap-icon://edit" text="Editar" press="editStockItem" tooltip="Edita um item do estoque" />
