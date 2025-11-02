@@ -15,7 +15,7 @@ export class EditStockItem extends BaseSection<EstoqueController> {
             this.instance.busy = true
 
             if (!this.instance.selectedRow) {
-                MessageBox.warning("Por favor, selecione um item do estoque para continuar!")
+                return MessageBox.warning("Por favor, selecione um item do estoque para continuar!")
             }
 
             let data = await this.StockItemForm.run({
@@ -23,7 +23,6 @@ export class EditStockItem extends BaseSection<EstoqueController> {
                 TotalQuantity: this.instance.selectedRow.TotalQuantity,
                 UnitySalesValue: this.instance.selectedRow.UnitySalesValue,
                 UnityCost: this.instance.selectedRow.UnityCost,
-                ExpirationDate: moment(this.instance.selectedRow.ExpirationDate).format("DD/MM/YYYY")
             })
 
             if (!data) {

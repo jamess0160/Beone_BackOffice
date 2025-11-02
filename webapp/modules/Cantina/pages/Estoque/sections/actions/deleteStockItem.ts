@@ -11,7 +11,7 @@ export class DeleteStockItem extends BaseSection<EstoqueController> {
             this.instance.busy = true
 
             if (!this.instance.selectedRow) {
-                MessageBox.warning("Por favor, selecione um item do estoque para continuar!")
+                return MessageBox.warning("Por favor, selecione um item do estoque para continuar!")
             }
 
             let action = await utils.asyncMessageBox("confirm", `Deseja mesmo deletar o item "${this.instance.selectedRow.Description}"?`)

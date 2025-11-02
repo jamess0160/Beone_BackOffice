@@ -59,14 +59,12 @@ export class StockItemForm extends BaseSection<EstoqueController> {
                     new Input({ required: true, value: "{form>/UnitySalesValue}", type: "Number" }),
                     new Label({ text: "Custo unitário" }),
                     new Input({ required: true, value: "{form>/UnityCost}", type: "Number" }),
-                    new Label({ text: "Data de expiração" }),
-                    new DatePicker({ value: "{form>/ExpirationDate}", displayFormat: "dd/MM/YYYY", valueFormat: "YYYY-MM-dd" }),
                 ]
             }),
         })
     }
 
-    private validateForm(data: Record<string, any>): EstoqueTypes.SendApiData | false {
+    private validateForm(data: Record<string, string>): EstoqueTypes.SendApiData | false {
 
         let validation = data.Description && data.TotalQuantity && data.UnitySalesValue && data.UnityCost
 
@@ -77,10 +75,9 @@ export class StockItemForm extends BaseSection<EstoqueController> {
 
         return {
             Description: data.Description,
-            TotalQuantity: data.TotalQuantity,
-            UnitySalesValue: data.UnitySalesValue,
-            UnityCost: data.UnityCost,
-            ExpirationDate: data.ExpirationDate
+            TotalQuantity: Number(data.TotalQuantity),
+            UnitySalesValue: Number(data.UnitySalesValue),
+            UnityCost: Number(data.UnityCost),
         }
     }
 }
