@@ -89,6 +89,13 @@ export class CreateSalesAppointments {
 
             let consumedQuantity = stockItem.StockConsumptions.reduce((old, item) => old + item.Quantity, 0)
 
+            if (consumedQuantity === 0) {
+                throw new APIError({
+                    msg: `O item "${stockItem.Description}" não possui quantidade em estoque`,
+                    status: 406,
+                })
+            }
+
             if (consumedQuantity + item.Quantity > stockItem.TotalQuantity) {
                 throw new APIError({
                     msg: `O item "${stockItem.Description}" não possui a quantidade requisitada em estoque, possui apenas ${stockItem.TotalQuantity - consumedQuantity} unidade(s)`,
@@ -101,6 +108,12 @@ export class CreateSalesAppointments {
                 IdStockItem: item.IdStockItem,
                 Quantity: item.Quantity
             })
+
+            if (consumedQuantity + item.Quantity === 0) {
+                await this.Cantina_StockItems_model.update(item.IdStockItem, {
+                    ExpirationDate: new Date(),
+                })
+            }
         }
     }
 }
