@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 import { Cantina_StockItems_model } from './StockItems.model'
 import { GetToStockControl } from "./sections/GET/getToStockControl"
+import moment from "moment"
 
 class Controller {
 
@@ -20,6 +21,12 @@ class Controller {
 
     update = async (req: Request, res: Response) => {
         res.json(await Cantina_StockItems_model.update(parseInt(req.params.IdStockItem), req.body))
+    }
+
+    expire = async (req: Request, res: Response) => {
+        res.json(await Cantina_StockItems_model.update(parseInt(req.params.IdStockItem), {
+            ExpirationDate: moment().subtract(1, "day").toDate()
+        }))
     }
 
     delete = async (req: Request, res: Response) => {

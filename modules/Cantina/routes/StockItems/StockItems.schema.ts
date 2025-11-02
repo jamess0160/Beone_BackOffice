@@ -10,10 +10,9 @@ class Schema {
     public readonly create = [
         joiController.validateBody(Joi.object({
             Description: Joi.string().required(),
-            TotalQuantity: Joi.string().required(),
-            UnitySalesValue: Joi.string().required(),
-            UnityCost: Joi.string().required(),
-            ExpirationDate: Joi.string().optional().allow(null),
+            TotalQuantity: Joi.number().required(),
+            UnitySalesValue: Joi.number().required(),
+            UnityCost: Joi.number().required(),
         }))
     ]
 
@@ -21,14 +20,14 @@ class Schema {
         joiController.validateParams(Joi.object({
             IdStockItem: Joi.number().integer().positive().required()
         })),
-        joiController.validateBody(Joi.object({
-            Description: Joi.string().required(),
-            TotalQuantity: Joi.string().required(),
-            UnitySalesValue: Joi.string().required(),
-            UnityCost: Joi.string().required(),
-        }))
+        ...this.create,
     ]
 
+    public readonly expire = [
+        joiController.validateParams(Joi.object({
+            IdStockItem: Joi.number().integer().positive().required()
+        })),
+    ]
     public readonly remove = [
         joiController.validateParams(Joi.object({
             IdStockItem: Joi.number().integer().positive().required()

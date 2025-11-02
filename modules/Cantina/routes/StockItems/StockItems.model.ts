@@ -1,3 +1,4 @@
+import moment from "moment"
 import { BaseModel, MaybeArray } from "root/Utils/Base"
 import { Database } from "root/Utils/Database"
 
@@ -6,7 +7,7 @@ export class class_Cantina_StockItems_model extends BaseModel {
     private readonly BaseQuery = this.KnexConnection.select("*").from<Database.StockItems>("StockItems").orderBy("Description")
 
     getValids() {
-        return this.BaseQuery.clone().where("ExpirationDate", ">=", new Date()).orWhereNull("ExpirationDate")
+        return this.BaseQuery.clone().where("ExpirationDate", ">=", moment().format("YYYY-MM-DD")).orWhereNull("ExpirationDate")
     }
 
     getUnique(IdStockItem: number) {
@@ -18,6 +19,7 @@ export class class_Cantina_StockItems_model extends BaseModel {
     }
 
     update(IdStockItem: number, record: Partial<Database.StockItems>) {
+        record.UpdatedDate = new Date()
         return this.KnexConnection.update(record).from("StockItems").where("IdStockItem", IdStockItem)
     }
 

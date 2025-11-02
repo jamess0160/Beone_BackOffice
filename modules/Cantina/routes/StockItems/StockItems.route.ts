@@ -13,4 +13,6 @@ Cantina_StockItems_route.post("/Cantina/StockItems", Cantina_StockItems_schema.c
 
 Cantina_StockItems_route.put("/Cantina/StockItems/IdStockItem=:IdStockItem", Cantina_StockItems_schema.update, AsyncHandler(Cantina_StockItems_controller.update))
 
+Cantina_StockItems_route.put("/Cantina/StockItems/expire/IdStockItem=:IdStockItem", Cantina_StockItems_schema.expire, AsyncHandler(Cantina_StockItems_controller.expire))
+
 Cantina_StockItems_route.delete("/Cantina/StockItems/IdStockItem=:IdStockItem", Cantina_StockItems_schema.remove, AsyncHandler(Cantina_StockItems_controller.delete))
