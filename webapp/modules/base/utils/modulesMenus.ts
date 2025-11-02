@@ -6,7 +6,7 @@ export class ModulesMenuProxy {
     private pushEvents: (() => unknown)[] = []
 
     get(): ModulesMenus[] {
-        return this.itens.sort((a, b) => a.Position - b.Position)
+        return structuredClone(this.itens.sort((a, b) => a.Position - b.Position))
     }
 
     push(item: ModulesMenus) {

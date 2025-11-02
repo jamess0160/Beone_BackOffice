@@ -14,15 +14,11 @@ export class OnInit extends BaseSection<AppController> {
 
         this.initModels()
 
-        await this.configView()
+        await this.ConfigView.run()
     }
 
     private initModels() {
         this.instance.setModel(new JSONModel(), "menu_lateral")
         this.instance.setModel(new JSONModel({ version: window.env.enviroment }))
-    }
-
-    private async configView() {
-        await this.ConfigView.run()
     }
 }
