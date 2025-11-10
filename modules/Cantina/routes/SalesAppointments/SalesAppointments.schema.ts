@@ -8,14 +8,14 @@ class Schema {
         joiController.validateBody(Joi.object({
             StartDate: Joi.string().required(),
             EndDate: Joi.string().required(),
-            PaymentMethod: Joi.string().optional(),
+            PaymentMethod: Joi.string().valid(...Object.values(CantinaTypes.PaymentMethods)).optional().failover(null),
         }))
     ]
 
     public readonly create = [
         joiController.validateBody(Joi.object({
             ClientName: Joi.string().required(),
-            AmountCharged: Joi.number().positive().required(),
+            AmountCharged: Joi.number().positive().required().allow(0),
             PaymentMethod: Joi.string().valid(...Object.values(CantinaTypes.PaymentMethods)).required(),
             Observation: Joi.string().optional().allow(null),
             StockItems: Joi.array().items(Joi.object({
