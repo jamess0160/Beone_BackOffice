@@ -23,6 +23,10 @@ export class GetSalesAppointmentsReport {
                         StockItems: { selfPath: "IdStockItem", type: "single" }
                     })
                 },
+            },
+            Users: {
+                selfPath: "IdUser",
+                type: "single"
             }
         })
     }
