@@ -16,6 +16,7 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
             },
             columns: [
                 { label: "ID", path: "IdSalesAppointment" },
+                { label: "Operador", path: "Users/Name" },
                 { label: "Cliente", path: "ClientName" },
                 { label: "Valor cobrado", path: "AmountCharged", formatter: utils.Formatters.priceFormatter },
                 { label: "Forma de pagamento", path: "PaymentMethod" },
