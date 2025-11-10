@@ -5,7 +5,6 @@ import { RelatorioVendasTypes } from "../type";
 import MessageBox from "sap/m/MessageBox";
 import moment from "moment";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
-import { CantinaTypes } from "bti_framework/modules/Cantina/types";
 
 export class Search extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
@@ -67,13 +66,15 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
 
         let totalCost = data.reduce((old, item) => {
             return old + item.StockConsumptions.reduce((old, item) => {
-                return old + item.StockItems.UnityCost
+                return old + (item.StockItems.UnityCost * item.Quantity)
             }, 0)
         }, 0)
 
         let expectedProfit = data.reduce((old, item) => {
             return old + item.StockConsumptions.reduce((old, item) => {
-                return old + item.StockItems.UnitySalesValue
+                let saleRevenue = item.StockItems.UnitySalesValue * item.Quantity
+                let saleCost = item.StockItems.UnityCost * item.Quantity
+                return old + (saleRevenue - saleCost)
             }, 0)
         }, 0)
 
