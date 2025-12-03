@@ -18,7 +18,7 @@ export class Confirm extends BaseSection<ApontamentoController> {
                 return
             }
 
-            form.StockItems = form.StockItems.filter((item) => item.Quantity !== 0)
+            form.StockItems = form.StockItems.filter((item) => Boolean(item.Quantity))
 
             await Cantina_SalesAppointments_Connection.create(form)
 

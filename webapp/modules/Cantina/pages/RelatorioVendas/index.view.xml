@@ -12,8 +12,8 @@
                     <Title text="Relatório de vendas"/>
                 </f:heading>
                 <f:actions>
-                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
                     <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Pesquisar" type="Emphasized" press="search" />
+                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
                     <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" />
                 </f:actions>
             </f:DynamicPageTitle>
