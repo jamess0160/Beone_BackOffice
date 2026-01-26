@@ -6,19 +6,19 @@ import { Base_Users_Connections } from "bti_framework/modules/base/connections/u
 
 export class OnEnterPress extends BaseSection<LoginController> {
 
-    async run(){
+    async run() {
         this.instance.busy = true
 
         try {
-            let { nome, senha } = this.instance.getModel("formData").getData()
+            let { login, password } = this.instance.getModel("formData").getData() as FormData
 
-            if (!nome || !senha) {
+            if (!login || !password) {
                 MessageBox.error("Por favor, preencha todos os campo para continuar o login")
                 return
             }
 
-            let data = await Base_Users_Connections.login(nome, senha)
-            
+            let data = await Base_Users_Connections.login(login, password)
+
             localStorage.setItem("token", data.token)
 
             location.hash = "#/Base/menu"
@@ -31,14 +31,14 @@ export class OnEnterPress extends BaseSection<LoginController> {
             }
 
             utils.HandleError.run(error, "Ocorreu um erro ao fazer o login!")
-        
+
         } finally {
             this.instance.busy = false
         }
-
-
-        
     }
-
 }
 
+interface FormData {
+    login: string
+    password: string
+}

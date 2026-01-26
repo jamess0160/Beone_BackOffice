@@ -3,6 +3,7 @@ import { OnInit } from "./sections/OnInit/OnInit";
 import { onAfterRendering } from "./sections/OnAfterRedering/OnAfterRendering";
 import { OnEnterPress } from "./sections/OnEnterPress";
 import { ShowHidePassword } from "./sections/showHidePassword";
+import Event from "sap/ui/base/Event";
 
 export default class LoginController extends BaseController {
 
@@ -23,7 +24,7 @@ export default class LoginController extends BaseController {
 		this.OnEnterPress.run()
 	}
 
-	public showHidePassword() {
-		this.ShowHidePassword.run()
+	public showHidePassword(event: Event) {
+		this.ShowHidePassword.run(event)
 	}
 }

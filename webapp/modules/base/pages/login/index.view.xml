@@ -9,9 +9,9 @@
         <FlexBox justifyContent="Center" renderType="Bare">
             <VBox justifyContent="Center" height="15vh">
 
-                <Input width="20rem" placeholder="Nome" value="{formData>/nome}" submit="onEnterPress" />
+                <Input width="20rem" placeholder="Login" value="{formData>/login}" submit="onEnterPress" />
 
-                <Input width="20rem" placeholder="Senha" type="{= ${page>/PasswordRevealed} ? 'Text' : 'Password'}" value="{formData>/senha}" showValueHelp="true" valueHelpIconSrc="{= ${page>/PasswordRevealed} ? 'sap-icon://hide' : 'sap-icon://show'}" valueHelpRequest="showHidePassword" submit="onEnterPress"/>
+                <Input width="20rem" placeholder="Senha" type="{= ${page>/PasswordRevealed} ? 'Text' : 'Password'}" value="{formData>/password}" showValueHelp="true" valueHelpIconSrc="{= ${page>/PasswordRevealed} ? 'sap-icon://hide' : 'sap-icon://show'}" valueHelpRequest="showHidePassword" submit="onEnterPress"/>
 
                 <FlexBox justifyContent="Center">
                     <Button width="15rem" text="Entrar" press="onEnterPress"/>
