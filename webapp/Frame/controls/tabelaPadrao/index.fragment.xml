@@ -3,16 +3,24 @@
 	xmlns:t="sap.ui.table"
 	xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
 
-	<Panel height="100%">
+	<Panel height="100%" expand="resizeColumns">
+		<headerToolbar>
+			<OverflowToolbar visible="{= ${config>/titlePosition} === 'panel' ? true : false}">
+				<Title titleStyle="H5" text="{config>/title} ({= ${table>/dataLength} || 0})"/>
+				<ToolbarSpacer/>
+				<Button icon="sap-icon://resize-horizontal" tooltip="Redimencionar colunas" press="resizeColumns"/>
+				<Button icon="sap-icon://clear-filter" tooltip="Limpar Filtros" press="clearFilters"/>
+				<Button icon="sap-icon://excel-attachment" tooltip="Baixar para CSV" press="exportar_CSV"/>
+			</OverflowToolbar>
+		</headerToolbar>
 		<t:Table columns="{internalCollumns>/}" rows="{/}" visibleRowCountMode="Auto" selectionBehavior="RowOnly" selectionMode="Single" noData="{config>/noData}">
 			<t:extension>
-				<OverflowToolbar cd:id="toolbar" class="sapMTBHeader-CTX">
-					<Title visible="{= ${config>/title} ? true : false}" titleStyle="H4" text="{config>/title} ({= ${table>/dataLength} || 0})"/>
+				<OverflowToolbar visible="{= ${config>/titlePosition} === 'table' ? true : false}" cd:id="toolbar" class="sapMTBHeader-CTX">
+					<Title titleStyle="H4" text="{config>/title} ({= ${table>/dataLength} || 0})"/>
 					<ToolbarSpacer/>
-					<Button cd:id="TP-resize" icon="sap-icon://resize-horizontal" tooltip="Redimencionar colunas" press="resizeColumns"/>
-					<Button cd:id="TP-clearFilter" icon="sap-icon://clear-filter" tooltip="Limpar Filtros" press="clearFilters"/>
-					<!-- <Button cd:id="TP-exportPDF" icon="sap-icon://pdf-attachment" tooltip="Baixar para PDF" press="exportar_PDF"/> -->
-					<Button cd:id="TP-exportCSV" icon="sap-icon://excel-attachment" tooltip="Baixar para CSV" press="exportar_CSV"/>
+					<Button icon="sap-icon://resize-horizontal" tooltip="Redimencionar colunas" press="resizeColumns"/>
+					<Button icon="sap-icon://clear-filter" tooltip="Limpar Filtros" press="clearFilters"/>
+					<Button icon="sap-icon://excel-attachment" tooltip="Baixar para CSV" press="exportar_CSV"/>
 				</OverflowToolbar>
 			</t:extension>
 			<t:rowSettingsTemplate>

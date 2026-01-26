@@ -4,7 +4,7 @@ import { RelatorioVendasTypes } from "../pages/RelatorioVendas/sections/type";
 class Connection {
 
     public async getReport(body: ReportPayload) {
-        let { data } = await axios.post<RelatorioVendasTypes.SalesAppointments[]>("/Cantina/SalesAppointments/Reports", body)
+        let { data } = await axios.post<{ reportData: RelatorioVendasTypes.SalesAppointments[], overviewReport: RelatorioVendasTypes.OverViewReport[] }>("/Cantina/SalesAppointments/Reports", body)
         return data
     }
 
@@ -29,5 +29,6 @@ export const Cantina_SalesAppointments_Connection = new Connection()
 interface ReportPayload {
     StartDate: string
     EndDate: string
-    PaymentMethod?: string
+    PaymentMethods?: string[]
+    StockItems?: number[]
 }

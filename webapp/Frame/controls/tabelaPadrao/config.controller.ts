@@ -20,6 +20,14 @@ import { tableCollumnConfigStorage } from "./storage";
 
 export default class TabelaPadrao extends BaseFragment<ITabelaPadrao> {
 
+	public defaultParams: Partial<TabelaPadraoParams> = {
+		config: {
+			id: "",
+			title: "",
+			titlePosition: "table"
+		}
+	}
+
 	Tabela: Table | TreeTable
 
 	public onInit() {
@@ -85,7 +93,7 @@ export default class TabelaPadrao extends BaseFragment<ITabelaPadrao> {
 	}
 
 	private configTable(config: Config) {
-		this.Tabela.setModel(new JSONModel(config), "config")
+		this.Component.setModel(new JSONModel(config), "config")
 
 		if (config.exportCSV === false) {
 			this.getById<Button>("TP-exportCSV").setVisible(false)
@@ -596,7 +604,8 @@ export interface ColumnConfig {
 
 interface Config {
 	id: string
-	title: string,
+	title: string
+	titlePosition?: "panel" | "table"
 	noData?: string
 	exportCSV?: boolean
 	clearFilter?: boolean

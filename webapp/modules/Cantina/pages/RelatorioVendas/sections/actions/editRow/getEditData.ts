@@ -96,6 +96,8 @@ export class GetEditData extends BaseSection<RelatorioController> {
                     items: [
                         new Item({ key: "Pix", text: "Pix" }),
                         new Item({ key: "Dinheiro", text: "Dinheiro" }),
+                        new Item({ key: "Credito", text: "Crédito" }),
+                        new Item({ key: "Debito", text: "Débito" }),
                         new Item({ key: "Divida", text: "Divida" }),
                     ]
                 }),
@@ -104,7 +106,7 @@ export class GetEditData extends BaseSection<RelatorioController> {
             ]
         })
 
-        this.StockItemsFormManager = new StockItemsFormManager(form, model, await Cantina_StockItems_Connection.getValids())
+        this.StockItemsFormManager = new StockItemsFormManager(form, model, await Cantina_StockItems_Connection.getAll())
 
         stockConsumptions.forEach(() => {
             button.firePress()

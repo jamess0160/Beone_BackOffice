@@ -5,6 +5,7 @@ import { RelatorioVendasTypes } from "../type";
 import MessageBox from "sap/m/MessageBox";
 import moment from "moment";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
+import { CantinaTypes } from "bti_framework/modules/Cantina/types";
 
 export class Search extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
@@ -20,12 +21,15 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
             let data = await Cantina_SalesAppointments_Connection.getReport({
                 StartDate: formData.startDate,
                 EndDate: formData.endDate,
-                PaymentMethod: formData.PaymentMethod,
+                PaymentMethods: formData.PaymentMethods,
+                StockItems: formData.StockItems?.map((Number))
             })
 
-            this.updateTiles(data)
+            this.updateTiles(data.reportData)
+            this.updatePayments(data.reportData)
 
-            this.instance.getModel("salesTable").setData(data)
+            this.instance.getModel("salesTable").setData(data.reportData)
+            this.instance.getModel("overviewTable").setData(data.overviewReport)
             this.clearSelection()
 
         } catch (error) {
@@ -56,12 +60,6 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
 
     private updateTiles(data: RelatorioVendasTypes.SalesAppointments[]) {
 
-        let dataDictionary = utils.generateDictionary(data, "PaymentMethod")
-
-        let pixData = dataDictionary["Pix"] || []
-        let dinheiroData = dataDictionary["Dinheiro"] || []
-        let dividaData = dataDictionary["Divida"] || []
-
         let revenue = data.reduce((old, item) => old + item.AmountCharged, 0)
 
         let totalCost = data.reduce((old, item) => {
@@ -82,10 +80,22 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
         this.instance.getModel("page").setProperty("/Cost", totalCost)
         this.instance.getModel("page").setProperty("/ExpectedProfit", expectedProfit)
         this.instance.getModel("page").setProperty("/RealProfit", revenue - totalCost)
+    }
 
-        this.instance.getModel("page").setProperty("/Pix", pixData.reduce((old, item) => old + item.AmountCharged, 0))
-        this.instance.getModel("page").setProperty("/Dinheiro", dinheiroData.reduce((old, item) => old + item.AmountCharged, 0))
-        this.instance.getModel("page").setProperty("/Divida", dividaData.reduce((old, item) => old + item.AmountCharged, 0))
+    private updatePayments(data: RelatorioVendasTypes.SalesAppointments[]) {
+
+        const paymentList = Object.keys(CantinaTypes.PaymentMethods)
+
+        let payments = utils.generateDictionary(data, "PaymentMethod")
+
+        this.instance.getModel("payments").setData(paymentList.map((key) => {
+            let data = payments[key] || []
+
+            return {
+                Method: key,
+                Value: data.reduce((old, item) => old + item.AmountCharged, 0)
+            }
+        }))
     }
 
     private clearSelection() {

@@ -8,6 +8,11 @@ class Connection {
         return data
     }
 
+    public async getAll() {
+        let { data } = await axios.get<Database.StockItems[]>("/Cantina/StockItems/all")
+        return data
+    }
+
     public async getValids() {
         let { data } = await axios.get<Database.StockItems[]>("/Cantina/StockItems/valid")
         return data

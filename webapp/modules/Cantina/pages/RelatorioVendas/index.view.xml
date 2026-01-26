@@ -12,42 +12,45 @@
                     <Title text="Relatório de vendas"/>
                 </f:heading>
                 <f:actions>
-                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Pesquisar" type="Emphasized" press="search" />
-                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
-                    <Button visible="{= ${page>/SelectedIconTabKey} === 'sales'}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Pesquisar" type="Emphasized" press="search" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" />
                 </f:actions>
+                <f:expandedContent>
+                    <HBox width="100%" renderType="Bare" justifyContent="Center">
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Pesquisar" type="Emphasized" press="search" class="sapUiTinyMarginEnd" />
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Limpar" press="clearAll" class="sapUiTinyMarginEnd" />
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" class="sapUiTinyMarginEnd" />
+                    </HBox>
+                </f:expandedContent>
             </f:DynamicPageTitle>
         </f:title>
         <f:header>
             <f:DynamicPageHeader pinnable="false">
-                <FlexBox wrap="Wrap">
-                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
-                        <DatePicker id="startDate" placeholder="Data inicial" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/startDate}" change="validateDate('start')" />
-                    </HBox>
+                <FlexBox wrap="Wrap" renderType="{= ${device>/browser/mobile} ? 'Bare' : 'Div'}" columnGap="0.5rem">
+                    <DatePicker id="startDate" placeholder="Data inicial" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/startDate}" change="validateDate('start')" />
+                    <DatePicker id="endDate" placeholder="Data final" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/endDate}" change="validateDate('end')" />
 
-                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
-                        <DatePicker id="endDate" placeholder="Data final" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/endDate}" change="validateDate('end')" />
-                    </HBox>
+                    <ComboBox id="dateRange" placeholder="Intervalo de data" selectedKey="{form>/dataRange}" selectionChange="onDateRangeChange" showClearIcon="true" width="100%">
+                        <core:Item key="today" text="Hoje" />
+                        <core:Item key="yesterday" text="Ontem" />
+                        <core:Item key="thisWeek" text="Esta semana" />
+                        <core:Item key="pastWeek" text="Semana passada" />
+                        <core:Item key="thisMonth" text="Este mês" />
+                        <core:Item key="pastMonth" text="Mês passado" />
+                    </ComboBox>
 
-                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
-                        <ComboBox id="dateRange" placeholder="Intervalo de data" selectedKey="{form>/dataRange}" selectionChange="onDateRangeChange" showClearIcon="true">
-                            <core:Item key="today" text="Hoje" />
-                            <core:Item key="yesterday" text="Ontem" />
-                            <core:Item key="thisWeek" text="Esta semana" />
-                            <core:Item key="pastWeek" text="Semana passada" />
-                            <core:Item key="thisMonth" text="Este mês" />
-                            <core:Item key="pastMonth" text="Mês passado" />
-                        </ComboBox>
-                    </HBox>
+                    <MultiComboBox placeholder="Forma de pagamento" selectedKeys="{form>/PaymentMethods}" showClearIcon="true" width="100%">
+                        <core:Item key="Pix" text="Pix" />
+                        <core:Item key="Dinheiro" text="Dinheiro" />
+                        <core:Item key="Credito" text="Crédito" />
+                        <core:Item key="Debito" text="Débito" />
+                        <core:Item key="Divida" text="Divida" />
+                    </MultiComboBox>
 
-                    <HBox alignItems="Center" class="sapUiTinyMarginEnd">
-                        <ComboBox placeholder="Forma de pagamento" selectedKey="{form>/PaymentMethod}" showClearIcon="true">
-                            <core:Item key="" text="" enabled="false" />
-                            <core:Item key="Pix" text="Pix" />
-                            <core:Item key="Dinheiro" text="Dinheiro" />
-                            <core:Item key="Divida" text="Divida" />
-                        </ComboBox>
-                    </HBox>
+                    <MultiComboBox placeholder="Item do estoque" items="{combos>/stockItems}" selectedKeys="{form>/StockItems}" showClearIcon="true" width="100%">
+                        <core:Item key="{combos>IdStockItem}" text="{combos>Description}" />
+                    </MultiComboBox>
                 </FlexBox>
             </f:DynamicPageHeader>
         </f:header>
@@ -56,7 +59,7 @@
                 <items>
                     <IconTabFilter key="sales" text="Vendas" icon="sap-icon://paid-leave">
                         <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
-                            <f:GridList>
+                            <f:GridList class="sapUiSmallMarginTopBottom">
                                 <f:customLayout>
                                     <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
                                 </f:customLayout>
@@ -84,25 +87,20 @@
                                         <Text text="{path: 'page>/RealProfit', formatter: '.moneyFormatter'}" />
                                     </VBox>
                                 </f:GridListItem>
-                                <f:GridListItem>
-                                    <VBox class="sapUiSmallMargin">
-                                        <Title text="Pix" wrapping="true" />
-                                        <Text text="{path: 'page>/Pix', formatter: '.moneyFormatter'}" />
-                                    </VBox>
-                                </f:GridListItem>
-                                <f:GridListItem>
-                                    <VBox class="sapUiSmallMargin">
-                                        <Title text="Dinheiro" wrapping="true" />
-                                        <Text text="{path: 'page>/Dinheiro', formatter: '.moneyFormatter'}" />
-                                    </VBox>
-                                </f:GridListItem>
-                                <f:GridListItem>
-                                    <VBox class="sapUiSmallMargin">
-                                        <Title text="Dividas" wrapping="true" />
-                                        <Text text="{path: 'page>/Divida', formatter: '.moneyFormatter'}" />
-                                    </VBox>
-                                </f:GridListItem>
                             </f:GridList>
+                            <Panel headerText="Pagamentos" expandable="true" class="sapUiSmallMarginBottom">
+                                <f:GridList items="{payments>/}">
+                                    <f:customLayout>
+                                        <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                                    </f:customLayout>
+                                    <f:GridListItem>
+                                        <VBox class="sapUiSmallMargin">
+                                            <Title text="{payments>Method}" wrapping="true" />
+                                            <Text text="{path: 'payments>Value', formatter: '.moneyFormatter'}" />
+                                        </VBox>
+                                    </f:GridListItem>
+                                </f:GridList>
+                            </Panel>
                         </VBox>
                     </IconTabFilter>
                     <IconTabFilter id="itemsFilter" key="items" text="Itens" icon="sap-icon://activity-items" enabled="{= ${itemsTable>/length} > 0}">

@@ -3,7 +3,9 @@ export namespace CantinaTypes {
     export enum PaymentMethods {
         Pix = "Pix",
         Dinheiro = "Dinheiro",
-        Divida = "Divida"
+        Credito = "Credito",
+        Debito = "Debito",
+        Divida = "Divida",
     }
 
     export interface CreateSalesAppointment {

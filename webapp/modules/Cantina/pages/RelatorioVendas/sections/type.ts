@@ -5,7 +5,8 @@ export namespace RelatorioVendasTypes {
         startDate: string
         endDate: string
         dataRange: string
-        PaymentMethod?: string
+        PaymentMethods?: string[]
+        StockItems?: string[]
     }
 
     export interface SalesAppointments extends Database.SalesAppointments {
@@ -14,5 +15,13 @@ export namespace RelatorioVendasTypes {
 
     interface StockConsumptions extends Database.StockConsumptions {
         StockItems: Database.StockItems
+    }
+
+    export interface OverViewReport {
+        StockItem: string
+        SelledQuantity: number
+        SalesQuantity: number
+        TotalRevenue: number
+        TotalProfit: number
     }
 }

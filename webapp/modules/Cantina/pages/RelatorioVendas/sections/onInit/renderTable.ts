@@ -13,6 +13,7 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
             config: {
                 id: "cantina_relatorio_vendas",
                 title: "Vendas",
+                titlePosition: "panel",
             },
             columns: [
                 { label: "ID", path: "IdSalesAppointment" },
@@ -30,6 +31,8 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
 
         table.getTable().setVisibleRowCountMode("Fixed")
         table.getTable().setVisibleRowCount(10)
+
+        table.component.setExpandable(true)
 
         this.instance.getById<VBox>("vbox").addItem(table.component)
 
