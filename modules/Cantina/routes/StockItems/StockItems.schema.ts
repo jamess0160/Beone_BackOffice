@@ -5,6 +5,8 @@ class Schema {
 
     public readonly getToStockControl = []
 
+    public readonly getAll = []
+
     public readonly getValids = []
 
     public readonly create = [

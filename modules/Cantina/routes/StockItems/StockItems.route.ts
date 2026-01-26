@@ -7,6 +7,8 @@ export const Cantina_StockItems_route = express()
 
 Cantina_StockItems_route.get("/Cantina/StockItems/stockControl", Cantina_StockItems_schema.getToStockControl, AsyncHandler(Cantina_StockItems_controller.getToStockControl))
 
+Cantina_StockItems_route.get("/Cantina/StockItems/all", Cantina_StockItems_schema.getAll, AsyncHandler(Cantina_StockItems_controller.getAll))
+
 Cantina_StockItems_route.get("/Cantina/StockItems/valid", Cantina_StockItems_schema.getValids, AsyncHandler(Cantina_StockItems_controller.getValids))
 
 Cantina_StockItems_route.post("/Cantina/StockItems", Cantina_StockItems_schema.create, AsyncHandler(Cantina_StockItems_controller.create))

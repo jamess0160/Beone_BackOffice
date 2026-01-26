@@ -6,6 +6,10 @@ export class class_Cantina_StockItems_model extends BaseModel {
 
     private readonly BaseQuery = this.KnexConnection.select("*").from<Database.StockItems>("StockItems").orderBy("Description")
 
+    getAll() {
+        return this.BaseQuery.clone().where("ExpirationDate", ">=", moment().startOf("month").subtract(1, "month").format("YYYY-MM-DD")).orWhereNull("ExpirationDate")
+    }
+
     getValids() {
         return this.BaseQuery.clone().where("ExpirationDate", ">=", moment().format("YYYY-MM-DD")).orWhereNull("ExpirationDate")
     }

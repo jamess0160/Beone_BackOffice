@@ -11,6 +11,10 @@ class Controller {
         res.json(await this.GetToStockControl.run())
     }
 
+    getAll = async (req: Request, res: Response) => {
+        res.json(await Cantina_StockItems_model.getAll())
+    }
+
     getValids = async (req: Request, res: Response) => {
         res.json(await Cantina_StockItems_model.getValids())
     }
