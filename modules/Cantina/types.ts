@@ -2,7 +2,9 @@ export namespace CantinaTypes {
     export enum PaymentMethods {
         Pix = "Pix",
         Dinheiro = "Dinheiro",
-        Divida = "Divida"
+        Credito = "Credito",
+        Debito = "Debito",
+        Divida = "Divida",
     }
 
     export interface CreateSalesAppointment {
@@ -21,6 +23,7 @@ export namespace CantinaTypes {
     export interface ReportPayload {
         StartDate: string
         EndDate: string
-        PaymentMethod?: string
+        PaymentMethods?: string[]
+        StockItems?: number[]
     }
 }
