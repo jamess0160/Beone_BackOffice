@@ -11,10 +11,17 @@ import { Update } from './sections/PUT/update'
 
 class Controller {
 
+    private readonly ValidateLogin = new ValidateLogin()
+    private readonly GetToRegister = new GetToRegister()
+    private readonly GetSelf = new GetSelf()
+    private readonly CheckLogin = new CheckLogin()
+    private readonly Create = new Create()
+    private readonly Update = new Update()
+
     validateLogin = async (req: Request, res: Response) => {
         let { login, password } = req.params
 
-        res.json(await new ValidateLogin().run(login, password))
+        res.json(await this.ValidateLogin.run(login, password))
     }
 
     acessMiddleware = (req: Request, res: Response) => {
@@ -39,25 +46,25 @@ class Controller {
     }
 
     getToRegister = async (req: Request, res: Response) => {
-        res.json(await new GetToRegister().run())
+        res.json(await this.GetToRegister.run())
     }
 
     getSelf = async (req: Request, res: Response) => {
-        res.json(await new GetSelf().run(res.locals.IdUser))
+        res.json(await this.GetSelf.run(res.locals.IdUser))
     }
 
     checkLogin = async (req: Request, res: Response) => {
         let { Login } = req.params
 
-        res.json(await new CheckLogin().run(Login))
+        res.json(await this.CheckLogin.run(Login))
     }
 
     create = async (req: Request, res: Response) => {
-        res.json(await new Create().run(req.body))
+        res.json(await this.Create.run(req.body))
     }
 
     update = async (req: Request, res: Response) => {
-        res.json(await new Update().run(Number(req.params.IdUser), req.body))
+        res.json(await this.Update.run(Number(req.params.IdUser), req.body))
     }
 
     updatePassword = async (req: Request, res: Response) => {
