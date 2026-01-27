@@ -130,5 +130,6 @@ export namespace Database {
         IdStockItem: number
         IdSalesAppointment: number
         Quantity: number
+        SaleValue: number
     }
 }

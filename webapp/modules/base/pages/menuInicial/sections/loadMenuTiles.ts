@@ -91,7 +91,7 @@ export class LoadMenuTiles extends BaseSection<MenuController> {
 
 		if ('Url' in data) {
 			location.hash = data.Url
-		} else {
+		} else if ('Items' in data) {
 			this.run(data.Items)
 		}
 	}

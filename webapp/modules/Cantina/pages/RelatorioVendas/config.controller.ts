@@ -26,7 +26,7 @@ export default class RelatorioController extends BaseController {
     private readonly DeleteRow = new DeleteRow(this)
 
     public salesTable: FragmentReturn<ITabelaPadrao>
-    public selectedRow: RelatorioVendasTypes.SalesAppointments
+    public selectedRow: RelatorioVendasTypes.ReportData
 
     public onInit(): void {
         this.OnInit.run()

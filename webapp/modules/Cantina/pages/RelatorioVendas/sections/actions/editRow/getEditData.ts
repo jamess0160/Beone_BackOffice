@@ -14,20 +14,25 @@ import { StockItemsFormManager } from "bti_framework/modules/Cantina/utils/stock
 import RelatorioController from "../../../config.controller";
 import { Cantina_StockItems_Connection } from "bti_framework/modules/Cantina/connections/StockItems.connection";
 import { Database } from "bti_framework/utils/Database";
+import MaskInput from "sap/m/MaskInput";
 
 export class GetEditData extends BaseSection<RelatorioController> {
 
     private StockItemsFormManager: StockItemsFormManager
 
-    public run({ StockConsumptions, ...data }: RelatorioVendasTypes.SalesAppointments) {
+    public run({ StockConsumptions, ...data }: RelatorioVendasTypes.ReportData) {
         return new Promise<false | CantinaTypes.CreateSalesAppointment>(async (resolve) => {
 
             let model = new JSONModel({
-                ...data,
+                ClientName: data.ClientName,
+                ClientCellphone: data.ClientCellphone,
+                PaymentMethod: data.PaymentMethod,
+                Observation: data.Observation,
                 StockItems: StockConsumptions.map((item) => {
                     return {
                         IdStockItem: item.IdStockItem,
                         Quantity: item.Quantity,
+                        Price: item.SaleValue,
                     }
                 }),
             } satisfies CantinaTypes.CreateSalesAppointment)
@@ -48,7 +53,7 @@ export class GetEditData extends BaseSection<RelatorioController> {
                     press: () => {
                         let data = model.getData() as CantinaTypes.CreateSalesAppointment
 
-                        if (!data.ClientName || !data.AmountCharged || !data.PaymentMethod) {
+                        if (!data.PaymentMethod) {
                             MessageBox.warning("Preencha os campos obrigatórios para continuar!")
                             return
                         }
@@ -57,10 +62,10 @@ export class GetEditData extends BaseSection<RelatorioController> {
 
                         resolve({
                             ClientName: data.ClientName,
-                            AmountCharged: data.AmountCharged,
+                            ClientCellphone: data.ClientCellphone,
                             PaymentMethod: data.PaymentMethod,
                             Observation: data.Observation,
-                            StockItems: data.StockItems
+                            StockItems: data.StockItems,
                         })
                     }
                 })
@@ -82,13 +87,16 @@ export class GetEditData extends BaseSection<RelatorioController> {
 
         let form = new SimpleForm({
             content: [
-                new Label({ text: "Cliente" }),
-                new Input({ value: "{/ClientName}", required: true }),
                 new Label({ text: "" }),
                 button,
                 new Label({ text: "Valor cobrado" }),
-                new Input({ value: "{/AmountCharged}", type: "Number", required: true }),
-
+                new Input({
+                    value: {
+                        path: "/AmountCharged",
+                        formatter: this.instance.moneyFormatter,
+                    },
+                    enabled: false,
+                }),
                 new Label({ text: "Forma de pagamento" }),
                 new Select({
                     selectedKey: "{/PaymentMethod}",
@@ -101,6 +109,11 @@ export class GetEditData extends BaseSection<RelatorioController> {
                         new Item({ key: "Divida", text: "Divida" }),
                     ]
                 }),
+                new Label({ visible: "{= ${/PaymentMethod} === 'Divida'}", text: "Cliente" }),
+                new Input({ visible: "{= ${/PaymentMethod} === 'Divida'}", value: "{/ClientName}", required: true }),
+                new Label({ visible: "{= ${/PaymentMethod} === 'Divida'}", text: "Número" }),
+                new MaskInput({ visible: "{= ${/PaymentMethod} === 'Divida'}", mask: "(99) 99999-9999", value: "{/ClientCellphone}", required: true }),
+
                 new Label({ text: "Observação" }),
                 new Input({ value: "{/Observation}" }),
             ]

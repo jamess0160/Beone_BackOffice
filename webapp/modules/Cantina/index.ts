@@ -13,6 +13,13 @@ modulesMenus.push({
 			Url: "#/Cantina/Apontamento",
 			Description: "",
 			Key: "cantina_apontamento",
+			InternalPermissions: [
+				{
+					Name: "Cadastro de apontamento retroativo",
+					Icon: "sap-icon://date-time",
+					Key: "cantina_apontamento_dateInput",
+				}
+			]
 		},
 		{
 			Name: "Relatório de vendas",

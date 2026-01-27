@@ -45,12 +45,13 @@ export interface ModulesMenus {
     Items: ModuleMenuItem[]
 }
 
-export type ModuleMenuItem = IMenuItem & ({ Url: string } | { Items: ModuleMenuItem[] })
+export type ModuleMenuItem = IMenuItem & ({ Url: string } | { Items: ModuleMenuItem[] } | {})
 
 interface IMenuItem {
     Name: string
     Icon: string
     Key: string
+    InternalPermissions?: IMenuItem[]
     ShowOnMenu?: boolean
     Description?: string
 }

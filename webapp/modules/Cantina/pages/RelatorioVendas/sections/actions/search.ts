@@ -58,9 +58,9 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
         return true
     }
 
-    private updateTiles(data: RelatorioVendasTypes.SalesAppointments[]) {
+    private updateTiles(data: RelatorioVendasTypes.ReportData[]) {
 
-        let revenue = data.reduce((old, item) => old + item.AmountCharged, 0)
+        let revenue = data.reduce((old, item) => old + item.TotalValue, 0)
 
         let totalCost = data.reduce((old, item) => {
             return old + item.StockConsumptions.reduce((old, item) => {
@@ -82,7 +82,7 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
         this.instance.getModel("page").setProperty("/RealProfit", revenue - totalCost)
     }
 
-    private updatePayments(data: RelatorioVendasTypes.SalesAppointments[]) {
+    private updatePayments(data: RelatorioVendasTypes.ReportData[]) {
 
         const paymentList = Object.keys(CantinaTypes.PaymentMethods)
 
@@ -93,7 +93,7 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
 
             return {
                 Method: key,
-                Value: data.reduce((old, item) => old + item.AmountCharged, 0)
+                Value: data.reduce((old, item) => old + item.TotalValue, 0)
             }
         }))
     }

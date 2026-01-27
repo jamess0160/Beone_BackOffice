@@ -12,30 +12,39 @@
                     <Title text="Apontamento"/>
                 </f:heading>
                 <f:actions>
-                    <Button visible="{= ${device>/browser/mobile} ? false: true }" text="Confirmar" type="Emphasized" press="confirm" />
-                    <Button visible="{= ${device>/browser/mobile} ? false: true }" text="Limpar" press="clearForm" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : true }" text="Confirmar" type="Emphasized" press="confirm" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : true }" text="Limpar" press="clearForm" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>
         <f:content>
             <Panel class="sapUiSmallMarginBottom">
                 <form:SimpleForm id="form" editable="true" width="{= ${device>/browser/mobile} ? '20rem': '50%' }">
-                    <Label text="Cliente"/>
-                    <Input required="true" value="{form>/ClientName}" />
 
-                    <Label text=""/>
+                    <Label visible="{permissions>/dateInput}" text="Data"/>
+                    <DatePicker visible="{permissions>/dateInput}" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/CreatedDate}" />
+
+                    <Label text="Items"/>
                     <Button text="Adicionar item" press="addItem" />
 
                     <Label text="Valor cobrado"/>
-                    <Input required="true" value="{form>/AmountCharged}" type="Number" />
+                    <Input enabled="false" value="{path: 'form>/AmountCharged', formatter: '.moneyFormatter'}" />
 
                     <Label text="Forma de pagamento"/>
                     <Select required="true" selectedKey="{form>/PaymentMethod}">
                         <core:Item key="" text="" enabled="false" />
                         <core:Item key="Pix" text="Pix" />
                         <core:Item key="Dinheiro" text="Dinheiro" />
+                        <core:Item key="Credito" text="Crédito" />
+                        <core:Item key="Debito" text="Débito" />
                         <core:Item key="Divida" text="Divida" />
                     </Select>
+
+                    <Label visible="{= ${form>/PaymentMethod} === 'Divida'}" text="Cliente"/>
+                    <Input visible="{= ${form>/PaymentMethod} === 'Divida'}" required="true" value="{form>/ClientName}" />
+
+                    <Label visible="{= ${form>/PaymentMethod} === 'Divida'}" text="Número"/>
+                    <MaskInput visible="{= ${form>/PaymentMethod} === 'Divida'}" required="true" mask="(99) 99999-9999" value="{form>/ClientCellphone}" />
 
                     <Label text="Observação"/>
                     <Input value="{form>/Observation}" />

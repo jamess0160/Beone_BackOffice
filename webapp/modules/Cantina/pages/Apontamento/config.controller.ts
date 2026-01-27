@@ -5,6 +5,7 @@ import Event from "sap/ui/base/Event";
 import { StockItemsFormManager } from "../../utils/stockItemsForm/formManager";
 import { CantinaTypes } from "../../types";
 import { ClearForm } from "./sections/clearForm";
+import { utils } from "bti_framework/utils/Utils/Utils";
 
 export default class ApontamentoController extends BaseController {
 
@@ -34,5 +35,9 @@ export default class ApontamentoController extends BaseController {
 
     public addItem(event: Event) {
         this.StockItemsFormManager.AddItem.run(event)
+    }
+
+    public moneyFormatter(value: string) {
+        return utils.Formatters.priceFormatter(Number(value))
     }
 }

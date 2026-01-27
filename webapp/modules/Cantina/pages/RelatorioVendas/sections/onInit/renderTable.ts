@@ -17,12 +17,13 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
             },
             columns: [
                 { label: "ID", path: "IdSalesAppointment" },
-                { label: "Operador", path: "Users/Name" },
-                { label: "Cliente", path: "ClientName" },
-                { label: "Valor cobrado", path: "AmountCharged", formatter: utils.Formatters.priceFormatter },
+                { label: "Operador", path: "UserName" },
+                { label: "Data", path: "CreatedDate", formatter: utils.Formatters.dateTimeFormatter },
+                { label: "Valor cobrado", path: "TotalValue", formatter: utils.Formatters.priceFormatter },
                 { label: "Forma de pagamento", path: "PaymentMethod" },
                 { label: "Observação", path: "Observation", formatter: (obs) => obs || "-" },
-                { label: "Data", path: "CreatedDate", formatter: utils.Formatters.dateTimeFormatter },
+                { label: "Cliente", path: "ClientName" },
+                { label: "Celular", path: "ClientCellphone" },
             ],
             data: this.instance.getModel("salesTable"),
         })
@@ -42,7 +43,7 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
     private onSelectionChange(event: Event<$TableRowSelectionChangeEventParameters>) {
         let context = event.getParameter("rowContext")
 
-        let data = context?.getObject() as RelatorioVendasTypes.SalesAppointments
+        let data = context?.getObject() as RelatorioVendasTypes.ReportData
 
         this.instance.selectedRow = data
 

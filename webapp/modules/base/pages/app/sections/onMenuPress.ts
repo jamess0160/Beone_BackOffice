@@ -38,7 +38,7 @@ export class onMenuPress extends BaseSection<AppController> {
 			item.Items.forEach(subItem => {
 				menuItem.addItem(this.generateItem(subItem))
 			});
-		} else {
+		} else if ('Url' in item) {
 			menuItem.attachPress(() => {
 				location.href = item.Url
 			})

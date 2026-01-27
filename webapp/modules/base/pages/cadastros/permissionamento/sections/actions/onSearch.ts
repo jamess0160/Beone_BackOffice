@@ -37,11 +37,18 @@ export class OnSearch extends BaseSection<PermissionsController> {
 
         let newItem: any = {
             ...item,
-            Selected
+            Selected,
+            InternalPermissions: []
         }
 
+        newItem.Items = []
+
         if ("Items" in item && Array.isArray(item.Items)) {
-            newItem.Items = item.Items.map(child => this.markItem(child, allowedKeys))
+            newItem.Items.push(...item.Items.map(child => this.markItem(child, allowedKeys)))
+        }
+
+        if ("InternalPermissions" in item && Array.isArray(item.InternalPermissions)) {
+            newItem.Items.push(...item.InternalPermissions.map(child => this.markItem(child, allowedKeys)))
         }
 
         return newItem

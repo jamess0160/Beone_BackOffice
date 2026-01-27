@@ -1,3 +1,4 @@
+import { CantinaTypes } from "bti_framework/modules/Cantina/types"
 import { Database } from "bti_framework/utils/Database"
 
 export namespace RelatorioVendasTypes {
@@ -9,12 +10,20 @@ export namespace RelatorioVendasTypes {
         StockItems?: string[]
     }
 
-    export interface SalesAppointments extends Database.SalesAppointments {
+    export interface ReportData {
+        IdSalesAppointment: number
+        UserName: string
+        TotalValue: number
+        PaymentMethod: CantinaTypes.PaymentMethods
+        ClientName: string
+        ClientCellphone: number
+        Observation: string
         StockConsumptions: StockConsumptions[]
+        CreatedDate: string
     }
 
     interface StockConsumptions extends Database.StockConsumptions {
-        StockItems: Database.StockItems
+        StockItems: Database.StockItems | undefined
     }
 
     export interface OverViewReport {

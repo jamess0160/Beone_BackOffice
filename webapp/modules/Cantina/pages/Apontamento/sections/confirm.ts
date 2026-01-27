@@ -20,7 +20,14 @@ export class Confirm extends BaseSection<ApontamentoController> {
 
             form.StockItems = form.StockItems.filter((item) => Boolean(item.Quantity))
 
-            await Cantina_SalesAppointments_Connection.create(form)
+            await Cantina_SalesAppointments_Connection.create({
+                PaymentMethod: form.PaymentMethod,
+                Observation: form.Observation,
+                StockItems: form.StockItems,
+                ClientName: form.ClientName,
+                ClientCellphone: form.ClientCellphone,
+                CreatedDate: form.CreatedDate,
+            })
 
             MessageToast.show("Apontamento criado com sucesso!")
 
@@ -35,14 +42,6 @@ export class Confirm extends BaseSection<ApontamentoController> {
 
     private isFormValid(form: CantinaTypes.CreateSalesAppointment) {
 
-        if (!form.ClientName) {
-            return false
-        }
-
-        if (!form.AmountCharged) {
-            return false
-        }
-
         if (!form.PaymentMethod) {
             return false
         }
@@ -50,6 +49,14 @@ export class Confirm extends BaseSection<ApontamentoController> {
         let someItem = form.StockItems.some((item) => item.Quantity > 0)
 
         if (form.StockItems.length === 0 || !someItem) {
+            return false
+        }
+
+        if (form.PaymentMethod === CantinaTypes.PaymentMethods.Divida && !form.ClientName) {
+            return false
+        }
+
+        if (form.PaymentMethod === CantinaTypes.PaymentMethods.Divida && !form.ClientCellphone) {
             return false
         }
 
