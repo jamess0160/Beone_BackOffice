@@ -38,6 +38,21 @@ export namespace Utils {
         return body
     }
 
+    export function generateDictionary<T>(data: T[], key: keyof T | ((item: T) => string)): Record<string, T[]> {
+        return data.reduce<Record<string, T[]>>((old, item) => {
+
+            let prop = typeof key === "function" ? key(item) : item[key] as string
+
+            if (!old[prop]) {
+                old[prop] = []
+            }
+
+            old[prop].push(item)
+
+            return old
+        }, {})
+    }
+
     //#endregion
 
     //#region Object values functions

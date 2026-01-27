@@ -2,6 +2,7 @@ import { CantinaTypes } from "root/modules/Cantina/types";
 import { Cantina_SalesAppointments_model } from "../../SalesAppointments.model";
 import moment from "moment";
 import { Database } from "root/Utils/Database";
+import { Utils } from "root/Utils/Utils/Utils";
 
 export class GetSalesAppointmentsReport {
     public async run(body: CantinaTypes.ReportPayload) {
@@ -58,7 +59,7 @@ export class GetSalesAppointmentsReport {
 
         let stockConsumptions = data.flatMap((item) => item.StockConsumptions)
 
-        let groupedData = Object.groupBy(stockConsumptions, (item) => item.StockItems?.Description || "-")
+        let groupedData = Utils.generateDictionary(stockConsumptions, (item) => item.StockItems?.Description || "-")
 
         return Object.keys(groupedData).map<OverViewReport>((stockItem) => {
 
