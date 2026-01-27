@@ -19,12 +19,12 @@ class Schema {
             ClientName: Joi.string().trim().when("PaymentMethod", {
                 is: CantinaTypes.PaymentMethods.Divida,
                 then: Joi.required(),
-                otherwise: Joi.forbidden(),
+                otherwise: Joi.any().allow(null).strip(),
             }),
             ClientCellphone: Joi.string().trim().when("PaymentMethod", {
                 is: CantinaTypes.PaymentMethods.Divida,
                 then: Joi.required(),
-                otherwise: Joi.forbidden(),
+                otherwise: Joi.any().allow(null).strip(),
             }),
             Observation: Joi.string().trim().optional().allow(null).allow(""),
             CreatedDate: Joi.string().optional(),
