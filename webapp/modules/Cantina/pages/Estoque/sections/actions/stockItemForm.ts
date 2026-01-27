@@ -63,9 +63,10 @@ export class StockItemForm extends BaseSection<EstoqueController> {
 
     private validateForm(data: Record<string, string>): EstoqueTypes.SendApiData | false {
 
-        let validation = data.Description && data.UnitySalesValue && data.UnityCost
+        let values = [data.Description, data.UnitySalesValue, data.UnityCost]
+        let valid = values.some((item) => item !== null)
 
-        if (!validation) {
+        if (!valid) {
             MessageBox.warning("Por favor, preencha todos os campos para continuar!")
             return false
         }

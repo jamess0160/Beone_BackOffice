@@ -25,6 +25,8 @@ export class EditRow extends BaseSection<RelatorioController> {
                 return
             }
 
+            data.StockItems = data.StockItems.filter((item) => item.Quantity > 0)
+
             await Cantina_SalesAppointments_Connection.update(this.instance.selectedRow.IdSalesAppointment, data)
 
             MessageToast.show("Registro atualizado com sucesso!")
