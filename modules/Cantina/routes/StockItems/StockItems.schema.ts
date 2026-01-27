@@ -12,7 +12,6 @@ class Schema {
     public readonly create = [
         joiController.validateBody(Joi.object({
             Description: Joi.string().required(),
-            TotalQuantity: Joi.number().required(),
             UnitySalesValue: Joi.number().required(),
             UnityCost: Joi.number().required(),
         }))
