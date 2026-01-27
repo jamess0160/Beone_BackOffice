@@ -20,7 +20,6 @@ export class EditStockItem extends BaseSection<EstoqueController> {
 
             let data = await this.StockItemForm.run({
                 Description: this.instance.selectedRow.Description,
-                TotalQuantity: this.instance.selectedRow.TotalQuantity,
                 UnitySalesValue: this.instance.selectedRow.UnitySalesValue,
                 UnityCost: this.instance.selectedRow.UnityCost,
             })

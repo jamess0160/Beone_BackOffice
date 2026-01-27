@@ -3,7 +3,6 @@ import { Database } from "bti_framework/utils/Database"
 export namespace EstoqueTypes {
     export interface SendApiData {
         Description: string
-        TotalQuantity: number
         UnitySalesValue: number
         UnityCost: number
     }

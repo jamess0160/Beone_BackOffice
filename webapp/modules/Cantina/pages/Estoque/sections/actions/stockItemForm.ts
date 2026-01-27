@@ -8,7 +8,6 @@ import Input from "sap/m/Input";
 import Button from "sap/m/Button";
 import MessageBox from "sap/m/MessageBox";
 import JSONModel from "sap/ui/model/json/JSONModel";
-import DatePicker from "sap/m/DatePicker";
 
 export class StockItemForm extends BaseSection<EstoqueController> {
     public async run(currentData?: EstoqueTypes.SendApiData) {
@@ -53,8 +52,6 @@ export class StockItemForm extends BaseSection<EstoqueController> {
                 content: [
                     new Label({ text: "Descrição" }),
                     new Input({ required: true, value: "{form>/Description}", enabled: type === "Add" }),
-                    new Label({ text: "Quantidade" }),
-                    new Input({ required: true, value: "{form>/TotalQuantity}", type: "Number" }),
                     new Label({ text: "Valor de venda" }),
                     new Input({ required: true, value: "{form>/UnitySalesValue}", type: "Number" }),
                     new Label({ text: "Custo unitário" }),
@@ -66,7 +63,7 @@ export class StockItemForm extends BaseSection<EstoqueController> {
 
     private validateForm(data: Record<string, string>): EstoqueTypes.SendApiData | false {
 
-        let validation = data.Description && data.TotalQuantity && data.UnitySalesValue && data.UnityCost
+        let validation = data.Description && data.UnitySalesValue && data.UnityCost
 
         if (!validation) {
             MessageBox.warning("Por favor, preencha todos os campos para continuar!")
@@ -75,7 +72,6 @@ export class StockItemForm extends BaseSection<EstoqueController> {
 
         return {
             Description: data.Description,
-            TotalQuantity: Number(data.TotalQuantity),
             UnitySalesValue: Number(data.UnitySalesValue),
             UnityCost: Number(data.UnityCost),
         }

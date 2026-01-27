@@ -117,7 +117,6 @@ export namespace Database {
     export interface StockItems {
         IdStockItem: number
         Description: string
-        TotalQuantity: number
         UnitySalesValue: number
         UnityCost: number
         ExpirationDate: string | Date
