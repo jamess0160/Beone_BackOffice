@@ -21,9 +21,9 @@ export class RenderSalesTable extends BaseSection<RelatorioController> {
                 { label: "Data", path: "CreatedDate", formatter: utils.Formatters.dateTimeFormatter },
                 { label: "Valor cobrado", path: "TotalValue", formatter: utils.Formatters.priceFormatter },
                 { label: "Forma de pagamento", path: "PaymentMethod" },
-                { label: "Observação", path: "Observation", formatter: (obs) => obs || "-" },
-                { label: "Cliente", path: "ClientName" },
-                { label: "Celular", path: "ClientCellphone" },
+                { label: "Observação", path: "Observation", formatter: (value) => value || "-" },
+                { label: "Cliente", path: "ClientName", formatter: (value) => value || "-" },
+                { label: "Celular", path: "ClientCellphone", formatter: (value) => value || "-" },
             ],
             data: this.instance.getModel("salesTable"),
         })
