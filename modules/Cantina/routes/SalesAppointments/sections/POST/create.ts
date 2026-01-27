@@ -5,6 +5,7 @@ import { APIError } from "root/Utils/Logs";
 import { KnexConnectionType } from "root/Utils/Connections/Knex/KnexConnection";
 import { Utils } from "root/Utils/Utils/Utils";
 import { CreateStockConsumption } from "../utils/createStockConsumption";
+import moment from "moment";
 
 export class CreateSalesAppointments {
 
@@ -18,12 +19,15 @@ export class CreateSalesAppointments {
 
     public async run(data: CantinaTypes.CreateSalesAppointment, IdUser: number, MessageKey: string) {
 
-        await this.checkDebts(data, MessageKey)
+        if (data.ClientCellphone) {
+            await this.checkDebts(data, MessageKey)
+        }
 
         let [saleAppointment] = await this.Cantina_SalesAppointments_model.create({
             IdUser: IdUser,
             ClientName: data.ClientName,
-            AmountCharged: data.AmountCharged,
+            ClientCellphone: data.ClientCellphone,
+            CreatedDate: data.CreatedDate ? moment(data.CreatedDate, "DD/MM/YYYY").startOf("day").toDate() : undefined,
             PaymentMethod: data.PaymentMethod,
             Observation: data.Observation,
         })
@@ -32,20 +36,27 @@ export class CreateSalesAppointments {
     }
 
     private async checkDebts(data: CantinaTypes.CreateSalesAppointment, MessageKey: string) {
-        let openDebts = await this.Cantina_SalesAppointments_model.getByPaymentMethod(CantinaTypes.PaymentMethods.Divida)
+        let openDebts = await this.Cantina_SalesAppointments_model.getByPaymentMethod(CantinaTypes.PaymentMethods.Divida).joinActives({
+            StockConsumptions: {
+                selfPath: "IdSalesAppointment",
+            }
+        })
 
-        let clientDebts = openDebts.filter((item) => item.ClientName.toLowerCase().trim() === data.ClientName.toLowerCase().trim())
+        let clientDebts = openDebts.filter((item) => item.ClientCellphone === data.ClientCellphone)
 
         if (clientDebts.length === 0) {
             return
         }
 
-        let msg = "Este usuário possui os seguintes débitos em aberto:"
+        let msg = `${data.ClientName} possui os seguintes débitos em aberto:`
+
 
         clientDebts.forEach((item) => {
+            let totalValue = item.StockConsumptions.reduce((old, item) => old + item.SaleValue, 0)
+
             msg += `\n`
             msg += `\nData: ${new Date(item.CreatedDate).toLocaleString("pt-br")}`
-            msg += `\nValor: ${Utils.formatters.priceFormatter(item.AmountCharged)}`
+            msg += `\nValor: ${Utils.formatters.priceFormatter(totalValue)}`
         })
 
         msg += "\n\n Deseja confirmar o pagamento dos débitos?"
@@ -63,7 +74,12 @@ export class CreateSalesAppointments {
             return
         }
 
-        let PaymentMethod = await messageController.sendMessage("Qual será o metodo de pagamento?", ["Pix", "Dinheiro"], MessageKey, "default")
+        let PaymentMethod = await messageController.sendMessage<CantinaTypes.PaymentMethods>("Qual será o metodo de pagamento?", [
+            CantinaTypes.PaymentMethods.Pix,
+            CantinaTypes.PaymentMethods.Dinheiro,
+            CantinaTypes.PaymentMethods.Credito,
+            CantinaTypes.PaymentMethods.Debito,
+        ], MessageKey, "default")
 
         for await (let item of clientDebts) {
             await this.Cantina_SalesAppointments_model.update(item.IdSalesAppointment, { PaymentMethod })

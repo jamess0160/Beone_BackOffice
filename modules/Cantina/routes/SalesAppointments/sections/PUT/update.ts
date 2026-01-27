@@ -19,7 +19,7 @@ export class UpdateSalesAppointments {
     public async run(IdSalesAppointment: number, data: CantinaTypes.CreateSalesAppointment) {
         await this.Cantina_SalesAppointments_model.update(IdSalesAppointment, {
             ClientName: data.ClientName,
-            AmountCharged: data.AmountCharged,
+            ClientCellphone: data.ClientCellphone,
             PaymentMethod: data.PaymentMethod,
             Observation: data.Observation,
             UpdatedDate: new Date()

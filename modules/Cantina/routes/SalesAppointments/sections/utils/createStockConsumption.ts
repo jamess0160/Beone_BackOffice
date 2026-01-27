@@ -22,7 +22,8 @@ export class CreateStockConsumption {
             await this.Cantina_StockConsumptions_model.create({
                 IdSalesAppointment: IdSalesAppointment,
                 IdStockItem: item.IdStockItem,
-                Quantity: item.Quantity
+                Quantity: item.Quantity,
+                SaleValue: item.Price,
             })
 
             if (expire) {

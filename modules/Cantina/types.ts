@@ -8,16 +8,18 @@ export namespace CantinaTypes {
     }
 
     export interface CreateSalesAppointment {
-        ClientName: string
-        AmountCharged: number
         PaymentMethod: PaymentMethods
         Observation: string
         StockItems: StockItems[]
+        ClientName?: string
+        ClientCellphone?: string
+        CreatedDate?: string
     }
 
     export interface StockItems {
         IdStockItem: number
         Quantity: number
+        Price: number
     }
 
     export interface ReportPayload {

@@ -108,7 +108,7 @@ export namespace Database {
         IdSalesAppointment: number
         IdUser: number
         ClientName: string
-        AmountCharged: number
+        ClientCellphone: string
         PaymentMethod: string
         Observation: string
         CreatedDate: string | Date
@@ -131,5 +131,6 @@ export namespace Database {
         IdStockItem: number
         IdSalesAppointment: number
         Quantity: number
+        SaleValue: number
     }
 }

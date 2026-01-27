@@ -4,24 +4,24 @@ import moment from "moment";
 import { Database } from "root/Utils/Database";
 
 export class GetSalesAppointmentsReport {
-    public async run(data: CantinaTypes.ReportPayload) {
+    public async run(body: CantinaTypes.ReportPayload) {
 
-        let reportData = await this.fetchData(data)
+        let data = await this.fetchData(body)
 
         return {
-            reportData,
-            overviewReport: this.generateOverviewReport(reportData)
+            overviewReport: this.generateOverviewReport(data),
+            reportData: this.generateReport(data),
         }
     }
 
-    private async fetchData(data: CantinaTypes.ReportPayload) {
-        let startDate = moment(data.StartDate, "DD/MM/YYYY").startOf("day").toDate()
-        let endDate = moment(data.EndDate, "DD/MM/YYYY").endOf("day").toDate()
+    private async fetchData(body: CantinaTypes.ReportPayload) {
+        let startDate = moment(body.StartDate, "DD/MM/YYYY").startOf("day").toDate()
+        let endDate = moment(body.EndDate, "DD/MM/YYYY").endOf("day").toDate()
 
         let query = Cantina_SalesAppointments_model.getBydate(startDate, endDate)
 
-        if (data.PaymentMethods && data.PaymentMethods.length > 0) {
-            query.whereIn("PaymentMethod", data.PaymentMethods)
+        if (body.PaymentMethods && body.PaymentMethods.length > 0) {
+            query.whereIn("PaymentMethod", body.PaymentMethods)
         }
 
         let result = await query.joinActives({
@@ -40,23 +40,23 @@ export class GetSalesAppointmentsReport {
             }
         })
 
-        if (!data.StockItems || data.StockItems.length === 0) {
+        if (!body.StockItems || body.StockItems.length === 0) {
             return result
         }
 
         return result.filter((item) => {
 
             item.StockConsumptions = item.StockConsumptions.filter((item) => {
-                return data.StockItems?.includes(item.IdStockItem)
+                return body.StockItems?.includes(item.IdStockItem)
             })
 
             return item.StockConsumptions.length !== 0
         })
     }
 
-    private generateOverviewReport(reportData: ReportData[]) {
+    private generateOverviewReport(data: FechedData[]) {
 
-        let stockConsumptions = reportData.flatMap((item) => item.StockConsumptions)
+        let stockConsumptions = data.flatMap((item) => item.StockConsumptions)
 
         let groupedData = Object.groupBy(stockConsumptions, (item) => item.StockItems?.Description || "-")
 
@@ -88,13 +88,42 @@ export class GetSalesAppointmentsReport {
             }
         })
     }
+
+    private generateReport(data: FechedData[]) {
+        return data.map<ReportData>((item) => {
+            return {
+                IdSalesAppointment: item.IdSalesAppointment,
+                UserName: item.Users?.Name || "-",
+                TotalValue: item.StockConsumptions.reduce((old, item) => old + item.SaleValue, 0),
+                PaymentMethod: item.PaymentMethod,
+                ClientName: item.ClientName || "-",
+                ClientCellphone: item.ClientCellphone || "-",
+                Observation: item.Observation,
+                StockConsumptions: item.StockConsumptions,
+                CreatedDate: item.CreatedDate.toString(),
+            }
+        })
+    }
 }
 
 interface StockConsumptions extends Database.StockConsumptions {
     StockItems: Database.StockItems | undefined
 }
 
-interface ReportData extends Database.SalesAppointments {
+interface FechedData extends Database.SalesAppointments {
+    Users: Database.Users | undefined
+    StockConsumptions: StockConsumptions[]
+}
+
+interface ReportData {
+    IdSalesAppointment: number
+    UserName: string
+    TotalValue: number
+    PaymentMethod: string
+    ClientName: string
+    ClientCellphone: string
+    Observation: string
+    CreatedDate: string
     StockConsumptions: StockConsumptions[]
 }
 
