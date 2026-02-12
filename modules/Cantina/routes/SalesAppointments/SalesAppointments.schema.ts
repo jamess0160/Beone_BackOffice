@@ -9,7 +9,7 @@ class Schema {
             StartDate: Joi.string().required(),
             EndDate: Joi.string().required(),
             PaymentMethods: Joi.array().items(Joi.string().valid(...Object.values(CantinaTypes.PaymentMethods))).optional().failover([]),
-            StockItems: Joi.array().items(Joi.number().integer().positive()).optional().failover([])
+            StockFilter: Joi.array().items(Joi.string().trim().lowercase()).optional().failover([])
         }))
     ]
 

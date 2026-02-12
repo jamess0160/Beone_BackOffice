@@ -26,6 +26,6 @@ export namespace CantinaTypes {
         StartDate: string
         EndDate: string
         PaymentMethods?: string[]
-        StockItems?: number[]
+        StockFilter?: string[]
     }
 }

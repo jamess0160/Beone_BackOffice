@@ -41,14 +41,16 @@ export class GetSalesAppointmentsReport {
             }
         })
 
-        if (!body.StockItems || body.StockItems.length === 0) {
+        if (!body.StockFilter || body.StockFilter.length === 0) {
             return result
         }
 
         return result.filter((item) => {
 
             item.StockConsumptions = item.StockConsumptions.filter((item) => {
-                return body.StockItems?.includes(item.IdStockItem)
+                return body.StockFilter?.some((filter) => {
+                    return item.StockItems?.Description.toLowerCase().includes(filter)
+                })
             })
 
             return item.StockConsumptions.length !== 0
