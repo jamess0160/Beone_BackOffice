@@ -7,6 +7,8 @@ import IconTabFilter from "sap/m/IconTabFilter";
 import VBox from "sap/m/VBox";
 import { utils } from "bti_framework/utils/Utils/Utils";
 import { Cantina_StockItems_Connection } from "bti_framework/modules/Cantina/connections/StockItems.connection";
+import MultiInput from "sap/m/MultiInput";
+import Token from "sap/m/Token";
 
 export class OnInit extends BaseSection<RelatorioEmprestimosController> {
 
@@ -15,6 +17,10 @@ export class OnInit extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
         this.createModels()
         this.loadCombos()
+
+        this.instance.getById<MultiInput>("stockItem").addValidator((args: any) => {
+            return new Token({ key: Date.now().toString(), text: args.text })
+        })
 
         await this.renderOverViewTable()
         await this.RenderSalesTable.run()

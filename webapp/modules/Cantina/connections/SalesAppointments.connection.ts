@@ -30,5 +30,5 @@ interface ReportPayload {
     StartDate: string
     EndDate: string
     PaymentMethods?: string[]
-    StockItems?: number[]
+    StockFilter?: string[]
 }

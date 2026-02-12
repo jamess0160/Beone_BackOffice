@@ -48,9 +48,7 @@
                         <core:Item key="Divida" text="Divida" />
                     </MultiComboBox>
 
-                    <MultiComboBox placeholder="Item do estoque" items="{combos>/stockItems}" selectedKeys="{form>/StockItems}" showClearIcon="true" width="100%">
-                        <core:Item key="{combos>IdStockItem}" text="{combos>Description}" />
-                    </MultiComboBox>
+                    <MultiInput id="stockItem" placeholder="Item do estoque" showValueHelp="false" width="100%"/>
                 </FlexBox>
             </f:DynamicPageHeader>
         </f:header>

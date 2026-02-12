@@ -6,6 +6,7 @@ import MessageBox from "sap/m/MessageBox";
 import moment from "moment";
 import { Cantina_SalesAppointments_Connection } from "bti_framework/modules/Cantina/connections/SalesAppointments.connection";
 import { CantinaTypes } from "bti_framework/modules/Cantina/types";
+import MultiInput from "sap/m/MultiInput";
 
 export class Search extends BaseSection<RelatorioEmprestimosController> {
     public async run() {
@@ -18,11 +19,13 @@ export class Search extends BaseSection<RelatorioEmprestimosController> {
                 return
             }
 
+            let stockFilter = this.instance.getById<MultiInput>("stockItem").getTokens().map((item) => item.getText())
+
             let data = await Cantina_SalesAppointments_Connection.getReport({
                 StartDate: formData.startDate,
                 EndDate: formData.endDate,
                 PaymentMethods: formData.PaymentMethods,
-                StockItems: formData.StockItems?.map((Number))
+                StockFilter: stockFilter
             })
 
             this.updateTiles(data.reportData)
