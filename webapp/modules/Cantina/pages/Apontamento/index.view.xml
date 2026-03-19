@@ -13,7 +13,7 @@
                 </f:heading>
                 <f:actions>
                     <Button visible="{= ${device>/browser/mobile} ? false : true }" text="Confirmar" type="Emphasized" press="confirm" />
-                    <Button visible="{= ${device>/browser/mobile} ? false : true }" text="Limpar" press="clearForm" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : true }" text="Limpar" press="clearForm(false)" />
                 </f:actions>
             </f:DynamicPageTitle>
         </f:title>

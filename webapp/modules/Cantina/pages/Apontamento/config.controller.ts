@@ -25,8 +25,8 @@ export default class ApontamentoController extends BaseController {
         this.OnInit.run()
     }
 
-    public clearForm() {
-        this.ClearForm.run()
+    public clearForm(skipConfirmation: boolean = false) {
+        this.ClearForm.run(skipConfirmation)
     }
 
     public confirm() {
