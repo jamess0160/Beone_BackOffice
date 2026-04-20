@@ -24,7 +24,7 @@ class Schema {
         joiController.validateBody(Joi.object({
             Name: Joi.string().trim().required(),
             Login: Joi.string().trim().lowercase().required(),
-            Cellphone: Joi.string().trim().required(),
+            Cellphone: Joi.string().trim().optional(),
             UserGroups: Joi.array().items(Joi.string().trim()).required(),
         })),
     ]
