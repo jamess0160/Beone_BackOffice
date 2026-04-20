@@ -20,7 +20,7 @@ export class OnDateRangeChange extends BaseSection<RelatorioEmprestimosControlle
         }
     }
 
-    public updateForm(format: string) {
+    private updateForm(format: string) {
 
         let formatFunction = this.dateFormats[format]
 
