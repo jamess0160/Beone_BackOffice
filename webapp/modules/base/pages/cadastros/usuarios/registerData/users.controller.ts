@@ -39,7 +39,7 @@ export const users: Cadastro = {
                 Password: "123456"
             },
             name: "Name",
-            ignore: ["IdUser", "UsersXUserGroups"],
+            ignore: ["IdUser", "UsersXUserGroups", "Password"],
             fields: [
                 {
                     id: "Name",
