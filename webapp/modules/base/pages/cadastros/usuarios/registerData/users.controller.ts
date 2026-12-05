@@ -39,7 +39,7 @@ export const users: Cadastro = {
                 Password: "123456"
             },
             name: "Name",
-            ignore: ["IdUser", "UsersXUserGroups", "Password"],
+            sendOnly: ["Name", "Login", "UserGroups",],
             fields: [
                 {
                     id: "Name",
@@ -181,24 +181,5 @@ export default class Usuarios extends Default {
         } catch (error) {
             utils.HandleError.run(error, "Erro ao atualizar registro")
         }
-    }
-
-    // Retira os objetos e transforma string em int quando necessário
-    fieldClearANDCheckInt(body: any) {
-        if (body.LastChange) {
-            delete body.LastChange
-        }
-
-        body.Pass = body.Pass ? md5(body.Pass) : undefined
-
-        if (!this.dadosCadastro.add.ignore) {
-            return body
-        }
-
-        this.dadosCadastro.add.ignore.forEach((key) => {
-            delete body[key]
-        })
-
-        return body
     }
 }

@@ -290,13 +290,18 @@ export default class Default extends BaseFragment<ICadastro> {
             }
         })
 
-        if (!this.dadosCadastro.add.ignore) {
-            return body
+        if (this.dadosCadastro.add.ignore) {
+            this.dadosCadastro.add.ignore.forEach((key) => {
+                delete body[key]
+            })
         }
 
-        this.dadosCadastro.add.ignore.forEach((key) => {
-            delete body[key]
-        })
+        if (this.dadosCadastro.add.sendOnly) {
+            body = this.dadosCadastro.add.sendOnly.reduce<Record<string, any>>((old, key) => {
+                old[key] = body[key]
+                return old
+            }, {})
+        }
 
         return body
     }
@@ -332,6 +337,7 @@ export interface AddConfig {
     title: string
     name?: string
     ignore?: string[]
+    sendOnly?: string[]
     defaultForm?: Record<string, any>
     fields: Field[]
 }
