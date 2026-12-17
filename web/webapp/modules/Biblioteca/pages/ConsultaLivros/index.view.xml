@@ -1,0 +1,36 @@
+<mvc:View controllerName="bti_framework.modules.Biblioteca.pages.ConsultaLivros.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="page">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Consulta de livros"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <SearchField value="{form>/Search}" search="searchBook"/>
+            </f:DynamicPageHeader>
+        </f:header>
+        <!-- Lista usada no mobile; no desktop o RenderTable troca este conteúdo pela tabela -->
+        <f:content>
+            <List id="booksList" items="{table>/}" noDataText="Nenhum livro encontrado!">
+                <ObjectListItem title="{table>Title}" number="#{table>IdBook}" highlight="{path: 'table>Status', formatter: '.formatters.statusState'}">
+                    <firstStatus>
+                        <ObjectStatus text="{table>Status}" state="{path: 'table>Status', formatter: '.formatters.statusState'}"/>
+                    </firstStatus>
+                    <attributes>
+                        <ObjectAttribute title="Autor" text="{table>AuthorName}" />
+                        <ObjectAttribute visible="{= ${table>BorrowerName} ? true : false}" title="Emprestado para" text="{table>BorrowerName}" />
+                        <ObjectAttribute visible="{= ${table>Reserves}.length > 0}" title="Reservado por" text="{path: 'table>Reserves', formatter: '.formatters.reservesText'}" active="{= ${table>Reserves}.length > 1}" press="showReserves" />
+                    </attributes>
+                </ObjectListItem>
+            </List>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

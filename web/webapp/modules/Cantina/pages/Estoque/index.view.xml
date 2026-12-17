@@ -1,0 +1,23 @@
+<mvc:View controllerName="bti_framework.modules.Cantina.pages.Estoque.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="page">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Controle de estoque"/>
+                </f:heading>
+                <f:actions>
+                    <Button type="Success" icon="sap-icon://add" text="Adicionar" press="addStockItem" tooltip="Adiciona um novo item ao estoque" />
+                    <Button type="Emphasized" icon="sap-icon://edit" text="Editar" press="editStockItem" tooltip="Edita um item do estoque" />
+                    <Button type="Reject" icon="sap-icon://decline" text="Expirar" press="expireStockItem" tooltip="Expirada um item do estoque, desabilitando ele para novos apontamentos mas preservando histórico de apontamentos desse item" />
+                    <Button type="Negative" icon="sap-icon://delete" text="Deletar" press="deleteStockItem" tooltip="Deleta um item do estoque, removendo o histórico de apontamentos desse item" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,120 @@
+<mvc:View controllerName="bti_framework.modules.Cantina.pages.RelatorioVendas.config"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns="sap.m">
+    <f:DynamicPage id="page" class="sapUiNoContentPadding">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Relatório de vendas"/>
+                </f:heading>
+                <f:actions>
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Pesquisar" type="Emphasized" press="search" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Limpar" press="clearAll" />
+                    <Button visible="{= ${device>/browser/mobile} ? false : ${page>/SelectedIconTabKey} === 'sales'}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" />
+                </f:actions>
+                <f:expandedContent>
+                    <HBox width="100%" renderType="Bare" justifyContent="Center">
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Pesquisar" type="Emphasized" press="search" class="sapUiTinyMarginEnd" />
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Limpar" press="clearAll" class="sapUiTinyMarginEnd" />
+                        <Button visible="{= ${device>/browser/mobile} ? ${page>/SelectedIconTabKey} === 'sales' : false}" text="Ações" type="Emphasized" enabled="{= ${salesTable>/length} > 0}" press="openActions" class="sapUiTinyMarginEnd" />
+                    </HBox>
+                </f:expandedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <FlexBox wrap="Wrap" renderType="{= ${device>/browser/mobile} ? 'Bare' : 'Div'}" columnGap="0.5rem">
+                    <DatePicker id="startDate" placeholder="Data inicial" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/startDate}" change="validateDate('start')" />
+                    <DatePicker id="endDate" placeholder="Data final" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy" value="{form>/endDate}" change="validateDate('end')" />
+
+                    <ComboBox id="dateRange" placeholder="Intervalo de data" selectedKey="{form>/dataRange}" selectionChange="onDateRangeChange" showClearIcon="true" width="100%">
+                        <core:Item key="today" text="Hoje" />
+                        <core:Item key="yesterday" text="Ontem" />
+                        <core:Item key="thisWeek" text="Esta semana" />
+                        <core:Item key="pastWeek" text="Semana passada" />
+                        <core:Item key="thisMonth" text="Este mês" />
+                        <core:Item key="pastMonth" text="Mês passado" />
+                    </ComboBox>
+
+                    <MultiComboBox placeholder="Forma de pagamento" selectedKeys="{form>/PaymentMethods}" showClearIcon="true" width="100%">
+                        <core:Item key="Pix" text="Pix" />
+                        <core:Item key="Dinheiro" text="Dinheiro" />
+                        <core:Item key="Credito" text="Crédito" />
+                        <core:Item key="Debito" text="Débito" />
+                        <core:Item key="Divida" text="Divida" />
+                    </MultiComboBox>
+
+                    <MultiInput id="stockItem" placeholder="Item do estoque" showValueHelp="false" width="100%"/>
+                </FlexBox>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <IconTabBar selectedKey="{page>/SelectedIconTabKey}">
+                <items>
+                    <IconTabFilter key="sales" text="Vendas" icon="sap-icon://paid-leave">
+                        <VBox id="vbox" width="100%" alignItems="Center" renderType="Bare">
+                            <f:GridList class="sapUiSmallMarginTopBottom">
+                                <f:customLayout>
+                                    <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                                </f:customLayout>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Faturamento" wrapping="true" />
+                                        <Text text="{path: 'page>/Revenue', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Custo" wrapping="true" />
+                                        <Text text="{path: 'page>/Cost', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Lucro previsto" wrapping="true" />
+                                        <Text text="{path: 'page>/ExpectedProfit', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                                <f:GridListItem>
+                                    <VBox class="sapUiSmallMargin">
+                                        <Title text="Lucro" wrapping="true" />
+                                        <Text text="{path: 'page>/RealProfit', formatter: '.moneyFormatter'}" />
+                                    </VBox>
+                                </f:GridListItem>
+                            </f:GridList>
+                            <Panel headerText="Pagamentos" expandable="true" class="sapUiSmallMarginBottom">
+                                <f:GridList items="{payments>/}">
+                                    <f:customLayout>
+                                        <grid:GridBoxLayout boxWidth="{= ${device>/browser/mobile} ? '9rem' : '13rem' }"/>
+                                    </f:customLayout>
+                                    <f:GridListItem>
+                                        <VBox class="sapUiSmallMargin">
+                                            <Title text="{payments>Method}" wrapping="true" />
+                                            <Text text="{path: 'payments>Value', formatter: '.moneyFormatter'}" />
+                                        </VBox>
+                                    </f:GridListItem>
+                                </f:GridList>
+                            </Panel>
+                        </VBox>
+                    </IconTabFilter>
+                    <IconTabFilter id="itemsFilter" key="items" text="Itens" icon="sap-icon://activity-items" enabled="{= ${itemsTable>/length} > 0}">
+                        <List class="sapUiSmallMarginBottom">
+                            <StandardListItem title="Cliente: {page>/SelectedRow/ClientName}" />
+                            <StandardListItem title="Valor cobrado: {path: 'page>/SelectedRow/AmountCharged', formatter: '.moneyFormatter'}" />
+                            <StandardListItem title="Forma de pagamento: {page>/SelectedRow/PaymentMethod}" />
+                        </List>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+
+    <ActionSheet id="ActionSheet" visible="false">
+        <Button icon="sap-icon://edit" text="Editar" press="editRow" />
+        <Button icon="sap-icon://delete" text="Deletar" press="deleteRow" />
+    </ActionSheet>
+</mvc:View>

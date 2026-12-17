@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="expires" content="0" />
+	<meta charset="utf-8" />
+
+	<title>BackOffice B1</title>
+
+	<script id="sap-ui-bootstrap" src="https://openui5.hana.ondemand.com/1.150.0/resources/sap-ui-core.js"
+		data-sap-ui-resourceroots='{
+				"bti_framework": "./"
+			}' data-sap-ui-theme="sap_horizon" data-sap-ui-oninit="module:sap/ui/core/ComponentSupport" data-sap-ui-async="true"
+		data-sap-ui-compatVersion="edge" data-sap-ui-frameOptions="trusted" data-sap-ui-xx-waitForTheme="true"
+		data-sap-ui-logLevel="ERROR"></script>
+
+	<script src="./utils//env.js"></script>
+
+	<!-- Bibliotecas bower -->
+	<script src="./bower_components/axios/dist/axios.min.js"></script>
+	<script src="./bower_components/js-md5/build/md5.min.js"></script>
+	<script src="./bower_components/moment/moment.js"></script>
+	<script src="./bower_components/socket.io/client-dist/socket.io.min.js"></script>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.3/dist/chart.umd.min.js"></script>
+
+	<script>
+
+		sap.ui.loader.config({
+			paths: {
+				// mapeia o módulo "moment" para a pasta onde você deixou o moment.js
+				"moment": "bower_components/moment/moment"
+			},
+			shim: {
+				// garante que, se o momento não usar define(), o export global seja fornecido
+				"moment": {
+					exports: "moment"
+				}
+			}
+		});
+
+		// Configuração axios
+		axios.defaults.baseURL = globalThis.env.url
+		axios.defaults.headers.common['Authorization'] = localStorage.getItem("token")
+		document.querySelector("title").innerHTML = `${document.querySelector("title").innerHTML} ${window.env.enviroment}`
+
+		const array = new Uint8Array(20);
+		window.crypto.getRandomValues(array);
+
+		axios.defaults.headers.common['Messagekey'] = Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('')
+	</script>
+
+	<style>
+		.debug {
+			outline: 1px solid red !important;
+		}
+
+		.imglogin>*:first-child {
+			display: flex;
+			justify-content: center;
+		}
+
+		.menuBanner {
+			overflow: hidden;
+		}
+
+		.title span {
+			font-size: 1.5rem !important;
+		}
+	</style>
+
+</head>
+
+<body class="sapUiBody">
+	<div data-sap-ui-component data-name="bti_framework"></div>
+</body>
+
+</html>

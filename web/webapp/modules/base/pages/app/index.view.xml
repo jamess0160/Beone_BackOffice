@@ -1,0 +1,36 @@
+<mvc:View controllerName="bti_framework.modules.base.pages.app.config"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns:tnt="sap.tnt"
+	xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m">
+	<tnt:ToolPage id="toolPage" class="sapUiNoContentPadding">
+		<tnt:header>
+			<tnt:ToolHeader>
+				<Button id="botaoVoltar" icon="sap-icon://nav-back" press="window.history.back()"/>
+				<ToolbarSpacer/>
+				<Title id="title" text="BackOffice B1"/>
+				<ToolbarSpacer/>
+				<Button id="botaoUsuario" text="{dadosUsuario>/Name}" iconFirst="false" icon="sap-icon://customer" press="onUserPress"/>
+			</tnt:ToolHeader>
+		</tnt:header>
+
+		<tnt:subHeader>
+			<tnt:ToolHeader id="header" content="{menu_lateral>/}">
+				<Button text="{menu_lateral>Name}" icon="{menu_lateral>Icon}" press="onMenuPress" cd:items="{menu_lateral>Items}" cd:url="{menu_lateral>Url}" />
+			</tnt:ToolHeader>
+		</tnt:subHeader>
+
+		<tnt:mainContents>
+			<VBox>
+				<App id="mainContent" />
+				<tnt:ToolHeader>
+					<Image src="modules/base/pages/app/src/horizontal colorido_be tech.png" />
+					<ToolbarSpacer/>
+					<Title text="{/version}"/>
+				</tnt:ToolHeader>
+			</VBox>
+		</tnt:mainContents>
+
+	</tnt:ToolPage>
+</mvc:View>
