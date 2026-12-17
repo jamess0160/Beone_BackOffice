@@ -2,7 +2,8 @@ services:
   api:
     build: ./api
     # Banco, JWT etc. Copie api/exemple.env para api/.env e preencha.
-    # Banco na própria máquina: use DB_HOST=host.docker.internal
+    # Postgres instalado no próprio servidor: use DB_HOST=host.docker.internal
+    # e libere a rede 172.30.0.0/24 no Postgres (docs/deploy.md, seção 3.3)
     env_file: ./api/.env
     environment:
       PORT: "4000"
@@ -25,3 +26,11 @@ services:
 
 volumes:
   api-logs:
+
+# Faixa fixa para a rede dos containers: é ela que o pg_hba.conf e o firewall
+# liberam para acessar o Postgres do host. Troque se conflitar com a sua rede.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
