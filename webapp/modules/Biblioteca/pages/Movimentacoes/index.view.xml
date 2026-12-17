@@ -24,6 +24,7 @@
                         <core:Item key="" text="" enabled="false" />
                         <core:Item key="borrow" text="Empréstimo" />
                         <core:Item key="reserve" text="Reserva" />
+                        <core:Item key="cancelReserve" text="Cancelar reserva" />
                         <core:Item key="devolution" text="Devolução" />
                         <core:Item key="finePayment" text="Pagamento de multa" />
                     </Select>

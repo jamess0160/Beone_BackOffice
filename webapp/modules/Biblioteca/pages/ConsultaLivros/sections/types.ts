@@ -4,5 +4,13 @@ export namespace ConsultaLivrosTypes {
         Title: string
         AuthorName: string
         Status: "Disponivel" | "Reservado" | "Emprestado"
+        BorrowerName: string | null
+        Reserves: BookReserve[]
+    }
+
+    export interface BookReserve {
+        IdBookReserve: number
+        MemberName: string
+        CreatedDate: string
     }
 }

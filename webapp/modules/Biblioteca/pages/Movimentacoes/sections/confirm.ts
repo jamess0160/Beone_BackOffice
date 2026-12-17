@@ -13,6 +13,7 @@ export class Confirm extends BaseSection<MovimentacaoController> {
         borrow: "Livro",
         devolution: "Livro",
         reserve: "Livro",
+        cancelReserve: "Reserva",
         finePayment: "Multa"
     }
 
@@ -20,6 +21,7 @@ export class Confirm extends BaseSection<MovimentacaoController> {
         borrow: "emprestado",
         devolution: "devolvido",
         reserve: "reservado",
+        cancelReserve: "cancelada",
         finePayment: "paga"
     }
 
@@ -27,6 +29,7 @@ export class Confirm extends BaseSection<MovimentacaoController> {
         borrow: ["IdBook", "IdSubscription"],
         devolution: ["IdBook"],
         reserve: ["IdBook", "IdSubscription"],
+        cancelReserve: ["IdBook", "IdSubscription"],
         finePayment: ["IdSubscription"]
     }
 
@@ -58,6 +61,19 @@ export class Confirm extends BaseSection<MovimentacaoController> {
                 })
             }
 
+            if (form.Action === "cancelReserve") {
+                let action = await utils.asyncMessageBox("confirm", "Deseja mesmo cancelar a reserva deste livro para este membro?")
+
+                if (action !== "OK") {
+                    return
+                }
+
+                await Biblioteca_BookReserves_Connections.cancel({
+                    IdBook: Number(form.IdBook),
+                    IdSubscription: Number(form.IdSubscription)
+                })
+            }
+
             if (form.Action === "finePayment") {
                 await Biblioteca_LateFines_Connections.payFine(Number(form.IdSubscription))
             }
@@ -68,6 +84,8 @@ export class Confirm extends BaseSection<MovimentacaoController> {
             MessageBox.success(`${item} ${message} com sucesso!`)
 
             this.instance.getModel("form").setData({})
+
+            await this.instance.LoadCombos.run()
 
         } catch (error) {
             utils.HandleError.run(error, "Ocorreu um erro ao confirmar")

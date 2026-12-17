@@ -9,6 +9,7 @@ export class OnActionChange extends BaseSection<MovimentacaoController> {
     private readonly actionsDictionary: Record<EmprestimoTypes.Formdata['Action'], () => void> = {
         borrow: this.borrowAction.bind(this),
         reserve: this.reserveAction.bind(this),
+        cancelReserve: this.cancelReserveAction.bind(this),
         devolution: this.devolutionAction.bind(this),
         finePayment: this.finePaymentAction.bind(this),
     }
@@ -39,6 +40,11 @@ export class OnActionChange extends BaseSection<MovimentacaoController> {
     }
 
     private reserveAction() {
+        this.instance.getById<ComboBox>("bookCombo").setVisible(true).setEnabled(true)
+        this.instance.getById<ComboBox>("subscriptionCombo").setVisible(true).setEnabled(true)
+    }
+
+    private cancelReserveAction() {
         this.instance.getById<ComboBox>("bookCombo").setVisible(true).setEnabled(true)
         this.instance.getById<ComboBox>("subscriptionCombo").setVisible(true).setEnabled(true)
     }

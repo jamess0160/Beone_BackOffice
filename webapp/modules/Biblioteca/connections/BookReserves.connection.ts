@@ -6,6 +6,10 @@ class BookReservesConnections {
         return axios.post("/Biblioteca/BookReserves", body)
     }
 
+    public cancel(body: CancelBookReserve) {
+        return axios.put("/Biblioteca/BookReserves/cancel", body)
+    }
+
     public async getReport(body: ReportPayload) {
         let { data } = await axios.post<ReportResult[]>("/Biblioteca/BookReserves/report", body)
         return data
@@ -15,6 +19,11 @@ class BookReservesConnections {
 export const Biblioteca_BookReserves_Connections = new BookReservesConnections()
 
 interface CreateBookReserve {
+    IdBook: number
+    IdSubscription: number
+}
+
+interface CancelBookReserve {
     IdBook: number
     IdSubscription: number
 }

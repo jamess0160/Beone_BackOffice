@@ -17,5 +17,20 @@
                 <SearchField value="{form>/Search}" search="searchBook"/>
             </f:DynamicPageHeader>
         </f:header>
+        <!-- Lista usada no mobile; no desktop o RenderTable troca este conteúdo pela tabela -->
+        <f:content>
+            <List id="booksList" items="{table>/}" noDataText="Nenhum livro encontrado!">
+                <ObjectListItem title="{table>Title}" number="#{table>IdBook}" highlight="{path: 'table>Status', formatter: '.formatters.statusState'}">
+                    <firstStatus>
+                        <ObjectStatus text="{table>Status}" state="{path: 'table>Status', formatter: '.formatters.statusState'}"/>
+                    </firstStatus>
+                    <attributes>
+                        <ObjectAttribute title="Autor" text="{table>AuthorName}" />
+                        <ObjectAttribute visible="{= ${table>BorrowerName} ? true : false}" title="Emprestado para" text="{table>BorrowerName}" />
+                        <ObjectAttribute visible="{= ${table>Reserves}.length > 0}" title="Reservado por" text="{path: 'table>Reserves', formatter: '.formatters.reservesText'}" active="{= ${table>Reserves}.length > 1}" press="showReserves" />
+                    </attributes>
+                </ObjectListItem>
+            </List>
+        </f:content>
     </f:DynamicPage>
 </mvc:View>
