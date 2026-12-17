@@ -17,6 +17,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=build /app/build ./build
+# Lido do disco a cada requisição pelo AsyncHandler (Utils.getConstants), não entra no bundle
+COPY Utils/constants.json ./Utils/constants.json
 
 # 4000 = API HTTP, 4001 = Socket.IO
 EXPOSE 4000 4001
