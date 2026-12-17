@@ -1,0 +1,27 @@
+services:
+  api:
+    build: ./api
+    # Banco, JWT etc. Copie api/exemple.env para api/.env e preencha.
+    # Banco na própria máquina: use DB_HOST=host.docker.internal
+    env_file: ./api/.env
+    environment:
+      PORT: "4000"
+      SOCKETPORT: "4001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - api-logs:/app/Logs
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      APP_ENVIRONMENT: "${APP_ENVIRONMENT:-Docker}"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  api-logs:
