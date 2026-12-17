@@ -1,4 +1,3 @@
-import { Database } from "root/Utils/Database"
 import { Biblioteca_Books_model } from "../../Books.model"
 import { Biblioteca_BookBorrows_model } from "../../../BookBorrows/BookBorrows.model"
 import { Utils } from "root/Utils/Utils/Utils"
@@ -7,14 +6,19 @@ import { Biblioteca_BookReserves_model } from "../../../BookReserves/BookReserve
 export class SearchBooks {
     public async run(Search?: string): Promise<ResultBookData[]> {
         let data = await this.getData(Search)
-        let status = await this.getBooksStatus(data)
+        let movements = await this.getBooksMovements(data.map((item) => item.IdBook))
 
         return data.map((item) => {
+            let isBorrowed = item.IdBook in movements.borrowerDictionary
+            let reserves = movements.bookReservesDictionary[item.IdBook] || []
+
             return {
                 IdBook: item.IdBook,
                 Title: item.Title,
                 AuthorName: item.Authors?.Name || "Sem autor",
-                Status: status[item.IdBook],
+                Status: this.getStatus(isBorrowed, reserves.length),
+                BorrowerName: isBorrowed ? movements.borrowerDictionary[item.IdBook] : null,
+                Reserves: reserves,
             }
         })
     }
@@ -31,61 +35,81 @@ export class SearchBooks {
         })
     }
 
-    private async getBooksStatus(books: Database.Books[]): Promise<Record<number, ResultBookData['Status']>> {
-
-        let IdsBooks = books.map((item) => item.IdBook)
+    private async getBooksMovements(IdsBooks: number[]) {
 
         if (IdsBooks.length === 0) {
-            return {}
+            return { borrowerDictionary: {}, bookReservesDictionary: {} } as BooksMovements
         }
 
         let result = await Utils.resolveObjectPromises({
-            lastBookBorrows: Biblioteca_BookBorrows_model.getLastFromBooks(IdsBooks),
-            lastBookReserves: Biblioteca_BookReserves_model.getLastFromBooks(IdsBooks),
+            lastBookBorrows: Biblioteca_BookBorrows_model.getLastFromBooks(IdsBooks).joinActives({
+                Subscriptions: {
+                    selfPath: "IdSubscription",
+                    type: "single",
+                    append(knex) {
+                        return knex.joinActives({
+                            Users: { selfPath: "IdUser", type: "single" }
+                        })
+                    },
+                }
+            }),
+            activeReserves: Biblioteca_BookReserves_model.getActivesFromBooks(IdsBooks).joinActives({
+                Subscriptions: {
+                    selfPath: "IdSubscription",
+                    type: "single",
+                    append(knex) {
+                        return knex.joinActives({
+                            Users: { selfPath: "IdUser", type: "single" }
+                        })
+                    },
+                }
+            }),
         })
 
-        let bookBorrowDictionary = result.lastBookBorrows.reduce<Record<number, Database.BookBorrows>>((old, item) => {
-
-            old[item.IdBook] = item
-
+        // Só entram livros cujo último empréstimo ainda não foi devolvido
+        let borrowerDictionary = result.lastBookBorrows.reduce<BooksMovements['borrowerDictionary']>((old, item) => {
+            if (!item.ReturnDate) {
+                old[item.IdBook] = item.Subscriptions?.Users?.Name || null
+            }
             return old
         }, {})
 
-        let bookReserveDictionary = result.lastBookReserves.reduce<Record<number, Database.BookReserves>>((old, item) => {
-
-            old[item.IdBook] = item
-
+        // activeReserves já vem ordenado por IdBookReserve asc (ordem da fila)
+        let bookReservesDictionary = result.activeReserves.reduce<BooksMovements['bookReservesDictionary']>((old, item) => {
+            old[item.IdBook] ??= []
+            old[item.IdBook].push({
+                IdBookReserve: item.IdBookReserve,
+                MemberName: item.Subscriptions?.Users?.Name || "",
+                CreatedDate: item.CreatedDate.toString(),
+            })
             return old
         }, {})
 
-        return books.reduce<Record<number, ResultBookData['Status']>>((old, item) => {
-
-            let lastBookBorrow = bookBorrowDictionary[item.IdBook]
-            let lastBookReserve = bookReserveDictionary[item.IdBook]
-
-            if (!lastBookBorrow && !lastBookReserve) {
-                old[item.IdBook] = "Disponivel"
-                return old
-            }
-
-            if (lastBookBorrow?.ReturnDate && lastBookReserve?.Finished) {
-                old[item.IdBook] = "Disponivel"
-                return old
-            }
-
-            if (lastBookBorrow?.ReturnDate && lastBookReserve?.Finished === false) {
-                old[item.IdBook] = "Reservado"
-                return old
-            }
-
-            if (lastBookBorrow && !lastBookBorrow?.ReturnDate) {
-                old[item.IdBook] = "Emprestado"
-                return old
-            }
-
-            return old
-        }, {})
+        return { borrowerDictionary, bookReservesDictionary }
     }
+
+    private getStatus(isBorrowed: boolean, activeReservesCount: number): ResultBookData['Status'] {
+        if (isBorrowed) {
+            return "Emprestado"
+        }
+
+        if (activeReservesCount > 0) {
+            return "Reservado"
+        }
+
+        return "Disponivel"
+    }
+}
+
+interface BooksMovements {
+    borrowerDictionary: Record<number, string | null>
+    bookReservesDictionary: Record<number, ResultBookReserve[]>
+}
+
+interface ResultBookReserve {
+    IdBookReserve: number
+    MemberName: string
+    CreatedDate: string
 }
 
 interface ResultBookData {
@@ -93,4 +117,6 @@ interface ResultBookData {
     Title: string
     AuthorName: string
     Status: "Disponivel" | "Reservado" | "Emprestado"
+    BorrowerName: string | null
+    Reserves: ResultBookReserve[]
 }

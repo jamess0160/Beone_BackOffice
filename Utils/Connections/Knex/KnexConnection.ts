@@ -23,6 +23,7 @@ export interface DBTypes {
     Authors: Database.Authors
     Books: Database.Books
     BookBorrows: Database.BookBorrows
+    BookReserves: Database.BookReserves
     LateFines: Database.LateFines
     SalesAppointments: Database.SalesAppointments
     StockItems: Database.StockItems

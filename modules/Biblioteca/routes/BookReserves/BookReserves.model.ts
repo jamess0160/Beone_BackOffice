@@ -17,6 +17,10 @@ export class class_Biblioteca_BookReserves_model extends BaseModel {
         return this.BaseQuery.clone().where("IdBook", IdBook).where("Finished", false)
     }
 
+    getActivesFromBooks(IdsBooks: number[]) {
+        return this.BaseQuery.clone().whereIn("IdBook", IdsBooks).where("Finished", false)
+    }
+
     getLastFromBooks(IdsBooks: number[]) {
         return this.BaseQuery.clone().whereIn("IdBookReserve", this.KnexConnection
             .from<Database.BookReserves>("BookReserves")
@@ -36,10 +40,6 @@ export class class_Biblioteca_BookReserves_model extends BaseModel {
 
     finishAllFromBookAndSubscription(IdBook: number, IdSubscription: number) {
         return this.KnexConnection.from<Database.BookReserves>("BookReserves").update({ Finished: true }).where("IdBook", IdBook).where("IdSubscription", IdSubscription)
-    }
-
-    delete(IdBookReserve: number) {
-        return this.KnexConnection.update({ Active: 0 }).from("BookReserves").where("IdBookReserve", IdBookReserve)
     }
 }
 

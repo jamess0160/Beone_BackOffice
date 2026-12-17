@@ -10,6 +10,13 @@ class Schema {
         }))
     ]
 
+    public readonly cancel = [
+        joiController.validateBody(Joi.object({
+            IdBook: Joi.number().integer().positive().required(),
+            IdSubscription: Joi.number().integer().positive().required(),
+        }))
+    ]
+
     public readonly getReport = [
         joiController.validateBody(Joi.object({
             startDate: Joi.string().required(),

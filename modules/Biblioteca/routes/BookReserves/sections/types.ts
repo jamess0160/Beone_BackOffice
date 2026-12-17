@@ -3,4 +3,9 @@ export namespace BookReserveTypes {
         IdBook: number
         IdSubscription: number
     }
+
+    export interface Cancel {
+        IdBook: number
+        IdSubscription: number
+    }
 }

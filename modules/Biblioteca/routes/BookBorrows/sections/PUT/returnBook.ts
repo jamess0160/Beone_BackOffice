@@ -51,7 +51,7 @@ export class ReturnBook {
         let result = await messageController.sendMessage(message, ["Sim", "Não"], MessageKey, "default")
 
         await this.Biblioteca_LateFines_model.create({
-            IdBookBorrow: lastBookBorrow.IdBook,
+            IdBookBorrow: lastBookBorrow.IdBookBorrow,
             FineValue: FineValue,
             PaidDate: result === "Sim" ? new Date() : undefined
         })
