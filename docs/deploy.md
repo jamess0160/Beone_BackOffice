@@ -399,6 +399,7 @@ Os containers usam `restart: unless-stopped`: voltam sozinhos depois de um reboo
 | Tela antiga depois do deploy | Cache do navegador | Ctrl+F5. Confira se o `web` foi recriado (`docker compose ps`, coluna CREATED) |
 | Rótulo de ambiente ou URL errada no front | `env.js` gerado com outras variáveis | `curl http://localhost:8080/utils/env.js` e ajuste o `.env` da raiz |
 | No build do `web`: erro no `bower install` | Sem acesso ao GitHub durante o build | Libere a saída para `github.com` e o registro do npm |
+| No build do `web`: `ERRO: bower_components/... nao encontrado`, ou no navegador as libs (axios, md5, moment, socket.io) dão 404 | Uma versão do bower veio sem o arquivo que o `index.html` carrega | As versões em `web/webapp/bower.json` precisam ser **exatas** (sem `^`). Para atualizar uma lib, teste a versão nova localmente antes de mudar o `bower.json` |
 | O container `web` sobe e cai com `not found` em `40-generate-env-js.sh` | O script foi salvo com quebra de linha CRLF (checkout no Windows) | O `.gitattributes` força LF. Se o arquivo foi editado fora do git, converta com `dos2unix web/docker/40-generate-env-js.sh` |
 | `port is already allocated` | `WEB_PORT` em uso por outro serviço | Troque o `WEB_PORT` no `.env` da raiz |
 

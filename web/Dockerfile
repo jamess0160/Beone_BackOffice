@@ -11,6 +11,13 @@ RUN npm ci --ignore-scripts
 COPY webapp/bower.json webapp/
 RUN cd webapp && npx --yes bower install --allow-root
 
+# Garante que os arquivos carregados pelo index.html existem. Versões fixas no bower.json:
+# com "^", o axios 1.22+ veio sem a pasta dist/ e o front subia quebrado.
+RUN cd webapp/bower_components \
+    && for f in axios/dist/axios.min.js js-md5/build/md5.min.js moment/moment.js socket.io/client-dist/socket.io.min.js; do \
+        test -f "$f" || { echo "ERRO: bower_components/$f nao encontrado (confira as versoes no webapp/bower.json)"; exit 1; }; \
+    done
+
 COPY . .
 RUN npm run build
 
